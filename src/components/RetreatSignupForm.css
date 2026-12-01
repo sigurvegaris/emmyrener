@@ -304,3 +304,18 @@
   .sf-consent span { font-size: 12.5px; }
   .sf-submit { font-size: 14px; }
 }
+
+/* Phones: the whole form fits on one screen (Victor 2026-12-01) */
+@media (max-width: 600px) {
+  .sf { padding: 1.1rem 1rem 1.1rem; }
+  .sf-row { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .sf-field { margin-bottom: 0.75rem; }
+  .sf-label { margin-bottom: 0.3rem; letter-spacing: 0.12em; }
+  .sf-input { padding: 0.5rem 0.7rem; }
+  .sf-textarea { min-height: 0; height: 56px; }
+  .sf-chips { gap: 0.4rem; }
+  .sf-chip { padding: 0.4rem 0.8rem; }
+  .sf-consent { margin-bottom: 0.8rem; }
+  .sf-submit { padding: 0.7rem; }
+  .sf-field { margin-bottom: 0.65rem; }
+}

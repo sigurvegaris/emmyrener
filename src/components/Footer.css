@@ -100,3 +100,12 @@
   footer.pf a.pf-name { font-size: 1.6rem !important; }
   .pf-copy { text-align: center; }
 }
+
+/* Phones: footer fits on one screen (Victor 2026-12-01) */
+@media (max-width: 600px) {
+  .pf-top { padding: 2.4rem 1.5rem 2.2rem; }
+  .pf-bottom { padding: 2.2rem 1.75rem 1.8rem; }
+  .pf-cols { gap: 1.8rem 1.5rem; }
+  .pf-col h4 { margin-bottom: 0.7rem; }
+  .pf-col li { margin-bottom: 0.65rem; }
+}
