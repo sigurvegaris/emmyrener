@@ -285,7 +285,7 @@
   .rt-outline { font-size: 14px; }
 
   .rt-join-p { font-size: 13px; line-height: 1.6; margin-bottom: 2rem; }
-  .rt-fine { font-size: 11px; margin-top: 1rem; }
+  .rt-fine { font-size: 11px; }
 }
 
 /* ---------- FAQ ---------- */
@@ -324,45 +324,4 @@
   .rt-faq-kicker { font-size: 11px; }
   .rt-faq-item summary { font-size: 19px; padding: 1rem 2rem 1rem 0; }
   .rt-faq-item p { font-size: 13px; line-height: 1.6; padding-right: 0.5rem; margin-bottom: 1.1rem; }
-}
-
-/* ---------- Phones: each section fits on one screen (Victor 2026-12-01) ---------- */
-@media (max-width: 600px) {
-  .rt-sec, .rt-who { padding-top: 2.4rem; }
-  .rt-cap { margin-bottom: 0.8rem; }
-
-  /* concept: shorter photo pair */
-  .rt-concept .rt-pair { margin-top: 1rem; }
-  .rt-concept .rt-pair img { aspect-ratio: 4 / 3; }
-
-  /* week: square photos */
-  .rt-week { row-gap: 0.8rem; }
-  .rt-fig img { aspect-ratio: 1 / 1; }
-  .rt-fig figcaption { margin-top: 0.2rem; }
-  .rt-sec > .rt-prose-one { margin-bottom: 1.4rem; }
-
-  /* stay: cap the house photo */
-  .rt-stay { gap: 1.4rem; padding-bottom: 2.4rem; }
-  .rt-stay img { height: min(52svh, 340px); object-fit: cover; object-position: 50% 45%; }
-
-  /* hosts: photo beside the names, story underneath */
-  .rt-hosts { padding: 3rem 1.25rem; }
-  .rt-hosts-inner { grid-template-columns: 44% 1fr; column-gap: 1.2rem; row-gap: 0; align-items: center; }
-  .rt-hosts-text { display: contents; }
-  .rt-hosts-photo { grid-column: 1; grid-row: 1 / span 4; width: auto; max-width: none; margin: 0.6rem 0.6rem 0.6rem 0.6rem; align-self: center; }
-  .rt-hosts-photo::before { inset: -0.5rem; }
-  .rt-hosts-photo img { aspect-ratio: 3 / 4; object-fit: cover; }
-  .rt-hosts-text > .rt-kicker, .rt-hosts-name, .rt-hosts-last, .rt-hosts-lead { grid-column: 2; text-align: left; }
-  .rt-hosts-text > .rt-kicker { align-self: end; margin-bottom: 0.2rem; }
-  .rt-hosts-name { font-size: 32px; line-height: 1.05; margin: 0; }
-  .rt-hosts-last { font-size: 20px; margin: 0.1rem 0 0.5rem; }
-  .rt-hosts-text p.rt-hosts-lead { font-size: 16px; line-height: 1.3; margin: 0; align-self: start; }
-  .rt-hosts-text > p:not(.rt-kicker):not(.rt-hosts-last):not(.rt-hosts-lead) { grid-column: 1 / -1; text-align: center; font-size: 12.5px; line-height: 1.55; }
-  .rt .rt-hosts-text > p:nth-of-type(4):not(.rt-kicker):not(.rt-hosts-last):not(.rt-hosts-lead) { margin-top: 1.6rem; }
-  .rt-hosts-text > .rt-outline { grid-column: 1 / -1; justify-self: center; margin-top: 1.4rem; padding: 0.7rem 1.2rem; }
-
-  /* sign-up */
-  .rt-join { padding: 2rem 0 1.2rem; }
-  .rt-join-h { margin-bottom: 0.6rem; }
-  .rt-join-p { margin-bottom: 1.1rem; }
 }
