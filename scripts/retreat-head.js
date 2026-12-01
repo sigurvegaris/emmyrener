@@ -8,7 +8,7 @@ const path = require('path');
 const SITE = 'https://emmyrener.com';
 const TITLE = 'Bon Vivant Summer in Provence | Emmy Rener';
 const DESCRIPTION =
-  'Join Emmy & Hannah for market mornings, long lunches in the garden and rosé at sunset in Provence, May 2027. Join the list to be first to know when booking opens.';
+  'Join Emmy & Hannah for market mornings, long lunches in the garden and rosé at sunset in Provence, summer 2027. Join the list to be first to know when booking opens.';
 const IMAGE = `${SITE}/videos/og-retreats.jpg`;
 
 const build = path.join(__dirname, '..', 'build');
@@ -28,7 +28,7 @@ for (const [re, to] of swaps) {
 }
 html = html.replace(
   /(<meta property="og:image" content="[^"]*"\s*\/?>)/,
-  '$1<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Bon Vivant Summer, Provence, May 2027, a retreat with Emmy and Hannah"/>'
+  '$1<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Bon Vivant Summer, Provence, Summer 2027, a retreat with Emmy and Hannah"/>'
 );
 
 fs.writeFileSync(path.join(build, 'retreats.html'), html);

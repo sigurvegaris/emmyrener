@@ -6,7 +6,7 @@ import './RetreatsPage.css';
 
 const SITE_TITLE = 'Emmy Rener - Paris Travel Guides';
 
-// TODO(Emmy): Aix-en-Provence map image goes in the stay section once she sends it.
+// TODO(Emmy): a map of the villa's area can go in the stay section once the location is final.
 const WEEK = [
   { src: '/videos/retreat-market.webp', label: 'Au marché', alt: 'A cheese stall at a French market' },
   { src: '/videos/retreat-wk-lunch.webp', label: 'À table', alt: 'A table laid for lunch on the grass outside a stone cottage' },
@@ -70,7 +70,7 @@ function RetreatsPage() {
                 <em>bon vivant</em> /bɔ̃ viˈvɑ̃/ noun: a person who loves luxury, fine food, good wine, and an active
                 social life
               </p>
-              <p className="rt-meta">Provence · May 2027 · 5 nights / 6 days</p>
+              <p className="rt-meta">Provence · Summer 2027 · 5 nights / 6 days</p>
               <p className="rt-lede">
                 A lively, food-filled week in the South of France for women who want to explore, eat well, meet new
                 people, and soak up the Provençal way of life.
@@ -159,10 +159,10 @@ function RetreatsPage() {
           <img src="/videos/retreat-villa.webp" width="900" height="1200" loading="lazy" alt="A stone villa with shutters and climbing white roses" />
           <div className="rt-stay-text">
             <h2 className="rt-cap">The stay</h2>
-            <p className="rt-sub">A villa outside Aix-en-Provence</p>
+            <p className="rt-sub">A private villa in Provence</p>
             <p>
-              We'll all stay under one roof in a private villa just outside Aix-en-Provence, tucked away but close
-              enough to wander into town. We'll share the exact house once it's confirmed.
+              We'll all stay together in a beautiful private villa in the heart of Provence. We'll share the exact
+              location once our accommodations are finalized.
             </p>
           </div>
         </section>
@@ -212,7 +212,7 @@ function RetreatsPage() {
         <section id="interest-list" className="retreat-section rt-join">
           <h2 className="rt-cap rt-join-h">Get the first details</h2>
           <p className="rt-join-p">
-            We're planning for May 2027 and the details are coming together. Join the list to be the first to hear
+            We're planning for late May or early June 2027 and the details are coming together. Join the list to be the first to hear
             about dates, location, and booking.
           </p>
           <RetreatSignupForm />
