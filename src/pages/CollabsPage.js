@@ -1,69 +1,57 @@
 import React from 'react';
 import Footer from '../components/Footer';
 import PageTransition from '../components/PageTransition';
+import { EMAIL, INSTAGRAM } from '../components/ContactCards';
+
+// TODO(Emmy): swap in your own words, and add brands you've worked with if you'd like a logo row.
+const OFFERS = [
+  ['Content creation', 'Photo and video for Instagram and TikTok, shot in Paris and around France.'],
+  ['Brand partnerships', 'Sponsored posts, stories and longer collaborations with brands I genuinely use.'],
+  ['User generated content', 'Natural, real-life content for your own channels and ads.'],
+];
 
 function CollabsPage() {
   return (
     <PageTransition>
-      <section style={styles.section}>
-        <div style={styles.container}>
-          <h1 style={styles.heading}>Collabs</h1>
-          
-          <p style={styles.text}>
-            Want to work with Emmy? Contact me at{' '}
-            <a 
-              href="mailto:emmy@sophisticatedsocial.net" 
-              style={styles.emailLink}
-              onMouseEnter={(e) => e.target.style.color = '#6d5940'}
-              onMouseLeave={(e) => e.target.style.color = '#8B7355'}
-            >
-              emmy@sophisticatedsocial.net
-            </a>
-            {' '}for all social media needs including content creation, brand partnerships, user generated content and more!
-          </p>
-        </div>
-      </section>
-      <Footer />
+      <div className="es es-page-top">
+        <section className="es-section">
+          <div className="es-wrap es-split flip">
+            <div className="es-split-pic">
+              <img src="/videos/site-reddoor.webp" alt="Emmy in front of a red Paris door" width="900" height="1195" />
+            </div>
+            <div className="es-split-copy">
+              <p className="es-eyebrow">Collabs</p>
+              <h1 className="es-h1">Work with me</h1>
+              <p className="es-text">
+                I share Paris and France through food, travel and the little everyday moments, for an audience that loves to plan their next trip. If your brand fits, I’d love to hear from you.
+              </p>
+              <p className="es-text">
+                Reach me at <a className="es-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> for content creation, brand partnerships, user generated content and more.
+              </p>
+              <div className="es-mt" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'inherit' }}>
+                <a className="es-btn" href={`mailto:${EMAIL}?subject=Collaboration`}>Email me</a>
+                <a className="es-btn ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">See my Instagram</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="es-section cream">
+          <div className="es-wrap">
+            <h2 className="es-h2">How we can work together</h2>
+            <div className="es-cards three">
+              {OFFERS.map(([title, text]) => (
+                <div className="es-card" key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <Footer />
+      </div>
     </PageTransition>
   );
 }
-
-const styles = {
-  section: {
-    backgroundColor: '#F7F4EF',
-    minHeight: '70vh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '8rem 2rem 4rem 2rem',
-  },
-  container: {
-    maxWidth: '800px',
-    margin: '0 auto',
-    textAlign: 'center',
-  },
-  heading: {
-    fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-    fontWeight: 300,
-    color: '#111111',
-    letterSpacing: '0.05em',
-    marginBottom: '2.5rem',
-    fontFamily: 'Calligraffitti, cursive',
-  },
-  text: {
-    fontSize: '1.25rem',
-    fontWeight: 400,
-    color: '#111111',
-    lineHeight: 1.8,
-    letterSpacing: '0.01em',
-    fontFamily: 'Calligraffitti, cursive',
-  },
-  emailLink: {
-    color: '#8B7355',
-    fontWeight: 600,
-    textDecoration: 'underline',
-    transition: 'color 0.3s ease',
-  },
-};
 
 export default CollabsPage;

@@ -1,19 +1,24 @@
 /* Fonts are loaded in public/index.html */
 
-/* Apply Lora globally */
+/* One type system site-wide (matches Retreats): Cormorant Garamond for headings, Jost for reading text */
 body {
   margin: 0;
-  font-family: 'Lora', serif;
+  font-family: 'Jost', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 * {
-  font-family: 'Lora', serif;
+  font-family: 'Jost', sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6, p, a, button, span, div {
-  font-family: 'Lora', serif !important;
+p, a, button, span, div, li, label, input, textarea {
+  font-family: 'Jost', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6, .serif {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400;
 }
 
 /* Remove default link colors */
@@ -29,7 +34,7 @@ a:focus, button:focus {
 
 /* Custom focus ring for accessibility */
 a:focus-visible, button:focus-visible {
-  outline: 2px solid #8B7355;
+  outline: 2px solid #a77467;
   outline-offset: 2px;
 }
 

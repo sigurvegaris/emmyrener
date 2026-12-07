@@ -1,114 +1,59 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import PageTransition from '../components/PageTransition';
+import { INSTAGRAM } from '../components/ContactCards';
+
+const PHOTOS = [
+  { src: '/videos/site-redcar.webp', caption: 'Bonjour', alt: 'Emmy beside a little red Fiat' },
+  { src: '/videos/site-reddoor.webp', caption: 'Mon quartier', alt: 'Emmy in front of a red Paris door' },
+  { src: '/videos/site-greendoor.webp', caption: 'À bientôt', alt: 'Emmy in front of a green Paris door' },
+];
 
 function AboutPage() {
   return (
     <PageTransition>
-      <section style={styles.section}>
-        <div style={styles.container}>
-          <div style={styles.grid}>
-            {/* Photo */}
-            <div style={styles.imageWrapper}>
-              <img
-                src="/videos/hero4.jpg"
-                alt="Emmy Rener in Paris"
-                style={styles.image}
-              />
+      <div className="es es-page-top">
+        <section className="es-section">
+          <div className="es-wrap es-split">
+            <div className="es-split-pic">
+              <img src="/videos/site-about.webp" alt="Emmy on a staircase lined with blue and white handbags" width="900" height="1200" />
             </div>
-
-            {/* Text */}
-            <div style={styles.content}>
-              <h1 style={styles.heading}>About Emmy</h1>
-              
-              <p style={styles.text}>
-                Emmy Rener is a California girl who moved to Paris to study abroad in 2024.
-                The city swept her off her feet, and so did her French boyfriend!
+            <div className="es-split-copy">
+              <p className="es-eyebrow">About me</p>
+              <h1 className="es-h1">Bonjour, I’m Emmy</h1>
+              <p className="es-text">
+                I’m a California girl who moved to Paris to study abroad in 2024. The city swept me off my feet, and so did my French boyfriend!
               </p>
-              
-              <p style={styles.text}>
-                Over numerous trips and now years spent in Paris, she has sourced the crème
-                de la crème for you. Whether you're taking a solo trip, coming for a cheese
-                exploration, or looking to fall in love (with Paris of course) she has pulled
-                together the highlights for you!
+              <p className="es-text">
+                Over numerous trips and now years spent in Paris, I’ve sourced the crème de la crème for you. Whether you’re taking a solo trip, coming for a cheese exploration, or looking to fall in love (with Paris, of course), I’ve pulled together the highlights.
               </p>
-              
-              <p style={styles.text}>
-                Follow{' '}
-                <a 
-                  href="https://instagram.com/emmyrener" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  style={styles.link}
-                  onMouseEnter={(e) => e.target.style.color = '#6d5940'}
-                  onMouseLeave={(e) => e.target.style.color = '#8B7355'}
-                >
-                  @emmyrener
-                </a>
-                {' '}on Instagram for the most up to date advice, and enjoy the most beautiful city
-                in the world!
+              <p className="es-text">
+                Follow <a className="es-link" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@emmyrener</a> on Instagram for the most up to date advice, and enjoy the most beautiful city in the world!
               </p>
+              <div className="es-mt" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'inherit' }}>
+                <Link className="es-btn" to="/guides">My guides</Link>
+                <Link className="es-btn ghost" to="/retreats">Retreats</Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-      <Footer />
+        </section>
+        <section className="es-section cream" style={{ paddingTop: '3.5rem' }}>
+          <div className="es-wrap">
+            <div className="es-photos three" style={{ marginTop: 0 }}>
+              {PHOTOS.map((p) => (
+                <figure key={p.src}>
+                  <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+                  <figcaption>{p.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+        <Footer />
+      </div>
     </PageTransition>
   );
 }
-
-const styles = {
-  section: {
-    backgroundColor: '#F7F4EF',
-    minHeight: '70vh',
-    padding: '8rem 2rem 4rem 2rem',
-  },
-  container: {
-    maxWidth: '1100px',
-    margin: '0 auto',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '4rem',
-    alignItems: 'center',
-  },
-  imageWrapper: {
-    width: '100%',
-  },
-  image: {
-    width: '100%',
-    height: 'auto',
-    borderRadius: '8px',
-    boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
-  },
-  content: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1.5rem',
-  },
-  heading: {
-    fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-    fontWeight: 300,
-    color: '#111111',
-    letterSpacing: '0.05em',
-    marginBottom: '1rem',
-    fontFamily: 'Lora, serif',
-  },
-  text: {
-    fontSize: '1.125rem',
-    fontWeight: 400,
-    color: '#111111',
-    lineHeight: 1.8,
-    letterSpacing: '0.01em',
-    fontFamily: 'Lora, serif',
-  },
-  link: {
-    color: '#8B7355',
-    fontWeight: 600,
-    textDecoration: 'underline',
-    transition: 'color 0.3s ease',
-  },
-};
 
 export default AboutPage;

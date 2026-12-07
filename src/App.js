@@ -10,6 +10,7 @@ import RecommendationsPage from './pages/RecommendationsPage';
 import CollabsPage from './pages/CollabsPage';
 import ContactPage from './pages/ContactPage';
 import './styles/global.css';
+import './styles/site.css';
 
 // Scroll to top on route change
 function ScrollToTop() {
