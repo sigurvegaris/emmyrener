@@ -80,8 +80,24 @@ function Guide({ g }) {
             <p className="gd-note">Instant download · Opens on your phone</p>
           </div>
           <div className="gd-hero-phone">
-            <div className="es-phone">
-              <img src={g.image} alt={g.imageAlt} width="512" height="724" />
+            <div className="gd-iphone">
+              <span className="gd-btn-action" aria-hidden="true" />
+              <span className="gd-btn-vol1" aria-hidden="true" />
+              <span className="gd-btn-vol2" aria-hidden="true" />
+              <span className="gd-btn-power" aria-hidden="true" />
+              <div className="gd-screen">
+                <div className="gd-status" aria-hidden="true">
+                  <span className="gd-time">9:41</span>
+                  <span className="gd-island" />
+                  <span className="gd-icons">
+                    <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+                    <svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.3-1.4A10.6 10.6 0 0 0 8 .3 10.6 10.6 0 0 0 .5 3.3l1.3 1.4A8.7 8.7 0 0 1 8 2.2Zm0 3.7c1.4 0 2.7.5 3.6 1.4l1.3-1.4A7 7 0 0 0 8 4a7 7 0 0 0-4.9 1.9l1.3 1.4c1-.9 2.2-1.4 3.6-1.4Zm0 3.6c-.6 0-1.1.2-1.5.6L8 11.7l1.5-1.6c-.4-.4-.9-.6-1.5-.6Z" /></svg>
+                    <span className="gd-battery"><span /></span>
+                  </span>
+                </div>
+                <img src={g.image} alt={g.imageAlt} width="512" height="724" />
+                <span className="gd-home" aria-hidden="true" />
+              </div>
             </div>
           </div>
         </div>
