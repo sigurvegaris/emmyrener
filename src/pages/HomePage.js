@@ -26,7 +26,8 @@ function fastScrollTo(top, ms) {
   requestAnimationFrame(step);
 }
 
-// steps: 0 nothing, 1 "Bonjour!", 2 typing, 3 help offer, 4 "Yes" ready to tap, 5 "Yes" sent
+// steps: 0 nothing, 1 "Bonjour!", 2 typing, 3 help offer, 4 "Y", 5 "Ye", 6 "Yes" in the text box
+// ready to send, 7 "Yes" sent
 function useEmmyChat() {
   const [first] = useState(() => !sessionStorage.getItem('emmy-guided'));
   const [step, setStep] = useState(0);
@@ -41,7 +42,7 @@ function useEmmyChat() {
       const overflow = card.getBoundingClientRect().bottom + 90 - window.innerHeight;
       if (overflow > 0) fastScrollTo(window.scrollY + overflow, 350);
     }, 80));
-    [[1, 250], [2, 750], [3, 1600], [4, 2100]].forEach(([n, ms]) => timers.push(setTimeout(() => setStep(n), ms)));
+    [[1, 250], [2, 750], [3, 1600], [4, 2050], [5, 2150], [6, 2250]].forEach(([n, ms]) => timers.push(setTimeout(() => setStep(n), ms)));
     return () => timers.forEach(clearTimeout);
   }, [first]);
   return { first, step, setStep };
@@ -51,7 +52,7 @@ function HomePage() {
   const navRef = useRef(null);
   const { first, step, setStep } = useEmmyChat();
   const sayYes = () => {
-    setStep(5);
+    setStep(7);
     setTimeout(() => {
       if (!navRef.current) return;
       fastScrollTo(navRef.current.getBoundingClientRect().top + window.scrollY - 200, 450);
@@ -87,10 +88,21 @@ function HomePage() {
                   <span className="es-text-bubble es-typing" aria-label="Emmy is typing"><i /><i /><i /></span>
                 )}
                 {step >= 3 && <span className="es-text-bubble">Do you want me to help you find your way around?</span>}
-                {step === 4 && (
-                  <button type="button" className="es-text-bubble es-me es-yes" onClick={sayYes}>Yes</button>
-                )}
-                {step === 5 && <span className="es-text-bubble es-me">Yes</span>}
+                {step === 7 && <span className="es-text-bubble es-me">Yes</span>}
+              </div>
+              <div className="es-chat-input">
+                <span className={`es-chat-field${step >= 4 && step < 7 ? ' has-text' : ''}`}>
+                  {step >= 4 && step < 7 ? 'Yes'.slice(0, step - 3) : 'iMessage'}
+                </span>
+                <button
+                  type="button"
+                  className={`es-chat-send${step === 6 ? ' is-ready' : ''}`}
+                  onClick={sayYes}
+                  disabled={step !== 6}
+                  aria-label="Send Yes"
+                >
+                  <svg viewBox="0 0 24 24" width="19" height="19" style={{ display: 'block' }} aria-hidden="true"><path d="M12 20V4.5M5 11.5 12 4.5l7 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </button>
               </div>
             </div>
           ) : (
