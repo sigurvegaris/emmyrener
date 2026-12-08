@@ -64,6 +64,7 @@ export const SECTIONS = [
         items: [
           {
             name: 'Kindred',
+            short: 'Swap into a real Parisian apartment',
             image: 'https://kindred.imgix.net/static/landing/hero-v2.jpg?auto=format%2Ccompress&w=480&fit=max',
             imageAlt: 'A light-filled apartment living room',
             text: 'A home-swapping platform, and a great way to live in a real Parisian apartment at a more affordable price.',
@@ -74,6 +75,7 @@ export const SECTIONS = [
           },
           {
             name: 'Blueground',
+            short: 'Furnished apartments for longer stays',
             image: 'https://cdn.theblueground.com/website/static/img/feel-at-home-lg.f1b3ebc19f9e23c73ba6.jpg',
             imageAlt: 'A furnished Blueground apartment',
             text: 'Furnished apartments for anyone planning a longer stay in Paris.',
@@ -82,6 +84,7 @@ export const SECTIONS = [
           },
           {
             name: 'Clinton & Reed',
+            short: 'Help finding a long-term apartment',
             image: 'https://images.unsplash.com/photo-1756476871898-b0040294197a?auto=format&fit=crop&w=480&q=80',
             imageAlt: 'A window looking onto Montmartre buildings',
             text: 'For anyone relocating to Paris or looking for a longer-term apartment. They’re a wonderful team to work with, and you can mention my name when you contact them!',
@@ -114,6 +117,7 @@ export const SECTIONS = [
           },
           {
             name: 'Walking & Talking Tours',
+            short: 'Affordable neighborhood tours',
             image: 'https://walkingandtalkingtours.com/wp-content/uploads/Our_Tours/Marais_Tour_Vosges.webp',
             imageAlt: 'A food tour in Le Marais',
             text: 'A more affordable guided tour option, with tours of Le Marais, the Latin Quarter and Montmartre. Tours are approximately €33 per person.',
@@ -124,6 +128,7 @@ export const SECTIONS = [
           },
           {
             name: '2CV Tours',
+            short: 'See Paris from a classic French car',
             image: '/videos/rec-2cv.webp',
             imageAlt: 'A classic Citroën 2CV under the Eiffel Tower',
             text: 'A fun way to discover Paris in a classic French car.',
@@ -137,6 +142,7 @@ export const SECTIONS = [
         items: [
           {
             name: 'On Rue Tatin',
+            short: 'Cook with Susan Herrmann Loomis at her home',
             image: 'https://onruetatin.com/wp-content/uploads/2026/04/susan-throwing-flour.jpg',
             imageAlt: 'Susan Herrmann Loomis cooking',
             text: 'An authentic French cooking class with cookbook author Susan Herrmann Loomis, in her Parisian home.',
@@ -147,6 +153,7 @@ export const SECTIONS = [
           },
           {
             name: 'Croissant-making class',
+            short: 'A hands-on class with a French chef',
             image: '/videos/rec-croissant.webp',
             imageAlt: 'Rolling croissant dough at a pastry class',
             text: 'A hands-on French pastry class in Paris with a French chef.',
@@ -164,6 +171,7 @@ export const SECTIONS = [
           },
           {
             name: 'Perfume experience with Madeline Bobo',
+            short: 'Find your signature scent in Le Marais',
             image: 'https://a0.muscache.com/im/pictures/Mt/MtTemplate-4385902/original/6929a1d3-cc49-49f3-92f2-b7fd68b8fffa.jpeg?im_w=480',
             imageAlt: 'Perfume tasting in Le Marais',
             text: 'A personalized perfume-shopping experience where you can discover different fragrances and find your signature scent.',
@@ -186,6 +194,7 @@ export const SECTIONS = [
         items: [
           {
             name: 'Le Butter Shop',
+            short: 'French butter, sealed to fly home',
             image: '/videos/rec-butter.webp',
             imageAlt: 'French butter spread on fresh bread',
             fave: true,
@@ -197,6 +206,7 @@ export const SECTIONS = [
           },
           {
             name: 'Pharmacie Monge',
+            short: 'My French pharmacy for skincare',
             image: 'https://images.unsplash.com/photo-1763142165324-0d4014c89d97?auto=format&fit=crop&w=480&q=80',
             imageAlt: 'A pharmacy on a Paris street corner',
             text: 'My French pharmacy for skincare, beauty, and pharmacy essentials. Show the QR code for my discount, and grab my free shopping guide before you go.',
@@ -221,6 +231,7 @@ export const SECTIONS = [
         items: [
           {
             name: 'Better Than Cream',
+            short: 'My HydraFacial after the long flight',
             image: 'https://www.betterthancream.co/cdn/shop/files/BTC-018-Modifier_1000x.jpg?v=1683042973',
             imageAlt: 'Inside Better Than Cream',
             fave: true,
@@ -232,6 +243,7 @@ export const SECTIONS = [
           },
           {
             name: 'Dani Garka',
+            short: 'My go-to for hair and makeup',
             image: '/videos/rec-dani.webp',
             imageAlt: 'Hair and makeup by Dani Garka by the Seine',
             text: 'My go-to for professional hair and makeup in Paris. Tell her I sent you!',
@@ -253,6 +265,7 @@ export const SECTIONS = [
         items: [
           {
             name: 'Bounce',
+            short: 'Luggage storage all over Paris',
             image: 'https://images.unsplash.com/photo-1554168603-11104d546b86?auto=format&fit=crop&w=480&q=80',
             imageAlt: 'Gare du Nord, Paris',
             text: 'Easy luggage storage all over Paris, especially handy if you arrive before check-in.',
@@ -263,6 +276,7 @@ export const SECTIONS = [
           },
           {
             name: 'Custom itineraries with Kylee',
+            short: 'Custom itineraries and trip support',
             image: 'https://kyleeinfrance.com/wp-content/uploads/2026/04/IMG_1772-768x1024.jpg',
             imageAlt: 'Kylee in Paris',
             text: 'For a personalized Paris itinerary or extra support during your trip, from restaurant reservations to help while you’re in France.',

@@ -55,6 +55,49 @@ function Coupon({ offer, code }) {
   );
 }
 
+function Row({ item }) {
+  const [showQr, setShowQr] = useState(false);
+  const [imgOk, setImgOk] = useState(true);
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(item.code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch (e) {
+      /* clipboard blocked: the code stays readable on the pill */
+    }
+  };
+  const offer = item.offer && item.offer.length > 22 ? item.offer.replace(/ when you use my name at checkout/, '') : item.offer;
+  return (
+    <div className="cx-row-wrap">
+      <article className="cx-row">
+        <div className="cx-row-img">
+          {item.image && imgOk ? <img src={item.image} alt={item.imageAlt || ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setImgOk(false)} /> : <span aria-hidden="true">{item.name.charAt(0)}</span>}
+        </div>
+        <div className="cx-row-body">
+          <h4>
+            {item.href ? <a className="cx-row-link" href={item.href} {...external(item.href)}>{item.name}</a> : item.name}
+          </h4>
+          <p className="cx-row-short">{item.short || item.text}</p>
+          {item.code && (
+            <button type="button" className="cx-pill" onClick={copy} aria-label={`Copy code ${item.code}`}>
+              {copied ? 'Copied!' : `${item.code} · ${offer}`}
+            </button>
+          )}
+          {!item.code && item.qr && (
+            <button type="button" className="cx-pill" onClick={() => setShowQr(!showQr)} aria-expanded={showQr}>
+              {showQr ? 'Hide my QR code' : 'QR code · in-store discount'}
+            </button>
+          )}
+        </div>
+        {item.href && <span className="cx-row-arrow" aria-hidden="true">→</span>}
+      </article>
+      {item.qr && showQr && <img className="cx-qr" src={item.qr} alt={`QR code for ${item.name}`} />}
+    </div>
+  );
+}
+
 function Pick({ item }) {
   const [showQr, setShowQr] = useState(false);
   const [imgOk, setImgOk] = useState(true);
@@ -111,7 +154,7 @@ function Group({ group }) {
       )}
       {group.items && (
         <div className="cx-picks">
-          {group.items.map((item) => <Pick item={item} key={item.name} />)}
+          {[...group.items].sort((a, b) => (b.fave ? 1 : 0) - (a.fave ? 1 : 0)).map((item) => (item.fave ? <Pick item={item} key={item.name} /> : <Row item={item} key={item.name} />))}
         </div>
       )}
     </div>
