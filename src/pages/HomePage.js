@@ -80,7 +80,7 @@ function HomePage() {
           )}
           {showNote === 'sent' && (
             <>
-              <span className="es-text-bubble">Let me help you find your way around 👇</span>
+              <span className="es-text-bubble">Hi! Let me help you find your way around.</span>
               <span className="es-text-meta">Delivered</span>
             </>
           )}
