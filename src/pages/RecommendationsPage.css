@@ -216,9 +216,9 @@
 
 /* ---- link-list rows: thumb, name, one line, code pill, arrow ---- */
 .cx-row-wrap { min-width: 0; }
-.cx-row { position: relative; display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 1.3rem; padding: 1rem 1.4rem 1rem 1rem; background: #fff; border: 1px solid var(--es-line); transition: box-shadow 0.25s ease, transform 0.25s ease; }
+.cx-row { position: relative; display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 1.3rem; padding: 1rem 1.4rem 1rem 1rem; background: #fff; border: 1px solid var(--es-line); transition: box-shadow 0.25s ease, transform 0.25s ease; }
 .cx-row:hover { box-shadow: 0 10px 28px rgba(140, 92, 80, 0.12); transform: translateY(-2px); }
-.cx-row-img { width: 76px; height: 92px; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--es-cream); display: flex; align-items: center; justify-content: center; position: relative; }
+.cx-row-img { width: 118px; height: 146px; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--es-cream); display: flex; align-items: center; justify-content: center; position: relative; }
 .es .cx-row-img img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: center 30%; animation: none; }
 .es .cx-row-img img:hover { transform: none; }
 .es .cx-row-img > span { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-sub); color: var(--es-rose); margin-top: 0.4rem; }
@@ -234,7 +234,7 @@
 .cx-row-wrap .cx-qr { display: block; margin: 0.8rem auto 0; }
 .cx-picks:has(.cx-row-wrap) { gap: 1rem 1.2rem; }
 @media (max-width: 760px) {
-  .cx-row { grid-template-columns: 62px 1fr auto; gap: 1rem; padding: 0.85rem 1rem 0.85rem 0.85rem; }
-  .cx-row-img { width: 62px; height: 76px; }
+  .cx-row { grid-template-columns: 92px 1fr auto; gap: 1rem; padding: 0.85rem 1rem 0.85rem 0.85rem; }
+  .cx-row-img { width: 92px; height: 114px; }
 }
 .es .cx-row a.cx-row-link { font-family: 'Cormorant Garamond', Georgia, serif !important; }
