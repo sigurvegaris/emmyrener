@@ -149,8 +149,10 @@
 .es-hero-card h1 { margin: 0.2rem 0 1.4rem; font-size: var(--t-title); font-weight: 400; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
 .es .es-hero-card p.es-hero-lede { margin: 0 auto 1.5rem; max-width: 360px; font-weight: 300; font-size: var(--t-body); line-height: 1.75; color: var(--es-body); }
 @media (max-width: 899.98px) {
-  .es-hero { padding-top: 86px; }
-  .es-hero-card { position: relative; left: auto; top: auto; transform: none; width: auto; margin: -3.2rem 1.2rem 0; padding: 2rem 1.4rem 2.1rem; }
+  .es-hero { padding-top: 86px; display: grid; }
+  /* phones: the collage is the backdrop and the card floats on it, near the top */
+  .es-hero > .es-hero-pic, .es-hero > .es-hero-card { grid-area: 1 / 1; }
+  .es-hero-card { position: relative; z-index: 2; align-self: start; left: auto; top: auto; transform: none; width: auto; margin: 5vh 1rem 1.5rem; padding: 2rem 1.4rem 2.1rem; }
 }
 @media (min-width: 900px) { .es-hero { padding-top: 72px; } }
 
@@ -259,7 +261,7 @@ a.es-card:hover { border-color: var(--es-rose); }
 .es .es-chat .es-text-bubble::after { right: auto; left: -5px; background: #e9e9eb; border-bottom-left-radius: 0; border-bottom-right-radius: 14px 12px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .es .es-chat .es-text-bubble.es-me { align-self: flex-end; margin: 6px 6px 0 0; background: linear-gradient(180deg, #3b9bff, #0a7cff); color: #fff; transform-origin: 100% 100%; }
 .es .es-chat .es-text-bubble.es-me::after { left: auto; right: -5px; background: #0a7cff; border-bottom-right-radius: 0; border-bottom-left-radius: 14px 12px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-@media (max-width: 899.98px) { .es-hero-card.es-chat { width: auto; padding: 1.4rem 1.1rem 1.3rem; } }
+@media (max-width: 899.98px) { .es-hero-card.es-chat { width: auto; padding: 1.4rem 1.1rem 1.3rem; background: rgba(255,255,255,0.93); box-shadow: 0 20px 50px -10px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); } }
 
 /* Home: Emmy's one-time text message ("let me help you") before gliding to the main buttons */
 .es-text-note { position: absolute; left: 50%; top: calc(100% + 16px); z-index: 5; transform: translateX(-50%); width: max-content; max-width: 90vw; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; pointer-events: none; }
