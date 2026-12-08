@@ -12,7 +12,7 @@ const GUIDES = [
     id: 'best-bites',
     eyebrow: '25 Best Bites in Paris',
     title: '25 Best Bites in Paris',
-    headline: 'My Paris Guides',
+    headline: 'You’ll remember these places as much as I do.',
     sub: 'My food map has the 25 spots I send friends before they visit, with exactly where to go and what to order.',
     image: '/videos/phone1.jpg',
     imageAlt: 'The 25 Best Bites in Paris guide open on a phone',
@@ -125,7 +125,7 @@ function Guide({ g }) {
       </section>
 
       <section className="gd-close">
-        <h2 className="gd-h2">Let’s see if one of these becomes the best thing you’ve ever eaten.</h2>
+        <h2 className="gd-h2">Let’s see if one of these becomes the best thing you’ve ever eaten, ’cause I think one might.</h2>
         <BuyBox g={g} />
         <p className="gd-note">More guides coming soon.</p>
       </section>
