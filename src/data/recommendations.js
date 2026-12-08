@@ -197,6 +197,8 @@ export const SECTIONS = [
           },
           {
             name: 'Pharmacie Monge',
+            image: 'https://images.unsplash.com/photo-1763142165324-0d4014c89d97?auto=format&fit=crop&w=480&q=80',
+            imageAlt: 'A pharmacy on a Paris street corner',
             text: 'My French pharmacy for skincare, beauty, and pharmacy essentials. Show the QR code for my discount, and grab my free shopping guide before you go.',
             href: 'https://www.canva.com/design/DAHFDy9gRbc/jE_bz5FsxDNpHDOXo9XwGA/view',
             button: 'Free shopping guide',
