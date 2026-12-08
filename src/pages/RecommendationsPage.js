@@ -32,6 +32,8 @@ function external(href) {
   return href && href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 }
 
+const igHandle = (url) => `@${url.replace(/\/+$/, '').split('/').pop()}`;
+
 function Row({ item }) {
   const [showQr, setShowQr] = useState(false);
   const [imgOk, setImgOk] = useState(true);
@@ -57,6 +59,7 @@ function Row({ item }) {
             {item.href ? <a className="cx-row-link" href={item.href} {...external(item.href)}>{item.name}</a> : item.name}
           </h4>
           <p className="cx-row-short">{item.short || item.text}</p>
+          {item.ig && <a className="cx-row-ig" href={item.ig} {...external(item.ig)}>{igHandle(item.ig)} on Instagram</a>}
           {item.code && (
             <button type="button" className="cx-pill" onClick={copy} aria-label={`Copy code ${item.code}`}>
               {copied ? 'Copied!' : `${item.code} · ${offer}`}
@@ -109,6 +112,7 @@ function Pick({ item }) {
         {item.code ? <CodePill offer={item.offer} code={item.code} /> : item.offer && <p className="cx-perk">{item.offer}</p>}
         <div className="cx-actions">
           {item.href && <a className="cx-btn cx-btn-sm" href={item.href} {...external(item.href)}>{item.button || 'Visit'}</a>}
+          {item.ig && <a className="cx-link" href={item.ig} {...external(item.ig)}>{igHandle(item.ig)}</a>}
           {item.qr && (
             <button type="button" className="cx-link" onClick={() => setShowQr(!showQr)} aria-expanded={showQr}>
               {showQr ? 'Hide QR code' : 'Show QR code'}

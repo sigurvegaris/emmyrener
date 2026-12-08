@@ -10,6 +10,7 @@
 //   offer    optional discount line, e.g. "10% off"
 //   code     optional code to show next to the offer
 //   qr       optional QR code image, shown when "Show QR code" is tapped
+//   ig       optional Instagram profile link
 //   fave     true to mark the pick as one of Emmy's favorites
 // Codes listed in DISCOUNT_CODES below appear in the "My Discount Codes" table.
 
@@ -248,6 +249,8 @@ export const SECTIONS = [
             imageAlt: 'Hair and makeup by Dani Garka by the Seine',
             text: 'My go-to for professional hair and makeup in Paris. Tell her I sent you!',
             href: 'https://www.fresha.com/p/dani-garka-6128040?share=true&pId=2760275',
+            button: 'Book',
+            ig: 'https://www.instagram.com/danigarka.hmua/',
           },
         ],
       },

@@ -312,3 +312,5 @@
 .cx-arches .a0 img { object-position: 50% 100%; }
 .cx-arches .a1 img, .cx-arches .a2 img { object-position: 50% 100%; }
 @media (max-width: 600px) { .cx-open { background-size: auto, 380px auto; } }
+
+.es .cx-row a.cx-row-ig { position: relative; z-index: 2; display: inline-block; margin-top: 0.3rem; font-size: var(--t-small); letter-spacing: 0.03em; color: var(--es-rose-dark); text-decoration: underline; text-underline-offset: 3px; }
