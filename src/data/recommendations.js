@@ -25,29 +25,29 @@ export const SECTIONS = [
       {
         title: 'My favorite neighborhoods',
         intro: [
-          'Where you stay shapes your whole trip, so pick a neighborhood where you can grab a croissant downstairs and walk home from dinner. These are the ones I send my friends from home to:',
+          'Stay where you can grab a croissant downstairs and walk home from dinner.',
         ],
-        outro: 'Personally, I wouldn’t prioritize the 8th or 16th arrondissements if you’re looking for a neighborhood feel and a more authentic Parisian experience. They’re grand and beautiful, but mostly offices, luxury shops and quiet residential streets that can feel empty in the evening.',
+        outro: 'I’d skip the 8th and 16th: beautiful, but quiet and empty at night.',
         neighborhoods: [
           {
             name: 'Pigalle / South Pigalle',
             area: '9th',
-            text: 'My pick for food lovers. Rue des Martyrs is one long line of bakeries, cheese shops and cafés, and the side streets are full of cocktail bars and cute boutique hotels. Stay south of the boulevard for the buzz without the grit.',
+            text: 'Rue des Martyrs bakeries, cheese shops and cocktail bars. My pick for food lovers.',
           },
           {
             name: 'Le Marais',
             area: '3rd & 4th',
-            text: 'Cobblestone lanes, hidden courtyards and Place des Vosges, plus the best boutique shopping and falafel in the city. Central, very walkable, and one of the few areas where shops are open on Sundays. Expect weekend crowds.',
+            text: 'Cobblestone lanes, boutiques and falafel, with shops open on Sundays.',
           },
           {
             name: 'Lower Montmartre',
             area: '18th',
-            text: 'The village side of Paris, and the one that looks like the movies: the Abbesses square, little cafés and wine bars, and the walk up to Sacré-Cœur. The lower slopes give you the charm without the tourist crush at the top (bring comfy shoes for the hills!).',
+            text: 'Village charm, little wine bars and the walk up to Sacré-Cœur.',
           },
           {
             name: 'Saint-Germain-des-Prés',
             area: '6th',
-            text: 'The Left Bank Paris you’ve pictured: Café de Flore, bookshops, pastry shops and the Luxembourg Gardens, with the Seine and the Musée d’Orsay a short walk away. Elegant, a little quieter at night, and on the pricier side. Perfect for a first trip.',
+            text: 'Classic Left Bank cafés, bookshops and the Luxembourg Gardens. Perfect for a first trip.',
           },
         ],
       },

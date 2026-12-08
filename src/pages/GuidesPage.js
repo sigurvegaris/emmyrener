@@ -34,7 +34,7 @@ function GuidesPage() {
           <div className="es-narrow">
                         <h1 className="es-h1">My Guides</h1>
             <p className="es-lede">
-              After living in Paris and trying hundreds of places, I have pulled together a list of my favorite spots in Paris. It is easy to be swept up in the spots you see on Instagram, or hear about on TikTok, but I pride myself in curating a true list of spots from a local who understands the Paris food scene and wants to bring you the best of the best. A lot of places on this guide you will have never seen me post about on my social media - because I genuinely don't want these places to reach the masses. Some of the best restaurants in Paris only have 16 seats! I hope you enjoy and I am entrusting you with this list of my favorites - so go spoil yourself rotten and order the dessert at breakfast, lunch, and dinner! Bon appetit!
+              After years of living in Paris and trying hundreds of places, these are my true favorites, not just the spots you see on Instagram or TikTok. Many I’ve never posted, because I don’t want them to reach the masses (some of the best restaurants here only have 16 seats!). So go spoil yourself and order dessert at every meal. Bon appétit!
             </p>
           </div>
         </section>

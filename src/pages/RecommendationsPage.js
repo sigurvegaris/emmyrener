@@ -203,7 +203,7 @@ function RecommendationsPage() {
           <div className="cx-title">
             <p className="cx-eyebrow">Le carnet d’adresses</p>
             <h1>My Paris Recommendations</h1>
-            <p className="cx-lede">The places I send my friends from home to, from an American who lives here: where to stay, what to eat and do, and my discount codes wherever I have one.</p>
+            <p className="cx-lede">Where to stay, what to do and my discount codes, from an American who lives here.</p>
           </div>
         </header>
 
@@ -260,7 +260,7 @@ function RecommendationsPage() {
         <section className="cx-dm">
           <p className="cx-eyebrow">Still deciding?</p>
           <h2>Ask me anything</h2>
-          <p>Planning your first (or fifth) trip? DM me on Instagram and I’ll help you figure out what works for you.</p>
+          <p>Planning a trip? DM me on Instagram.</p>
           <a className="cx-btn ghost" href="https://instagram.com/emmyrener" target="_blank" rel="noopener noreferrer">Message @emmyrener</a>
         </section>
         <Footer />

@@ -43,7 +43,7 @@ function HomePage() {
             <div className="es-narrow es-intro">
               <p className="es-script es-intro-hi">Hi, I’m Emmy!</p>
               <p className="es-lede">
-                I’m an American living in Paris, and I’ve spent the past few years curating a collection of my favorite places, experiences, and things to do in the city. Whether it’s your first visit or your tenth, I’m here to help you discover a side of Paris you’ll fall in love with.
+                I’m an American living in Paris, sharing my favorite places, experiences and things to do. Whether it’s your first visit or your tenth, I’ll help you find a side of Paris you’ll fall in love with.
               </p>
               <div className="es-btn-row">
                 <Link to="/guides" className="es-btn">My Paris Guides</Link>

@@ -238,3 +238,49 @@
   .cx-row-img { width: 92px; height: 114px; }
 }
 .es .cx-row a.cx-row-link { font-family: 'Cormorant Garamond', Georgia, serif !important; }
+
+/* ---------- Compact pass: less scroll ---------- */
+.cx-open { padding: 2rem 1.5rem 0; }
+.cx-arches { max-width: 620px; gap: 1.1rem; }
+.cx-arches .cx-arch { aspect-ratio: 3 / 3.4; }
+.cx-arches .a1 { aspect-ratio: 3 / 3.8; }
+.cx-title { max-width: 640px; margin-top: -3rem; padding: 1.7rem 2rem 1.6rem; }
+.es .cx-title h1 { margin-bottom: 0.6rem; }
+.cx-contents { margin-top: 1.8rem; }
+.cx-chapter { padding: 2.4rem 1.5rem 2rem; }
+.cx-chapter-head { grid-template-columns: 96px 1fr; gap: 1.6rem; align-items: center; padding-bottom: 1.4rem; }
+.cx-arch-lg { aspect-ratio: 3 / 3.9; }
+.es .cx-monogram span { margin-top: 0.5rem; font-size: 2.2rem; }
+.es .cx-chapter-head .cx-eyebrow { margin-bottom: 0.3rem; }
+.es .cx-chapter-head h2 { margin-bottom: 0.2rem; }
+.cx-group { margin-top: 2rem; }
+.es h3.cx-group-title { margin-bottom: 1rem; }
+.cx-hoods { grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 1rem; }
+.cx-hoods li { padding-top: 0.7rem; }
+.es .cx-hood-area { margin-bottom: 0.35rem; }
+.es .cx-hoods p { line-height: 1.55; }
+.es p.cx-aside { margin-top: 1.2rem; padding: 0.8rem 1.2rem; }
+.cx-card.is-fave .cx-card-img { min-height: 250px; }
+.cx-card.is-fave .cx-card-body { padding: 1.5rem 1.8rem; }
+.es p.cx-next { margin-top: 1.8rem; }
+.cx-retreat img { min-height: 300px; max-height: 380px; }
+.cx-retreat-card { padding: 2rem 2.2rem; }
+.cx-dm { padding: 2.4rem 1.5rem 2.8rem; }
+.es .cx-dm p:not(.cx-eyebrow) { margin-bottom: 1.1rem; }
+@media (max-width: 860px) {
+  .cx-hoods { grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; }
+  .cx-chapter-head { grid-template-columns: 76px 1fr; gap: 1.1rem; }
+}
+@media (max-width: 760px) {
+  .cx-open { padding: 1.4rem 1rem 0; }
+  .cx-title { margin-top: -2rem; padding: 1.3rem 1rem 1.2rem; }
+  .cx-contents { margin-top: 1.2rem; }
+  .cx-chapter { padding: 1.8rem 1.1rem 1.6rem; }
+  .cx-retreat img { height: 220px; min-height: 0; }
+  .cx-retreat-card { padding: 1.6rem 1.2rem 1.9rem; }
+  .cx-card.is-fave .cx-card-img { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .es .cx-title h1 { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
+  .cx .cx-retreat img { height: 220px !important; min-height: 0 !important; max-height: 220px; }
+}
