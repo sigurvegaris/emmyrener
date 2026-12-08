@@ -15,7 +15,7 @@ const PARIS_PHOTOS = [
 // The first time someone starts scrolling down from the hero, Emmy offers to help
 // and glides them to the two main buttons and the photo row. Once per visit.
 function useGuidedScroll(targetRef) {
-  const [note, setNote] = useState(false);
+  const [note, setNote] = useState(false); // false | 'typing' | 'sent'
   useEffect(() => {
     if (sessionStorage.getItem('emmy-guided') || window.scrollY > 40) return undefined;
     let fired = false;
@@ -25,15 +25,16 @@ function useGuidedScroll(targetRef) {
       fired = true;
       sessionStorage.setItem('emmy-guided', '1');
       remove();
-      setNote(true);
+      setNote('typing');
       const html = document.documentElement;
       html.style.overflow = 'hidden';
+      timers.push(setTimeout(() => setNote('sent'), 450));
       timers.push(setTimeout(() => {
         html.style.overflow = '';
         const top = targetRef.current.getBoundingClientRect().top + window.scrollY - 200;
         window.scrollTo({ top, behavior: 'smooth' });
-      }, 1100));
-      timers.push(setTimeout(() => setNote(false), 2600));
+      }, 1150));
+      timers.push(setTimeout(() => setNote(false), 2700));
     };
     const onScroll = () => { if (window.scrollY > 4) go(); };
     const onWheel = (e) => { if (e.deltaY > 0) go(); };
@@ -61,11 +62,14 @@ function HomePage() {
   return (
     <PageTransition>
       <div className="es">
-        <div className={`es-guide-note${showNote ? ' on' : ''}`} role="status" aria-live="polite">
-          {showNote && (
+        <div className={`es-text-note${showNote ? ' on' : ''}`} role="status" aria-live="polite">
+          {showNote === 'typing' && (
+            <span className="es-text-bubble es-typing" aria-hidden="true"><i /><i /><i /></span>
+          )}
+          {showNote === 'sent' && (
             <>
-              <span className="es-guide-note-text">Let me help you find your way around</span>
-              <span className="es-guide-note-arrow" aria-hidden="true">↓</span>
+              <span className="es-text-bubble">Let me help you find your way around 👇</span>
+              <span className="es-text-meta">Delivered</span>
             </>
           )}
         </div>
