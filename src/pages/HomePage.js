@@ -79,7 +79,7 @@ function HomePage() {
             <div className="es-hero-card es-chat">
               <div className="es-chat-head">
                 <img className="es-chat-avatar" src="/videos/emmy-avatar.webp" width="160" height="160" alt="Emmy" />
-                <h1 className="es-chat-name">Bonjour from Emmy <span aria-hidden="true">›</span></h1>
+                <h1 className="es-chat-name">Emmy in Paris <span aria-hidden="true">›</span></h1>
               </div>
               <p className="es-chat-time">Today</p>
               <div className="es-chat-thread" role="log" aria-live="polite">
