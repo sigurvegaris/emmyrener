@@ -301,3 +301,8 @@
   .es .cx-contents a { padding: 0.45rem 0.85rem; }
 }
 .es p.cx-fave-tag { margin: 0 0 0.5rem; color: var(--es-rose); }
+
+/* faves use the same code pill as the rows (Victor 2026-12-08: no dashed cut-out ticket) */
+.es .cx-card .cx-pill { display: inline-block !important; width: auto !important; min-height: 0 !important; margin: 0 0 1.2rem; padding: 0.4rem 0.85rem !important; background: #f3e4de !important; border: 0 !important; border-radius: 3px !important; font-family: 'Jost', sans-serif !important; font-size: var(--t-small) !important; font-weight: 600; letter-spacing: 0.06em; line-height: 1.3 !important; color: var(--es-rose-dark) !important; cursor: pointer; text-align: left; }
+.cx-code-rows { margin-top: 0.4rem; }
+.es .cx-chapter .cx-card .cx-pill { align-self: flex-start; width: auto !important; max-width: 100%; }

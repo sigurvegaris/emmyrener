@@ -31,29 +31,6 @@ function external(href) {
   return href && href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 }
 
-function Coupon({ offer, code }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch (e) {
-      /* clipboard blocked: the code stays readable on the ticket */
-    }
-  };
-  return (
-    <button type="button" className="cx-coupon" onClick={copy} aria-label={`Copy code ${code}`}>
-      <span className="cx-coupon-offer">{offer || 'My discount'}</span>
-      <span className="cx-coupon-code">
-        <small>Code</small>
-        <strong>{code}</strong>
-      </span>
-      <span className="cx-coupon-copy">{copied ? 'Copied' : 'Copy'}</span>
-    </button>
-  );
-}
-
 function Row({ item }) {
   const [showQr, setShowQr] = useState(false);
   const [imgOk, setImgOk] = useState(true);
@@ -97,6 +74,25 @@ function Row({ item }) {
   );
 }
 
+function CodePill({ code, offer }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch (e) {
+      /* clipboard blocked: the code stays readable on the pill */
+    }
+  };
+  const short = offer && offer.length > 22 ? offer.replace(/ when you use my name at checkout/, '') : offer;
+  return (
+    <button type="button" className="cx-pill" onClick={copy} aria-label={`Copy code ${code}`}>
+      {copied ? 'Copied!' : `${code} · ${short || 'My discount'}`}
+    </button>
+  );
+}
+
 function Pick({ item }) {
   const [showQr, setShowQr] = useState(false);
   const [imgOk, setImgOk] = useState(true);
@@ -109,7 +105,7 @@ function Pick({ item }) {
         {item.fave && <p className="cx-eyebrow cx-fave-tag">♥ One of my favorites</p>}
         <h4>{item.name}</h4>
         <p className="cx-text">{item.text}</p>
-        {item.code ? <Coupon offer={item.offer} code={item.code} /> : item.offer && <p className="cx-perk">{item.offer}</p>}
+        {item.code ? <CodePill offer={item.offer} code={item.code} /> : item.offer && <p className="cx-perk">{item.offer}</p>}
         <div className="cx-actions">
           {item.href && <a className="cx-btn cx-btn-sm" href={item.href} {...external(item.href)}>{item.button || 'Visit'}</a>}
           {item.qr && (
@@ -160,15 +156,22 @@ function Group({ group }) {
   );
 }
 
-function CodeRow({ c }) {
-  const copyable = c.code && c.code !== 'QR code';
-  return (
-    <li className="cx-code-card">
-      <a className="cx-code-brand" href={c.href} {...external(c.href)}>{c.brand}</a>
-      <p className="cx-code-meta">{c.what}</p>
-      {copyable ? <Coupon offer={c.offer} code={c.code} /> : <p className="cx-perk">{c.offer} with my QR code</p>}
-    </li>
-  );
+const ALL_ITEMS = SECTIONS.flatMap((sec) => sec.groups.flatMap((g) => g.items || []));
+
+// A codes-table entry shown as a row, borrowing the matching pick's photo and one-liner.
+function codeItem(c) {
+  const match = ALL_ITEMS.find((it) => it.name === c.brand || it.name.startsWith(c.brand)) || {};
+  const qr = c.code === 'QR code';
+  return {
+    name: c.brand,
+    image: match.image,
+    imageAlt: match.imageAlt,
+    short: match.short || c.what,
+    href: c.href,
+    code: qr ? undefined : c.code,
+    offer: c.offer,
+    qr: qr ? match.qr : undefined,
+  };
 }
 
 function RecommendationsPage() {
@@ -230,7 +233,7 @@ function RecommendationsPage() {
             {section && section.groups.map((g, i) => <Group group={g} key={g.title || i} />)}
             {active === 'discount-codes' && (
               <>
-                <ul className="cx-codes">{DISCOUNT_CODES.map((c) => <CodeRow c={c} key={c.brand} />)}</ul>
+                <div className="cx-picks cx-code-rows">{DISCOUNT_CODES.map((c) => <Row item={codeItem(c)} key={c.brand} />)}</div>
               </>
             )}
             {index < TABS.length - 1 && (
