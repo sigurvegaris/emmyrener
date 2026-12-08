@@ -48,7 +48,7 @@ function GuidesPage() {
               <div>
                 <p className="es-eyebrow">Paris · Food</p>
                 <h2 className="es-h2" style={{ textAlign: 'inherit' }}>{g.title}</h2>
-                <p className="es-script" style={{ fontSize: '1.4rem', margin: '0 0 1rem' }}>{g.tagline}</p>
+                <p className="es-script" style={{ fontSize: 'var(--t-lead)', margin: '0 0 1rem' }}>{g.tagline}</p>
                 <p className="es-text">{g.blurb}</p>
                 <ul className="es-ticks">
                   {g.inside.map((item) => (

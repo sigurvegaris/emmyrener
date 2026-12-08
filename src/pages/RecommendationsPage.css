@@ -4,7 +4,7 @@
 .cx { --cx-gold: #c2a878; background: #fff; }
 .cx img { display: block; animation: none; }
 .es .cx img:hover { transform: none; }
-.es .cx-eyebrow { margin: 0 0 0.7rem; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.es .cx-eyebrow { margin: 0 0 0.7rem; font-size: var(--t-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
 .cx-mt { margin-top: 2.4rem !important; }
 
 /* arch frames */
@@ -18,14 +18,14 @@
 .cx-arches .a1 { aspect-ratio: 3 / 4.9; }
 .cx-title { position: relative; max-width: 760px; margin: -4.5rem auto 0; padding: 2.8rem 2.5rem 2.6rem; background: #fff; text-align: center; border: 1px solid var(--es-line); }
 .cx-title::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(194, 168, 120, 0.45); pointer-events: none; }
-.es .cx-title h1 { margin: 0 0 1rem; font-size: clamp(2.1rem, 4.6vw, 3.5rem); font-weight: 400; line-height: 1.08; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
-.es .cx-lede { max-width: 470px; margin: 0 auto; font-weight: 300; font-size: 1.02rem; line-height: 1.8; color: var(--es-body); }
+.es .cx-title h1 { margin: 0 0 1rem; font-size: var(--t-title); font-weight: 400; line-height: 1.08; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
+.es .cx-lede { max-width: 470px; margin: 0 auto; font-weight: 300; font-size: var(--t-body); line-height: 1.8; color: var(--es-body); }
 
 /* ---------- Contents (tabs) ---------- */
 .cx-contents { position: sticky; top: 72px; z-index: 6; display: flex; justify-content: center; margin-top: 3rem; background: rgba(255, 255, 255, 0.97); border-top: 1px solid var(--es-line); border-bottom: 1px solid var(--es-line); scroll-margin-top: 72px; }
 .es .cx-contents a { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.95rem 1.4rem 0.85rem; color: var(--es-ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.2s ease, border-color 0.2s ease; }
-.es .cx-contents .n { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 1rem; color: var(--cx-gold); }
-.es .cx-contents .t { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.es .cx-contents .n { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-body); color: var(--cx-gold); }
+.es .cx-contents .t { font-size: var(--t-label); letter-spacing: 0.2em; text-transform: uppercase; }
 .es .cx-contents a:hover, .es .cx-contents a.on { color: var(--es-rose); }
 .es .cx-contents a.on { border-bottom-color: var(--es-rose); }
 
@@ -36,34 +36,34 @@
 .cx-arch-lg { aspect-ratio: 3 / 4; }
 .cx-monogram { display: flex; align-items: center; justify-content: center; background: var(--es-cream); box-shadow: inset 0 0 0 1px var(--cx-gold), inset 0 0 0 8px var(--es-cream), inset 0 0 0 9px rgba(194, 168, 120, 0.5); }
 .es .cx-monogram span { margin-top: 1.5rem; font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 3.6rem; letter-spacing: 0.04em; color: var(--es-rose); }
-.es .cx-chapter-head h2 { margin: 0 0 0.6rem; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; letter-spacing: 0.05em; text-transform: uppercase; color: var(--es-ink); }
-.es .cx-tagline { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 1.45rem; color: var(--es-rose); }
+.es .cx-chapter-head h2 { margin: 0 0 0.6rem; font-size: var(--t-h2); font-weight: 400; line-height: 1.05; letter-spacing: 0.05em; text-transform: uppercase; color: var(--es-ink); }
+.es .cx-tagline { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-sub); color: var(--es-rose); }
 .cx-chapter-body { max-width: 760px; margin: 0 auto; }
 
 .cx-group { margin-top: 3rem; }
-.es h3.cx-group-title { display: flex; align-items: center; gap: 1.2rem; margin: 0 0 1.4rem; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.es h3.cx-group-title { display: flex; align-items: center; gap: 1.2rem; margin: 0 0 1.4rem; font-size: var(--t-label); font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
 .es h3.cx-group-title::before, .es h3.cx-group-title::after { content: ''; flex: 1; height: 1px; background: var(--es-line); }
 .es h3.cx-group-title span { font-family: 'Jost', sans-serif !important; }
-.es p.cx-intro { margin: 0 0 1rem; font-weight: 300; font-size: 1.02rem; line-height: 1.85; color: var(--es-body); }
+.es p.cx-intro { margin: 0 0 1rem; font-weight: 300; font-size: var(--t-body); line-height: 1.85; color: var(--es-body); }
 .cx-center { text-align: center; }
-.es p.cx-aside { margin: 1.6rem 0 0; padding: 1.4rem 1.6rem; background: var(--es-cream-soft); font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 1.2rem; line-height: 1.6; color: var(--es-ink); text-align: center; }
+.es p.cx-aside { margin: 1.6rem 0 0; padding: 1.4rem 1.6rem; background: var(--es-cream-soft); font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-lead); line-height: 1.6; color: var(--es-ink); text-align: center; }
 
 /* neighborhoods: a numbered two-by-two spread */
 .cx-hoods { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 3rem; margin: 2rem 0 0; padding: 0; }
 .cx-hoods li { position: relative; padding-top: 1.1rem; border-top: 1px solid var(--es-ink); }
-.es .cx-hood-num { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 1.1rem; color: var(--cx-gold); }
-.es .cx-hoods h4 { margin: 0.2rem 0 0.1rem; font-size: 1.7rem; font-weight: 400; line-height: 1.15; color: var(--es-ink); }
-.es .cx-hood-area { display: block; margin-bottom: 0.7rem; font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--es-muted); }
-.es .cx-hoods p { margin: 0; font-weight: 300; font-size: 0.95rem; line-height: 1.75; color: var(--es-body); }
+.es .cx-hood-num { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-lead); color: var(--cx-gold); }
+.es .cx-hoods h4 { margin: 0.2rem 0 0.1rem; font-size: var(--t-sub); font-weight: 400; line-height: 1.15; color: var(--es-ink); }
+.es .cx-hood-area { display: block; margin-bottom: 0.7rem; font-size: var(--t-label); letter-spacing: 0.24em; text-transform: uppercase; color: var(--es-muted); }
+.es .cx-hoods p { margin: 0; font-weight: 300; font-size: var(--t-body); line-height: 1.75; color: var(--es-body); }
 
 /* hotel collection */
 .cx-feature { background: var(--es-cream); text-align: center; position: relative; }
 .cx-feature::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(194, 168, 120, 0.45); pointer-events: none; }
 .cx-feature-copy { display: flex; flex-direction: column; align-items: center; padding: 2.8rem 2rem; }
-.es .cx-feature-text { margin: 0 0 1.5rem; font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 1.5rem; line-height: 1.35; color: var(--es-ink); }
+.es .cx-feature-text { margin: 0 0 1.5rem; font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: var(--t-sub); line-height: 1.35; color: var(--es-ink); }
 
 /* buttons: the square rose buttons from the Retreats page */
-.es .cx-btn { display: inline-block; padding: 0.95rem 2rem; background: var(--es-rose); color: #fff; border: 1px solid var(--es-rose); font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 1rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background 0.25s ease; }
+.es .cx-btn { display: inline-block; padding: 0.95rem 2rem; background: var(--es-rose); color: #fff; border: 1px solid var(--es-rose); font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: var(--t-body); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background 0.25s ease; }
 .es .cx-btn:hover { background: var(--es-rose-dark); border-color: var(--es-rose-dark); }
 .es .cx-btn.ghost { background: transparent; color: var(--es-rose); }
 .es .cx-btn.ghost:hover { background: var(--es-rose); color: #fff; }
@@ -75,18 +75,18 @@
 .cx-arch-sm { width: 120px; height: 156px; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--es-cream); display: flex; align-items: center; justify-content: center; }
 .es .cx-arch-sm img { width: 100%; height: 100% !important; object-fit: cover; }
 .es .cx-arch-sm img:hover { transform: none; }
-.es .cx-arch-sm span { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 2.1rem; color: var(--es-rose); margin-top: 0.6rem; }
+.es .cx-arch-sm span { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-h3); color: var(--es-rose); margin-top: 0.6rem; }
 .cx-line { display: flex; align-items: baseline; gap: 0.7rem; }
-.es .cx-line h4 { margin: 0; font-size: 1.55rem; font-weight: 400; line-height: 1.2; color: var(--es-ink); }
+.es .cx-line h4 { margin: 0; font-size: var(--t-sub); font-weight: 400; line-height: 1.2; color: var(--es-ink); }
 .cx-dots { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted var(--cx-gold); transform: translateY(-0.3rem); }
-.es .cx-line-code { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.16em; color: var(--es-rose-dark); white-space: nowrap; }
-.es .cx-line-fave, .es p.cx-fave { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 1.05rem; color: var(--es-rose); white-space: nowrap; }
+.es .cx-line-code { font-size: var(--t-small); font-weight: 500; letter-spacing: 0.16em; color: var(--es-rose-dark); white-space: nowrap; }
+.es .cx-line-fave, .es p.cx-fave { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-body); color: var(--es-rose); white-space: nowrap; }
 .es p.cx-fave { margin: 0.2rem 0 0; }
-.es p.cx-text { margin: 0.5rem 0 0.6rem; font-weight: 300; font-size: 0.97rem; line-height: 1.75; color: var(--es-body); }
-.es p.cx-offer { margin: 0 0 0.7rem; font-size: 0.82rem; letter-spacing: 0.04em; color: var(--es-ink); }
+.es p.cx-text { margin: 0.5rem 0 0.6rem; font-weight: 300; font-size: var(--t-body); line-height: 1.75; color: var(--es-body); }
+.es p.cx-offer { margin: 0 0 0.7rem; font-size: var(--t-small); letter-spacing: 0.04em; color: var(--es-ink); }
 .es p.cx-offer::before { content: '— '; color: var(--cx-gold); }
 .cx-actions { display: flex; flex-wrap: wrap; gap: 1.4rem; }
-.es .cx-link { padding: 0 0 2px !important; background: none !important; border: 0 !important; border-bottom: 1px solid currentColor !important; font-size: 0.72rem !important; letter-spacing: 0.22em; text-transform: uppercase; color: var(--es-rose) !important; text-decoration: none; cursor: pointer; width: auto !important; min-height: 0 !important; line-height: 1.4 !important; }
+.es .cx-link { padding: 0 0 2px !important; background: none !important; border: 0 !important; border-bottom: 1px solid currentColor !important; font-size: var(--t-label) !important; letter-spacing: 0.22em; text-transform: uppercase; color: var(--es-rose) !important; text-decoration: none; cursor: pointer; width: auto !important; min-height: 0 !important; line-height: 1.4 !important; }
 .es .cx-link:hover { color: var(--es-rose-dark) !important; }
 .cx-qr { width: 160px; margin-top: 1rem; }
 
@@ -95,25 +95,25 @@
 .cx-codes::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(194, 168, 120, 0.4); pointer-events: none; }
 .cx-code { padding: 0.9rem 0; border-bottom: 1px solid rgba(230, 217, 198, 0.8); }
 .cx-code:last-child { border-bottom: 0; }
-.es .cx-code-brand { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 1.45rem; color: var(--es-ink); text-decoration: none; white-space: nowrap; }
+.es .cx-code-brand { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: var(--t-sub); color: var(--es-ink); text-decoration: none; white-space: nowrap; }
 .es .cx-code-brand:hover { color: var(--es-rose); }
-.es .cx-copy { position: relative; z-index: 1; padding: 0 !important; background: none !important; border: 0 !important; cursor: pointer; font-size: 0.8rem !important; width: auto !important; min-height: 0 !important; line-height: 1.4 !important; }
+.es .cx-copy { position: relative; z-index: 1; padding: 0 !important; background: none !important; border: 0 !important; cursor: pointer; font-size: var(--t-small) !important; width: auto !important; min-height: 0 !important; line-height: 1.4 !important; }
 .es .cx-copy:hover { color: var(--es-rose) !important; text-decoration: underline; }
-.es p.cx-code-meta { margin: 0.2rem 0 0; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--es-muted); }
+.es p.cx-code-meta { margin: 0.2rem 0 0; font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--es-muted); }
 
 .es p.cx-next { margin: 3rem 0 0; text-align: right; }
-.es .cx-next a { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 1.3rem; color: var(--es-rose); text-decoration: none; border-bottom: 1px solid var(--es-line); }
+.es .cx-next a { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-lead); color: var(--es-rose); text-decoration: none; border-bottom: 1px solid var(--es-line); }
 .es .cx-next a::after { content: ' →'; font-style: normal; }
 
 /* ---------- Retreats (split, like "The stay" on the Retreats page) ---------- */
 .cx-retreat { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; max-width: 1100px; margin: 2rem auto 0; background: var(--es-cream); }
 .cx-retreat img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
 .cx-retreat-card { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 3rem 2.6rem; text-align: center; }
-.es .cx-retreat-card h2 { margin: 0 0 0.8rem; font-size: clamp(2rem, 4.2vw, 2.9rem); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
+.es .cx-retreat-card h2 { margin: 0 0 0.8rem; font-size: var(--t-h2); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
 .es .cx-retreat-card p:not(.cx-eyebrow) { margin: 0 auto 1.6rem; max-width: 380px; font-weight: 300; line-height: 1.8; color: var(--es-body); }
 
 .cx-dm { padding: 4.5rem 1.5rem 5rem; text-align: center; }
-.es .cx-dm h2 { margin: 0 0 0.8rem; font-size: clamp(2rem, 4.6vw, 2.6rem); font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; }
+.es .cx-dm h2 { margin: 0 0 0.8rem; font-size: var(--t-h2); font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; }
 .es .cx-dm p:not(.cx-eyebrow) { max-width: 440px; margin: 0 auto 1.6rem; font-weight: 300; line-height: 1.75; color: var(--es-body); }
 
 /* ---------- Phones and tablets ---------- */
@@ -128,18 +128,18 @@
 @media (max-width: 760px) {
   .cx { overflow-x: clip; }
   .cx-open { padding: 2rem 1rem 0; }
-  .es .cx-title h1 { font-size: 1.95rem; letter-spacing: 0.04em; }
+  .es .cx-title h1 { letter-spacing: 0.04em; }
   .cx-contents { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-top: 2rem; }
   .cx-contents::-webkit-scrollbar { display: none; }
   .es .cx-contents a { padding: 0.8rem 1rem 0.7rem; }
   .cx-chapter { padding: 2.6rem 1.25rem 2.5rem; }
-  .es .cx-chapter-head h2 { font-size: 1.95rem; }
-  .es .cx-tagline { font-size: 1.2rem; }
+  .es .cx-chapter-head h2 { }
+  .es .cx-tagline { }
   .cx-group { margin-top: 2.2rem; }
   .cx-pick { grid-template-columns: 84px 1fr; gap: 1rem; padding: 1.3rem 0; }
   .cx-arch-sm { width: 84px; height: 110px; }
-  .es .cx-arch-sm span { font-size: 1.6rem; }
-  .es .cx-line h4 { font-size: 1.3rem; }
+  .es .cx-arch-sm span { }
+  .es .cx-line h4 { }
   .cx-line { flex-wrap: wrap; row-gap: 0.2rem; }
   .cx-dots { display: none; }
   .es .cx-line-code, .es .cx-line-fave { flex-basis: 100%; }
@@ -147,7 +147,7 @@
   .cx-code .cx-line { flex-wrap: nowrap; }
   .cx-code .cx-dots { display: block; min-width: 0.6rem; }
   .cx-code .cx-line-code { flex-basis: auto; }
-  .es .cx-code-brand { font-size: 1.2rem; white-space: normal; }
+  .es .cx-code-brand { white-space: normal; }
   .cx-retreat { grid-template-columns: 1fr; margin-top: 1rem; }
   .cx-retreat img { min-height: 0; height: 320px; }
   .cx-retreat-card { padding: 2.2rem 1.4rem 2.6rem; }
@@ -157,7 +157,7 @@
 @media (max-width: 600px) {
   .cx-code .cx-line { flex-wrap: wrap; }
   .cx-code .cx-dots { display: none; }
-  .es .cx-code .cx-line-code { flex-basis: 100%; font-size: 0.78rem; letter-spacing: 0.08em; overflow-wrap: anywhere; margin-top: 0.15rem; text-align: left !important; justify-content: flex-start !important; padding: 0 !important; width: auto !important; }
+  .es .cx-code .cx-line-code { flex-basis: 100%; letter-spacing: 0.08em; overflow-wrap: anywhere; margin-top: 0.15rem; text-align: left !important; justify-content: flex-start !important; padding: 0 !important; width: auto !important; }
 }
 
 /* ---- Pick cards (photo-led) with coupon tickets ---- */
@@ -167,19 +167,19 @@
 .es .cx-card-img img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: center 30%; transition: transform 0.6s ease; animation: none; }
 .es .cx-card:hover .cx-card-img img { transform: scale(1.04); }
 .es .cx-card-img > span[aria-hidden] { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 3.4rem; color: var(--es-rose); }
-.es .cx-seal { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 0.45rem 1.1rem; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--cx-gold); font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 1rem; color: var(--es-rose-dark); white-space: nowrap; }
+.es .cx-seal { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 0.45rem 1.1rem; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--cx-gold); font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-body); color: var(--es-rose-dark); white-space: nowrap; }
 .cx-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.6rem 1.7rem; }
-.es .cx-card-body h4 { margin: 0 0 0.5rem; font-size: 1.65rem; font-weight: 400; line-height: 1.2; color: var(--es-ink); }
+.es .cx-card-body h4 { margin: 0 0 0.5rem; font-size: var(--t-sub); font-weight: 400; line-height: 1.2; color: var(--es-ink); }
 .es .cx-card-body .cx-text { margin: 0 0 1.2rem; flex: 1; }
-.es p.cx-perk { margin: 0 0 1.2rem; padding: 0.75rem 1rem; background: #f6ebe6; font-size: 0.82rem; letter-spacing: 0.06em; color: var(--es-rose-dark); }
+.es p.cx-perk { margin: 0 0 1.2rem; padding: 0.75rem 1rem; background: #f6ebe6; font-size: var(--t-small); letter-spacing: 0.06em; color: var(--es-rose-dark); }
 .cx-card .cx-actions { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
-.es .cx-btn.cx-btn-sm { padding: 0.7rem 1.4rem !important; font-size: 0.85rem !important; width: auto !important; min-height: 0 !important; }
+.es .cx-btn.cx-btn-sm { padding: 0.7rem 1.4rem !important; font-size: var(--t-small) !important; width: auto !important; min-height: 0 !important; }
 
 /* favorites take the full row with the photo beside the text */
 .cx-card.is-fave { grid-column: 1 / -1; flex-direction: row; }
 .cx-card.is-fave .cx-card-img { flex: 0 0 44%; aspect-ratio: auto; min-height: 340px; margin: 14px 0 14px 14px; border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
 .cx-card.is-fave .cx-card-body { padding: 2.2rem 2.4rem; justify-content: center; }
-.es .cx-card.is-fave .cx-card-body h4 { font-size: 2rem; }
+.es .cx-card.is-fave .cx-card-body h4 { font-size: var(--t-h3); }
 
 /* coupon ticket: perforated edge, notches, code set large */
 .es .cx-coupon { position: relative; display: grid !important; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; width: 100% !important; min-height: 0 !important; margin: 0 0 1.3rem; padding: 0.85rem 1.1rem 0.85rem 1.2rem !important; background: #f6ebe6 !important; border: 1px dashed var(--es-rose) !important; border-radius: 0 !important; color: var(--es-ink) !important; text-align: left; cursor: pointer; font: inherit; line-height: 1.3 !important; transition: background 0.2s ease; }
@@ -187,27 +187,27 @@
 .cx-coupon::before, .cx-coupon::after { content: ''; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; border: 1px dashed var(--es-rose); }
 .cx-coupon::before { left: -8px; clip-path: inset(0 0 0 50%); }
 .cx-coupon::after { right: -8px; clip-path: inset(0 50% 0 0); }
-.es .cx-coupon-offer { font-size: 0.86rem; letter-spacing: 0.03em; color: var(--es-ink); }
+.es .cx-coupon-offer { font-size: var(--t-small); letter-spacing: 0.03em; color: var(--es-ink); }
 .cx-coupon-code { display: flex; flex-direction: column; align-items: flex-end; padding-left: 1rem; border-left: 1px dashed rgba(167, 116, 103, 0.5); }
-.es .cx-coupon-code small { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
-.es .cx-coupon-code strong { font-family: 'Jost', sans-serif !important; font-size: 1.15rem; font-weight: 500; letter-spacing: 0.12em; color: var(--es-rose-dark); word-break: break-all; }
-.es .cx-coupon-copy { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; background: var(--es-rose); padding: 0.4rem 0.6rem; }
+.es .cx-coupon-code small { font-size: var(--t-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.es .cx-coupon-code strong { font-family: 'Jost', sans-serif !important; font-size: var(--t-lead); font-weight: 500; letter-spacing: 0.12em; color: var(--es-rose-dark); word-break: break-all; }
+.es .cx-coupon-copy { font-size: var(--t-label); letter-spacing: 0.22em; text-transform: uppercase; color: #fff; background: var(--es-rose); padding: 0.4rem 0.6rem; }
 
 @media (max-width: 760px) {
   .cx-picks { grid-template-columns: 1fr; gap: 1.4rem; width: 100%; left: 0; transform: none; }
   .cx-card.is-fave { flex-direction: column; }
   .cx-card.is-fave .cx-card-img { flex: none; aspect-ratio: 5 / 4; min-height: 0; margin: 12px 12px 0; border-radius: 50% 50% 0 0 / 28% 28% 0 0; }
   .cx-card.is-fave .cx-card-body, .cx-card-body { padding: 1.3rem 1.3rem 1.5rem; }
-  .es .cx-card-body h4, .es .cx-card.is-fave .cx-card-body h4 { font-size: 1.5rem; }
+  .es .cx-card-body h4, .es .cx-card.is-fave .cx-card-body h4 { }
   .es .cx-coupon { grid-template-columns: 1fr auto; }
   .es .cx-coupon-copy { grid-column: 1 / -1; justify-self: start; }
-  .es .cx-coupon-code strong { font-size: 1rem; }
+  .es .cx-coupon-code strong { }
 }
 
 /* discount codes tab: a wallet of coupon tickets */
 .es ul.cx-codes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; padding: 2rem; }
 .cx-code-card { list-style: none; position: relative; z-index: 1; }
-.es .cx-code-card .cx-code-brand { font-size: 1.4rem; white-space: normal; }
+.es .cx-code-card .cx-code-brand { font-size: var(--t-sub); white-space: normal; }
 .es .cx-code-card p.cx-code-meta { margin: 0.1rem 0 0.7rem; }
 .es .cx-code-card .cx-coupon { margin: 0; background: #fff !important; }
 .es .cx-code-card .cx-coupon::before, .es .cx-code-card .cx-coupon::after { background: var(--es-cream-soft); }
