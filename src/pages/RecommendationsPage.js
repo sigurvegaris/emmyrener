@@ -10,8 +10,7 @@ const CODES_TAB = {
   id: 'discount-codes',
   title: 'My Discount Codes',
   short: 'Discount Codes',
-  photo: '/videos/site-picnic-board.webp',
-  photoAlt: 'A picnic of cheese and wine on the grass',
+  // no photo: the codes chapter gets a gold monogram arch instead
   tagline: 'Every code, in one place',
 };
 const TABS = [...SECTIONS, CODES_TAB];
@@ -22,12 +21,12 @@ const fromHash = () => {
   return IDS.includes(h) ? h : IDS[0];
 };
 
+// Every photo on this page appears once, and none repeat the Home page's photo row.
 const OPENING = [
-  { src: '/videos/site-greendoor.webp', alt: 'Emmy in front of a green Paris door' },
-  { src: '/videos/site-louvre.webp', alt: 'The Louvre at golden hour' },
-  { src: '/videos/site-tea.webp', alt: 'Emmy at afternoon tea in a Paris salon' },
-  { src: '/videos/site-croissants.webp', alt: 'Croissants and almond pastries' },
-];
+  { src: '/videos/site-reddoor.webp', alt: 'Emmy in front of a red Paris door' },
+  { src: '/videos/site-picnic.webp', alt: 'Emmy picnicking in front of the Eiffel Tower' },
+  { src: '/videos/site-orangerie.webp', alt: 'Emmy looking at Monet’s Water Lilies at the Orangerie' },
+]
 
 function external(href) {
   return href && href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
@@ -83,7 +82,6 @@ function Group({ group }) {
       {group.outro && <p className="cx-aside">{group.outro}</p>}
       {group.feature && (
         <div className="cx-feature">
-          <img src="/videos/retreat-villa.webp" alt="A stone house with green shutters and roses" loading="lazy" />
           <div className="cx-feature-copy">
             <p className="cx-eyebrow">Emmy’s hotel collection</p>
             <p className="cx-feature-text">{group.feature.text}</p>
@@ -178,7 +176,9 @@ function RecommendationsPage() {
         {/* Chapter */}
         <section className="cx-chapter" key={active}>
           <div className="cx-chapter-head">
-            <div className="cx-arch cx-arch-lg"><img src={tab.photo} alt={tab.photoAlt} /></div>
+            <div className={`cx-arch cx-arch-lg${tab.photo ? '' : ' cx-monogram'}`}>
+              {tab.photo ? <img src={tab.photo} alt={tab.photoAlt} /> : <span aria-hidden="true">ER</span>}
+            </div>
             <div className="cx-chapter-copy">
               <p className="cx-eyebrow">Chapter {NUMERALS[index]}</p>
               <h2>{tab.title}</h2>
@@ -189,7 +189,6 @@ function RecommendationsPage() {
             {section && section.groups.map((g, i) => <Group group={g} key={g.title || i} />)}
             {active === 'discount-codes' && (
               <>
-                <p className="cx-intro cx-center cx-mt">Tap a code to copy it, or a name to book.</p>
                 <ul className="cx-codes">{DISCOUNT_CODES.map((c) => <CodeRow c={c} key={c.brand} />)}</ul>
               </>
             )}
@@ -205,14 +204,11 @@ function RecommendationsPage() {
 
         {/* Retreats, so the two pages flow together */}
         <section className="cx-retreat">
-          <picture>
-            <source media="(min-width: 900px)" srcSet="/videos/retreat-rose-banner-1800.webp" />
-            <img src="/videos/retreat-rose-banner-1000.webp" alt="Friends clinking glasses of rosé in the sunshine" loading="lazy" />
-          </picture>
+          <img src="/videos/retreat-wk-vines.webp" alt="Walking through the vines in Provence with a glass of wine" loading="lazy" />
           <div className="cx-retreat-card">
             <p className="cx-eyebrow">Provence · Summer 2027</p>
             <h2>Bon Vivant Summer</h2>
-            <p>Five nights of markets, long lunches and rosé in Provence, with a small group of women.</p>
+            <p>If you love Paris, come to Provence with me: five nights of markets, long lunches and rosé, with a small group of women.</p>
             <a className="cx-btn" href="/retreats">Get on the interest list</a>
           </div>
         </section>

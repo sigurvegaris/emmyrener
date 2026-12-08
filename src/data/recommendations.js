@@ -88,8 +88,8 @@ export const SECTIONS = [
   },
   {
     id: 'tours-experiences',
-    photo: '/videos/site-louvre.webp',
-    photoAlt: 'The Louvre at golden hour',
+    photo: '/videos/site-seine.webp',
+    photoAlt: 'The banks of the Seine under the trees',
     short: 'Tours',
     tagline: 'Tours, classes and tastings',
     title: 'Tours & Experiences',
@@ -156,8 +156,8 @@ export const SECTIONS = [
   },
   {
     id: 'shopping',
-    photo: '/videos/site-croissants.webp',
-    photoAlt: 'Croissants on a plate',
+    photo: '/videos/site-teacups.webp',
+    photoAlt: 'Rows of vintage porcelain teacups',
     short: 'Shop',
     tagline: 'Little shops worth the detour',
     title: 'Shopping',
