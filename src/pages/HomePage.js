@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import PageTransition from '../components/PageTransition';
@@ -12,10 +12,63 @@ const PARIS_PHOTOS = [
   { src: '/videos/site-croissants.webp', caption: 'Something sweet', alt: 'Croissants and pastries on a plate' },
 ];
 
+// The first time someone starts scrolling down from the hero, Emmy offers to help
+// and glides them to the two main buttons and the photo row. Once per visit.
+function useGuidedScroll(targetRef) {
+  const [note, setNote] = useState(false);
+  useEffect(() => {
+    if (sessionStorage.getItem('emmy-guided') || window.scrollY > 40) return undefined;
+    let fired = false;
+    const timers = [];
+    const go = () => {
+      if (fired || !targetRef.current) return;
+      fired = true;
+      sessionStorage.setItem('emmy-guided', '1');
+      remove();
+      setNote(true);
+      const html = document.documentElement;
+      html.style.overflow = 'hidden';
+      timers.push(setTimeout(() => {
+        html.style.overflow = '';
+        const top = targetRef.current.getBoundingClientRect().top + window.scrollY - 200;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }, 1100));
+      timers.push(setTimeout(() => setNote(false), 2600));
+    };
+    const onScroll = () => { if (window.scrollY > 4) go(); };
+    const onWheel = (e) => { if (e.deltaY > 0) go(); };
+    const onKey = (e) => { if (['ArrowDown', 'PageDown', ' '].includes(e.key)) go(); };
+    const remove = () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('keydown', onKey);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('keydown', onKey);
+    return () => {
+      remove();
+      timers.forEach(clearTimeout);
+      document.documentElement.style.overflow = '';
+    };
+  }, [targetRef]);
+  return note;
+}
+
 function HomePage() {
+  const navRef = useRef(null);
+  const showNote = useGuidedScroll(navRef);
   return (
     <PageTransition>
       <div className="es">
+        <div className={`es-guide-note${showNote ? ' on' : ''}`} role="status" aria-live="polite">
+          {showNote && (
+            <>
+              <span className="es-guide-note-text">Let me help you find your way around</span>
+              <span className="es-guide-note-arrow" aria-hidden="true">↓</span>
+            </>
+          )}
+        </div>
         {/* Opening: Emmy's Paris collage with a cream title card */}
         <header className="es-hero">
           <div className="es-hero-pic">
@@ -45,7 +98,7 @@ function HomePage() {
               <p className="es-lede">
                 I’m an American living in Paris, sharing my favorite places, experiences and things to do. Whether it’s your first visit or your tenth, I’ll help you find a side of Paris you’ll fall in love with.
               </p>
-              <div className="es-btn-row">
+              <div className="es-btn-row" ref={navRef}>
                 <Link to="/guides" className="es-btn">My Paris Guides</Link>
                 <Link to="/recommendations" className="es-btn">My Paris Recommendations</Link>
               </div>
