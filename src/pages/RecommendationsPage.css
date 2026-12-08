@@ -309,5 +309,5 @@
 
 /* header backdrop (Victor 2026-12-08: sides felt empty): the site's Paris toile, softened */
 .cx-open { background-color: var(--es-cream); background-position: center top, center top; background-size: auto, 560px auto; background-repeat: no-repeat, repeat; }
-.cx-arches .a0 img { object-position: 50% 82%; }
+.cx-arches .a0 img { object-position: 50% 100%; }
 @media (max-width: 600px) { .cx-open { background-size: auto, 380px auto; } }
