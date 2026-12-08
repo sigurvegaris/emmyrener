@@ -64,6 +64,8 @@ export const SECTIONS = [
         items: [
           {
             name: 'Kindred',
+            image: 'https://kindred.imgix.net/static/landing/hero-v2.jpg?auto=format%2Ccompress&w=480&fit=max',
+            imageAlt: 'A light-filled apartment living room',
             text: 'A home-swapping platform, and a great way to live in a real Parisian apartment at a more affordable price.',
             href: 'https://livekindred.com/',
             button: 'Explore Kindred',
@@ -72,6 +74,8 @@ export const SECTIONS = [
           },
           {
             name: 'Blueground',
+            image: 'https://cdn.theblueground.com/website/static/img/feel-at-home-lg.f1b3ebc19f9e23c73ba6.jpg',
+            imageAlt: 'A furnished Blueground apartment',
             text: 'Furnished apartments for anyone planning a longer stay in Paris.',
             href: 'https://www.theblueground.com/',
             button: 'See apartments',
@@ -106,6 +110,8 @@ export const SECTIONS = [
           },
           {
             name: 'Walking & Talking Tours',
+            image: 'https://walkingandtalkingtours.com/wp-content/uploads/Our_Tours/Marais_Tour_Vosges.webp',
+            imageAlt: 'A food tour in Le Marais',
             text: 'A more affordable guided tour option, with tours of Le Marais, the Latin Quarter and Montmartre. Tours are approximately €33 per person.',
             href: 'https://walkingandtalkingtours.com/en/homepage/',
             button: 'See tours',
@@ -125,6 +131,8 @@ export const SECTIONS = [
         items: [
           {
             name: 'On Rue Tatin',
+            image: 'https://onruetatin.com/wp-content/uploads/2026/04/susan-throwing-flour.jpg',
+            imageAlt: 'Susan Herrmann Loomis cooking',
             text: 'An authentic French cooking class with cookbook author Susan Herrmann Loomis, in her Parisian home.',
             href: 'https://onruetatin.com/classes/',
             button: 'Explore classes',
@@ -139,6 +147,8 @@ export const SECTIONS = [
           },
           {
             name: 'Secret Wine Door',
+            image: 'https://www.secretwinedoor.com/cdn/shop/files/250709-Puree_Maison-_Secret_Wine_Door-134.png?v=1755197280&width=480',
+            imageAlt: 'A wine tasting at Secret Wine Door',
             fave: true,
             text: 'A French wine and cheese tasting with my friend Erwan. One of my absolute favorite experiences in Paris.',
             href: 'https://fareharbor.com/embeds/book/secretwinedoor/items/716092/?asn=emmyrener-eur&flow=1597248&full-items=yes',
@@ -146,6 +156,8 @@ export const SECTIONS = [
           },
           {
             name: 'Perfume experience with Madeline Bobo',
+            image: 'https://a0.muscache.com/im/pictures/Mt/MtTemplate-4385902/original/6929a1d3-cc49-49f3-92f2-b7fd68b8fffa.jpeg?im_w=480',
+            imageAlt: 'Perfume tasting in Le Marais',
             text: 'A personalized perfume-shopping experience where you can discover different fragrances and find your signature scent.',
             href: 'https://www.airbnb.com/experiences/4385902',
             button: 'Book the experience',
@@ -197,6 +209,8 @@ export const SECTIONS = [
         items: [
           {
             name: 'Better Than Cream',
+            image: 'https://www.betterthancream.co/cdn/shop/files/BTC-018-Modifier_1000x.jpg?v=1683042973',
+            imageAlt: 'Inside Better Than Cream',
             fave: true,
             text: 'My favorite place for a HydraFacial after the long flight to Paris.',
             href: 'https://betterthancream.co',
@@ -225,6 +239,8 @@ export const SECTIONS = [
         items: [
           {
             name: 'Bounce',
+            image: 'https://images.unsplash.com/photo-1554168603-11104d546b86?auto=format&fit=crop&w=480&q=80',
+            imageAlt: 'Gare du Nord, Paris',
             text: 'Easy luggage storage all over Paris, especially handy if you arrive before check-in.',
             href: 'https://usebounce.com/city/paris',
             button: 'Find storage',
@@ -233,6 +249,8 @@ export const SECTIONS = [
           },
           {
             name: 'Custom itineraries with Kylee',
+            image: 'https://kyleeinfrance.com/wp-content/uploads/2026/04/IMG_1772-768x1024.jpg',
+            imageAlt: 'Kylee in Paris',
             text: 'For a personalized Paris itinerary or extra support during your trip, from restaurant reservations to help while you’re in France.',
             href: 'https://kyleeinfrance.com/services/',
             button: 'See services',

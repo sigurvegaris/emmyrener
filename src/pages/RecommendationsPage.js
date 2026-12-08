@@ -34,10 +34,11 @@ function external(href) {
 
 function Pick({ item }) {
   const [showQr, setShowQr] = useState(false);
+  const [imgOk, setImgOk] = useState(true);
   return (
     <article className="cx-pick">
       <div className="cx-arch-sm">
-        {item.image ? <img src={item.image} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true">{item.name.charAt(0)}</span>}
+        {item.image && imgOk ? <img src={item.image} alt={item.imageAlt || ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setImgOk(false)} /> : <span aria-hidden="true">{item.name.charAt(0)}</span>}
       </div>
       <div className="cx-pick-body">
         <div className="cx-line">
