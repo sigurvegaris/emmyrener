@@ -237,9 +237,15 @@ a.es-card:hover { border-color: var(--es-rose); }
 .es .es-hero-card h1.es-chat-name { margin: 0; padding: 0.35rem 0.9rem; border-radius: 999px; background: #f2f2f4; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif !important; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; line-height: 1.2; color: #111; }
 .es-chat-name span { color: #8e8e93; font-weight: 400; margin-left: 2px; }
 .es p.es-chat-time { margin: 1rem 0 0.6rem; text-align: center; font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif !important; font-size: 12px; color: #8e8e93; }
-.es-chat-thread { min-height: 46px; display: flex; align-items: flex-start; }
-.es-chat .es-text-bubble { background: #e9e9eb; color: #111; box-shadow: none; transform-origin: 0 100%; margin-left: 6px; }
-.es-chat .es-text-bubble::after { right: auto; left: -5px; background: #e9e9eb; border-bottom-left-radius: 0; border-bottom-right-radius: 14px 12px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.es-chat-thread { min-height: 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.es .es-yes { border: 0; cursor: pointer; padding: 0.6rem 1.4rem; font-weight: 600; animation: es-pop 0.18s cubic-bezier(0.2, 1.4, 0.4, 1) both, es-nudge 1.6s 0.6s ease-in-out infinite; }
+.es .es-yes:hover { filter: brightness(1.08); }
+.es .es-yes:focus-visible { outline: 2px solid #0a7cff; outline-offset: 3px; }
+@keyframes es-nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(10, 124, 255, 0.35); } 50% { box-shadow: 0 0 0 8px rgba(10, 124, 255, 0); } }
+.es .es-chat .es-text-bubble { background: #e9e9eb; color: #111; box-shadow: none; transform-origin: 0 100%; margin-left: 6px; }
+.es .es-chat .es-text-bubble::after { right: auto; left: -5px; background: #e9e9eb; border-bottom-left-radius: 0; border-bottom-right-radius: 14px 12px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.es .es-chat .es-text-bubble.es-me { align-self: flex-end; margin: 6px 6px 0 0; background: linear-gradient(180deg, #3b9bff, #0a7cff); color: #fff; transform-origin: 100% 100%; }
+.es .es-chat .es-text-bubble.es-me::after { left: auto; right: -5px; background: #0a7cff; border-bottom-right-radius: 0; border-bottom-left-radius: 14px 12px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
 @media (max-width: 899.98px) { .es-hero-card.es-chat { width: auto; padding: 1.4rem 1.1rem 1.3rem; } }
 
 /* Home: Emmy's one-time text message ("let me help you") before gliding to the main buttons */

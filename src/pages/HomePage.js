@@ -12,8 +12,8 @@ const PARIS_PHOTOS = [
   { src: '/videos/site-croissants.webp', caption: 'Something sweet', alt: 'Croissants and pastries on a plate' },
 ];
 
-// When someone lands on Home, Emmy "texts" them under the hero title, then glides
-// them down to the two main buttons and the photo row. Once per tab.
+// First landing on Home: Emmy "texts" the visitor (Bonjour, typing, an offer to help),
+// then a blue "Yes" reply. Tapping it glides them down to the two main buttons. Once per tab.
 function fastScrollTo(top, ms) {
   const start = window.scrollY;
   const dist = top - start;
@@ -26,54 +26,37 @@ function fastScrollTo(top, ms) {
   requestAnimationFrame(step);
 }
 
-function useGuidedScroll(targetRef) {
-  // first landing in this tab: show Emmy's text thread instead of the title card
+// steps: 0 nothing, 1 "Bonjour!", 2 typing, 3 help offer, 4 "Yes" ready to tap, 5 "Yes" sent
+function useEmmyChat() {
   const [first] = useState(() => !sessionStorage.getItem('emmy-guided'));
-  const [note, setNote] = useState(false); // false | 'typing' | 'sent'
+  const [step, setStep] = useState(0);
   useEffect(() => {
     if (!first) return undefined;
     sessionStorage.setItem('emmy-guided', '1');
     const timers = [];
-    let glided = false;
-    const glide = () => {
-      if (glided || !targetRef.current) return;
-      glided = true;
-      remove();
-      const top = targetRef.current.getBoundingClientRect().top + window.scrollY - 200;
-      fastScrollTo(top, 450);
-    };
-    // if they start scrolling on their own, go straight there
-    const onWheel = (e) => { if (e.deltaY > 0) glide(); };
-    const onTouch = () => glide();
-    const remove = () => {
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchmove', onTouch);
-    };
-    // phones: the title card sits low, so first bring it and the bubble into view
+    // phones: the card sits low, so bring the whole thread into view first
     timers.push(setTimeout(() => {
       const card = document.querySelector('.es-hero-card');
       if (!card) return;
-      const overflow = card.getBoundingClientRect().bottom + 24 - window.innerHeight;
+      const overflow = card.getBoundingClientRect().bottom + 90 - window.innerHeight;
       if (overflow > 0) fastScrollTo(window.scrollY + overflow, 350);
-    }, 100));
-    timers.push(setTimeout(() => setNote('typing'), 400));
-    timers.push(setTimeout(() => setNote('sent'), 750));
-    timers.push(setTimeout(() => {
-      window.addEventListener('wheel', onWheel, { passive: true });
-      window.addEventListener('touchmove', onTouch, { passive: true });
-    }, 750));
-    timers.push(setTimeout(glide, 2200));
-    return () => {
-      remove();
-      timers.forEach(clearTimeout);
-    };
-  }, [targetRef, first]);
-  return { first, note };
+    }, 80));
+    [[1, 250], [2, 750], [3, 1600], [4, 2100]].forEach(([n, ms]) => timers.push(setTimeout(() => setStep(n), ms)));
+    return () => timers.forEach(clearTimeout);
+  }, [first]);
+  return { first, step, setStep };
 }
 
 function HomePage() {
   const navRef = useRef(null);
-  const { first, note } = useGuidedScroll(navRef);
+  const { first, step, setStep } = useEmmyChat();
+  const sayYes = () => {
+    setStep(5);
+    setTimeout(() => {
+      if (!navRef.current) return;
+      fastScrollTo(navRef.current.getBoundingClientRect().top + window.scrollY - 200, 450);
+    }, 250);
+  };
   return (
     <PageTransition>
       <div className="es">
@@ -98,13 +81,16 @@ function HomePage() {
                 <h1 className="es-chat-name">Bonjour from Emmy <span aria-hidden="true">›</span></h1>
               </div>
               <p className="es-chat-time">Today</p>
-              <div className="es-chat-thread" role="status" aria-live="polite">
-                {note === 'typing' && (
-                  <span className="es-text-bubble es-typing" aria-hidden="true"><i /><i /><i /></span>
+              <div className="es-chat-thread" role="log" aria-live="polite">
+                {step >= 1 && <span className="es-text-bubble">Bonjour!</span>}
+                {step === 2 && (
+                  <span className="es-text-bubble es-typing" aria-label="Emmy is typing"><i /><i /><i /></span>
                 )}
-                {note === 'sent' && (
-                  <span className="es-text-bubble">Hi! Let me help you find your way around.</span>
+                {step >= 3 && <span className="es-text-bubble">Do you want me to help you find your way around?</span>}
+                {step === 4 && (
+                  <button type="button" className="es-text-bubble es-me es-yes" onClick={sayYes}>Yes</button>
                 )}
+                {step === 5 && <span className="es-text-bubble es-me">Yes</span>}
               </div>
             </div>
           ) : (
