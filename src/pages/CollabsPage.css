@@ -14,7 +14,16 @@
 .es a.cb-btn:hover { background: var(--es-rose-dark, #8f5f53); border-color: var(--es-rose-dark, #8f5f53); }
 .es a.cb-btn.cb-btn-line { background: transparent; color: var(--es-rose); }
 .es a.cb-btn.cb-btn-line:hover { background: var(--es-rose); color: #fff; }
+/* Contact page: two ways to reach Emmy inside the same card */
+.cb-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 2rem; }
+.es a.cb-way { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1.5rem 1rem 1.3rem; background: #faf4f1; color: inherit; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.es a.cb-way:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -22px rgba(120, 70, 55, 0.6); }
+.es .cb-way h3 { margin: 0.3rem 0 0; font-size: var(--t-sub); font-weight: 400; color: var(--es-ink); }
+.es .cb-way p { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--es-body); }
+.es .cb-way-link { margin-top: 0.4rem; padding: 0.45rem 1.1rem; border: 1px solid var(--es-rose); border-radius: 999px; font-size: var(--t-small); letter-spacing: 0.04em; color: var(--es-rose); overflow-wrap: anywhere; }
+.es a.cb-way:hover .cb-way-link { background: var(--es-rose); color: #fff; }
 @media (max-width: 600px) {
+  .cb-ways { grid-template-columns: 1fr; }
   .cb { min-height: 0; padding: 2.5rem 1rem; }
   .cb-card { padding: 2.2rem 1.3rem 2rem; }
   .es ul.cb-work { grid-template-columns: 1fr; gap: 0.5rem; }
