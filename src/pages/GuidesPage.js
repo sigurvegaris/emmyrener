@@ -1,86 +1,148 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Footer from '../components/Footer';
 import PageTransition from '../components/PageTransition';
 import ReviewList from '../components/ReviewList';
+import './GuidesPage.css';
 
-// Emmy's guides for sale. A new guide is one more entry in this list.
+// Emmy's guides for sale, laid out like a simple product page
+// (hero with price, quick stats, what's inside, FAQ, closing buy box).
+// A new guide is one more entry in this list.
 const GUIDES = [
   {
+    id: 'best-bites',
+    eyebrow: 'My Paris food map',
     title: '25 Best Bites in Paris',
-    tagline: 'A food map you open on your phone',
+    headline: ['Eat like you live here.', 'Skip the tourist traps.'],
+    sub: 'The 25 spots I send to friends before they visit, with exactly where to go and what to order.',
     image: '/videos/phone1.jpg',
     imageAlt: 'The 25 Best Bites in Paris guide open on a phone',
-    blurb: 'I have lived in Paris and tried hundreds of spots. These are the 25 I send to friends before they visit, with exactly where to go and what to order.',
-    inside: ['Interactive map with all 25 locations', 'What to order at each spot', 'Price points and the best times to visit'],
     price: '$8.99',
-    buyLabel: 'Get the Paris food map',
+    priceNote: 'One time',
+    buyLabel: 'Get the food map',
     href: 'https://emmyrener.gumroad.com/l/parisbyemmy',
-    note: 'Instant download · Use on your phone · 11 pages',
+    stats: [
+      ['25', 'spots I love'],
+      ['4', 'meals a day covered'],
+      ['1', 'interactive map'],
+      ['11', 'pages, made for your phone'],
+    ],
+    insideTitle: 'Open it on your phone. Eat well all trip.',
+    inside: [
+      ['Interactive map', 'All 25 spots pinned, so you can see what’s near you.'],
+      ['What to order', 'The exact dish to get at each place.'],
+      ['Prices and timing', 'Price points and the best time to go.'],
+      ['Morning cafés', 'Start your day right.'],
+      ['Lunch', 'Easy stops between sightseeing.'],
+      ['Dinner and dessert', 'Meals worth planning around, and sweets along the way.'],
+    ],
+    faq: [
+      ['How do I get it?', 'You check out on Gumroad and get the download right away.'],
+      ['Does it work on my phone?', 'Yes. It’s made to open on your phone while you walk around Paris.'],
+      ['Are these spots on your Instagram?', 'Many aren’t. Some of the best places here only have 16 seats, so I keep them for the guide.'],
+      ['Is it a subscription?', 'No. You pay once and it’s yours.'],
+    ],
   },
 ];
 
-const MEALS = [
-  ['Morning cafés', 'Start your day right'],
-  ['Lunch', 'Between sightseeing'],
-  ['Dinner', 'Worth planning around'],
-  ['Dessert', 'Along the way'],
-];
+function Faq({ items }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="gd-faq">
+      {items.map(([q, a], i) => (
+        <div className={`gd-faq-item${open === i ? ' on' : ''}`} key={q}>
+          <button type="button" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
+            <span>{q}</span>
+            <span className="gd-faq-sign" aria-hidden="true">{open === i ? '−' : '+'}</span>
+          </button>
+          {open === i && <p>{a}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function BuyBox({ g }) {
+  return (
+    <div className="gd-buy">
+      <p className="gd-price">
+        {g.price}
+        <small>{g.priceNote}</small>
+      </p>
+      <a className="gd-btn" href={g.href} target="_blank" rel="noopener noreferrer">{g.buyLabel} · {g.price}</a>
+    </div>
+  );
+}
+
+function Guide({ g }) {
+  return (
+    <>
+      <section className="gd-hero">
+        <div className="gd-hero-inner">
+          <div className="gd-hero-copy">
+            <p className="gd-eyebrow">{g.eyebrow}</p>
+            <h1 className="gd-title">
+              {g.headline[0]}
+              <em>{g.headline[1]}</em>
+            </h1>
+            <p className="gd-sub">{g.sub}</p>
+            <BuyBox g={g} />
+            <p className="gd-note">Instant download · {g.title}</p>
+          </div>
+          <div className="gd-hero-phone">
+            <div className="es-phone">
+              <img src={g.image} alt={g.imageAlt} width="512" height="724" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="gd-stats" aria-label="What you get">
+        {g.stats.map(([n, label]) => (
+          <div key={label}>
+            <strong>{n}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="gd-section">
+        <p className="gd-eyebrow gd-center">Inside the guide</p>
+        <h2 className="gd-h2">{g.insideTitle}</h2>
+        <div className="gd-cards">
+          {g.inside.map(([name, text]) => (
+            <div className="gd-card" key={name}>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <ReviewList tone="soft" />
+
+      <section className="gd-section">
+        <p className="gd-eyebrow gd-center">FAQ</p>
+        <h2 className="gd-h2">Before you buy</h2>
+        <Faq items={g.faq} />
+      </section>
+
+      <section className="gd-close">
+        <h2 className="gd-h2">
+          25 bites.
+          <em>One delicious trip.</em>
+        </h2>
+        <BuyBox g={g} />
+        <p className="gd-note">More guides coming soon.</p>
+      </section>
+    </>
+  );
+}
 
 function GuidesPage() {
   return (
     <PageTransition>
-      <div className="es es-page-top">
-        <section className="es-section">
-          <div className="es-narrow">
-                        <h1 className="es-h1">My Guides</h1>
-            <p className="es-lede">
-              After years of living in Paris and trying hundreds of places, these are my true favorites, not just the spots you see on Instagram or TikTok. Many I’ve never posted, because I don’t want them to reach the masses (some of the best restaurants here only have 16 seats!). So go spoil yourself and order dessert at every meal. Bon appétit!
-            </p>
-          </div>
-        </section>
-
-        {GUIDES.map((g) => (
-          <section className="es-section cream" key={g.title}>
-            <div className="es-wrap es-product">
-              <div className="es-phone">
-                <img src={g.image} alt={g.imageAlt} width="512" height="724" />
-              </div>
-              <div>
-                <p className="es-eyebrow">Paris · Food</p>
-                <h2 className="es-h2" style={{ textAlign: 'inherit' }}>{g.title}</h2>
-                <p className="es-script" style={{ fontSize: 'var(--t-lead)', margin: '0 0 1rem' }}>{g.tagline}</p>
-                <p className="es-text">{g.blurb}</p>
-                <ul className="es-ticks">
-                  {g.inside.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p className="es-price">{g.price}</p>
-                <a className="es-btn" href={g.href} target="_blank" rel="noopener noreferrer">{g.buyLabel}</a>
-                <p className="es-small" style={{ marginTop: '0.9rem' }}>{g.note}</p>
-              </div>
-            </div>
-          </section>
-        ))}
-
-        <section className="es-section">
-          <div className="es-wrap">
-            <p className="es-eyebrow es-center">Every meal covered</p>
-            <h2 className="es-h2">From croissant to nightcap</h2>
-            <p className="es-lede">If you only have a few days in Paris, this makes every meal memorable.</p>
-            <div className="es-meals">
-              {MEALS.map(([name, note]) => (
-                <div key={name}>
-                  <span className="es-script">{name}</span>
-                  <p>{note}</p>
-                </div>
-              ))}
-            </div>
-            <p className="es-center es-small es-mt">More guides coming soon.</p>
-          </div>
-        </section>
-
-        <ReviewList tone="soft" />
+      <div className="es es-page-top gd">
+        {GUIDES.map((g) => <Guide g={g} key={g.id} />)}
         <Footer />
       </div>
     </PageTransition>
