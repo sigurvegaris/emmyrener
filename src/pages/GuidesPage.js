@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Footer from '../components/Footer';
 import PageTransition from '../components/PageTransition';
 import ReviewList from '../components/ReviewList';
@@ -16,13 +16,20 @@ const GUIDES = [
     sub: 'My food map has the 25 spots I send friends before they visit, with exactly where to go and what to order.',
     image: '/videos/phone1.jpg',
     imageAlt: 'The 25 Best Bites in Paris guide open on a phone',
+    // The phone in the hero flips through these: the guide, then the
+    // same spots as pins in Google Maps and Apple Maps (names hidden).
+    screens: [
+      { label: 'The guide', src: '/videos/phone1.jpg', alt: 'The 25 Best Bites in Paris guide open on a phone' },
+      { label: 'Google Maps', src: '/videos/guide-map-google.webp', alt: 'The guide’s spots pinned on Google Maps, color coded for breakfast, lunch, dinner and dessert', map: true },
+      { label: 'Apple Maps', src: '/videos/guide-map-apple.webp', alt: 'The guide’s spots pinned on Apple Maps across Paris', map: true },
+    ],
     price: '$8.99',
     priceNote: 'One time',
     buyLabel: 'Get the food map',
     href: 'https://emmyrener.gumroad.com/l/parisbyemmy',
     insideTitle: 'Open it on your phone. Eat well all trip.',
     inside: [
-      ['Interactive map', 'All 25 spots pinned, so you can see what’s near you.'],
+      ['Google Maps and Apple Maps', 'Every spot pinned in the maps app you already use, so you can see what’s near you.'],
       ['What to order', 'The exact dish to get at each place.'],
       ['Prices and timing', 'Price points and the best time to go.'],
       ['Morning cafés', 'Start your day right.'],
@@ -32,6 +39,7 @@ const GUIDES = [
     faq: [
       ['How do I get it?', 'You check out on Gumroad and get the download right away.'],
       ['Does it work on my phone?', 'Yes. It’s made to open on your phone while you walk around Paris.'],
+      ['Can I see the spots on my map?', 'Yes. Your download includes links for Google Maps and Apple Maps. Tap one and every spot shows up as a pin, sorted by breakfast, lunch, dinner and dessert.'],
       ['Are these spots on your Instagram?', 'Many aren’t. Some of the best places here only have 16 seats, so I keep them for the guide.'],
       ['Is it a subscription?', 'No. You pay once and it’s yours.'],
     ],
@@ -68,6 +76,15 @@ function BuyBox({ g }) {
 }
 
 function Guide({ g }) {
+  const [shot, setShot] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const screens = g.screens || [{ label: g.title, src: g.image, alt: g.imageAlt }];
+  useEffect(() => {
+    if (!auto || screens.length < 2) return undefined;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const t = setInterval(() => setShot((n) => (n + 1) % screens.length), 3800);
+    return () => clearInterval(t);
+  }, [auto, screens.length]);
   return (
     <>
       <section className="gd-hero">
@@ -95,10 +112,33 @@ function Guide({ g }) {
                     <span className="gd-battery"><span /></span>
                   </span>
                 </div>
-                <img src={g.image} alt={g.imageAlt} width="512" height="724" />
+                {screens.map((sc, n) => (
+                  <img
+                    key={sc.src}
+                    src={sc.src}
+                    alt={sc.alt}
+                    className={`gd-shot${sc.map ? ' gd-shot-map' : ''}${n === shot ? ' on' : ''}`}
+                    aria-hidden={n === shot ? undefined : 'true'}
+                  />
+                ))}
                 <span className="gd-home" aria-hidden="true" />
               </div>
             </div>
+            {screens.length > 1 && (
+              <div className="gd-shot-tabs" role="group" aria-label="What’s on the phone">
+                {screens.map((sc, n) => (
+                  <button
+                    type="button"
+                    key={sc.label}
+                    className={n === shot ? 'on' : ''}
+                    aria-pressed={n === shot}
+                    onClick={() => { setShot(n); setAuto(false); }}
+                  >
+                    {sc.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>

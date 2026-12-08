@@ -69,7 +69,18 @@
 .es p.gd-price { font-size: 2.2rem; }
 
 /* iPhone frame: titanium edge, Dynamic Island, status bar, side buttons, home indicator */
-.gd-hero-phone { display: flex; justify-content: center; }
+.gd-hero-phone { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+/* phone screens: the guide, then the spots on Google Maps and Apple Maps */
+.es .gd-screen img.gd-shot { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity 0.6s ease; }
+.es .gd-screen img.gd-shot.on { opacity: 1; }
+.es .gd-screen img.gd-shot:hover { transform: translateY(-50%); }
+.es .gd-screen img.gd-shot-map { top: 0; height: 100%; object-fit: cover; transform: none; }
+.es .gd-screen img.gd-shot-map:hover { transform: none; }
+.gd-shot-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.es .gd-shot-tabs button { min-height: 40px; padding: 0.5rem 1.05rem; border: 1px solid var(--es-rose); border-radius: 999px; background: transparent; color: var(--es-rose-dark); font-family: 'Jost', sans-serif !important; font-size: var(--t-small); letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+.es .gd-shot-tabs button.on { background: var(--es-rose); color: #fff; }
+.es .gd-shot-tabs button:focus-visible { outline: 2px solid var(--es-rose-dark); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .es .gd-screen img.gd-shot { transition: none; } }
 .gd-iphone { position: relative; width: 280px; aspect-ratio: 9 / 19.5; padding: 9px; border-radius: 50px; background: linear-gradient(145deg, #e9e4dd, #b9b2a9 40%, #d8d2ca 60%, #9f988f); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.6), 0 30px 60px -20px rgba(60, 40, 30, 0.45), 0 10px 20px -10px rgba(60, 40, 30, 0.3); transform: rotate(3deg); }
 .gd-iphone::before { content: ''; position: absolute; inset: 4px; border-radius: 46px; background: #111; }
 .gd-screen { position: relative; z-index: 1; height: 100%; overflow: hidden; border-radius: 41px; background: #fff7f0; display: flex; flex-direction: column; justify-content: center; }
@@ -89,3 +100,8 @@
 .gd-btn-vol2 { left: -2px; top: 33.5%; height: 46px; }
 .gd-btn-power { right: -2px; top: 27%; height: 70px; }
 .gd-close h2.gd-h2 { max-width: 640px; margin-left: auto !important; margin-right: auto !important; }
+.gd-status, .gd-home { z-index: 2; }
+@media (max-width: 600px) {
+  .gd-shot-tabs { flex-wrap: nowrap; gap: 0.4rem; }
+  .es .gd-shot-tabs button { min-height: 38px !important; padding: 0.4rem 0.85rem !important; font-size: 13px !important; white-space: nowrap; }
+}
