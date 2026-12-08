@@ -28,12 +28,24 @@ function fastScrollTo(top, ms) {
 
 // steps: 0 nothing, 1 "Bonjour!", 2 typing, 3 help offer, 4 "Y", 5 "Ye", 6 "Yes" in the text box
 // ready to send, 7 "Yes" sent
+// Remembered in memory for in-site navigation and in sessionStorage for reloads,
+// so the chat plays once per visit even where a phone browser blocks storage.
+let chatShown = false;
+function chatSeen() {
+  if (chatShown) return true;
+  try { return !!window.sessionStorage.getItem('emmy-guided'); } catch (e) { return false; }
+}
+function markChatSeen() {
+  chatShown = true;
+  try { window.sessionStorage.setItem('emmy-guided', '1'); } catch (e) { /* storage blocked */ }
+}
+
 function useEmmyChat() {
-  const [first] = useState(() => !sessionStorage.getItem('emmy-guided'));
+  const [first] = useState(() => !chatSeen());
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (!first) return undefined;
-    sessionStorage.setItem('emmy-guided', '1');
+    markChatSeen();
     const timers = [];
     // phones: the card sits low, so bring the whole thread into view first
     timers.push(setTimeout(() => {
