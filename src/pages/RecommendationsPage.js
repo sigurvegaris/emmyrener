@@ -196,7 +196,7 @@ function RecommendationsPage() {
     <PageTransition>
       <div className="es es-page-top cx">
         {/* Opening: a row of arched Parisian windows */}
-        <header className="cx-open">
+        <header className="cx-open" style={{ backgroundImage: 'linear-gradient(rgba(242, 236, 226, 0.55), rgba(242, 236, 226, 0.55)), url(/videos/footer-toile.webp)' }}>
           <div className="cx-arches">
             {OPENING.map((p, i) => (
               <div className={`cx-arch a${i}`} key={p.src}><img src={p.src} alt={p.alt} /></div>
