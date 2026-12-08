@@ -44,9 +44,9 @@ function Pick({ item }) {
         <div className="cx-line">
           <h4>{item.name}</h4>
           <span className="cx-dots" aria-hidden="true" />
-          {item.code ? <span className="cx-line-code">{item.code}</span> : item.fave ? <span className="cx-line-fave">Emmy’s favorite</span> : null}
+          {item.code ? <span className="cx-line-code">{item.code}</span> : item.fave ? <span className="cx-line-fave">One of my favorites</span> : null}
         </div>
-        {item.code && item.fave && <p className="cx-fave">Emmy’s favorite</p>}
+        {item.code && item.fave && <p className="cx-fave">One of my favorites</p>}
         <p className="cx-text">{item.text}</p>
         {item.offer && <p className="cx-offer">{item.offer}{item.code ? ` · code ${item.code}` : ''}</p>}
         <div className="cx-actions">
@@ -84,7 +84,7 @@ function Group({ group }) {
       {group.feature && (
         <div className="cx-feature">
           <div className="cx-feature-copy">
-            <p className="cx-eyebrow">Emmy’s hotel collection</p>
+            <p className="cx-eyebrow">My hotel collection</p>
             <p className="cx-feature-text">{group.feature.text}</p>
             <a className="cx-btn" href={group.feature.href} {...external(group.feature.href)}>{group.feature.button}</a>
           </div>

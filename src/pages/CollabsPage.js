@@ -11,7 +11,7 @@ function CollabsPage() {
           <div className="es-narrow">
             <h1 className="es-h1">Collabs</h1>
             <p className="es-lede">
-              Want to work with Emmy? Contact me at <a className="es-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> for all social media needs including content creation, brand partnerships, user generated content and more!
+              Want to work with me? Contact me at <a className="es-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> for all social media needs including content creation, brand partnerships, user generated content and more!
             </p>
           </div>
         </section>

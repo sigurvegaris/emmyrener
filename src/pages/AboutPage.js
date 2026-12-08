@@ -13,15 +13,15 @@ function AboutPage() {
               <img src="/videos/site-about.webp" alt="Emmy Rener in Paris" width="900" height="1200" />
             </div>
             <div className="es-split-copy">
-                            <h1 className="es-h1">About Emmy</h1>
+                            <h1 className="es-h1">Hi, I’m Emmy</h1>
               <p className="es-text">
-                Emmy Rener is a California girl who moved to Paris to study abroad in 2024. The city swept her off her feet, and so did her French boyfriend!
+                I’m a California girl who moved to Paris to study abroad in 2024. The city swept me off my feet, and so did my French boyfriend!
               </p>
               <p className="es-text">
-                Over numerous trips and now years spent in Paris, she has sourced the crème de la crème for you. Whether you're taking a solo trip, coming for a cheese exploration, or looking to fall in love (with Paris of course) she has pulled together the highlights for you!
+                Over numerous trips and now years spent in Paris, I’ve sourced the crème de la crème for you. Whether you're taking a solo trip, coming for a cheese exploration, or looking to fall in love (with Paris of course), I’ve pulled together the highlights for you!
               </p>
               <p className="es-text">
-                Follow <a className="es-link" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@emmyrener</a> on Instagram for the most up to date advice, and enjoy the most beautiful city in the world!
+                Follow me, <a className="es-link" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">@emmyrener</a> on Instagram, for my most up to date advice, and enjoy the most beautiful city in the world!
               </p>
             </div>
           </div>
