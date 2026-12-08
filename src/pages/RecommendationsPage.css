@@ -284,3 +284,19 @@
   .es .cx-title h1 { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
   .cx .cx-retreat img { height: 220px !important; min-height: 0 !important; max-height: 220px; }
 }
+
+/* ---------- Section menu: pill buttons ---------- */
+.cx-contents { gap: 0.6rem; flex-wrap: wrap; padding: 0.9rem 1rem; }
+.es .cx-contents a { flex-direction: row; padding: 0.6rem 1.2rem; border: 1px solid var(--es-rose); border-radius: 999px; background: #fff; color: var(--es-rose-dark); font-size: var(--t-small); letter-spacing: 0.08em; text-transform: none; box-shadow: 0 2px 8px rgba(140, 92, 80, 0.08); transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+.es .cx-contents a:hover { background: #f6ebe6; color: var(--es-rose-dark); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(140, 92, 80, 0.14); }
+.es .cx-contents a.on, .es .cx-contents a.on:hover { background: var(--es-rose); border-color: var(--es-rose); color: #fff; }
+.cx-hoods li { padding-top: 0.8rem; }
+@media (max-width: 760px) {
+  .cx-contents { flex-wrap: nowrap; padding: 0.7rem 1rem; gap: 0.5rem; }
+  .es .cx-contents a { padding: 0.5rem 1rem; flex: none; }
+}
+.cx .cx-contents { position: static; border-top: 0; }
+@media (max-width: 760px) {
+  .cx .cx-contents { flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .es .cx-contents a { padding: 0.45rem 0.85rem; }
+}

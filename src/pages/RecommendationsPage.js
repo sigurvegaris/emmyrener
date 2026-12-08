@@ -15,7 +15,6 @@ const CODES_TAB = {
 };
 const TABS = [...SECTIONS, CODES_TAB];
 const IDS = TABS.map((t) => t.id);
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 const fromHash = () => {
   const h = typeof window !== 'undefined' ? window.location.hash.slice(1) : '';
   return IDS.includes(h) ? h : IDS[0];
@@ -134,7 +133,7 @@ function Group({ group }) {
         <ol className="cx-hoods">
           {group.neighborhoods.map((h, i) => (
             <li key={h.name}>
-              <span className="cx-hood-num">{NUMERALS[i]}</span>
+              
               <h4>{h.name}</h4>
               <span className="cx-hood-area">{h.area} arrondissement</span>
               <p>{h.text}</p>
@@ -211,8 +210,7 @@ function RecommendationsPage() {
         <nav className="cx-contents" id="cx-contents" aria-label="Recommendation chapters">
           {TABS.map((t, i) => (
             <a key={t.id} href={`#${t.id}`} onClick={(e) => open(e, t.id)} className={active === t.id ? 'on' : undefined} aria-current={active === t.id ? 'true' : undefined}>
-              <span className="n">{NUMERALS[i]}</span>
-              <span className="t">{t.short || t.title}</span>
+              {t.title}
             </a>
           ))}
         </nav>
@@ -224,7 +222,6 @@ function RecommendationsPage() {
               {tab.photo ? <img src={tab.photo} alt={tab.photoAlt} /> : <span aria-hidden="true">ER</span>}
             </div>
             <div className="cx-chapter-copy">
-              <p className="cx-eyebrow">Chapter {NUMERALS[index]}</p>
               <h2>{tab.title}</h2>
               <p className="cx-tagline">{tab.tagline}</p>
             </div>
