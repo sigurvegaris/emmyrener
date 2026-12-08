@@ -10,10 +10,10 @@ import './GuidesPage.css';
 const GUIDES = [
   {
     id: 'best-bites',
-    eyebrow: 'My Paris food map',
+    eyebrow: '25 Best Bites in Paris',
     title: '25 Best Bites in Paris',
-    headline: ['Eat like you live here.', 'Skip the tourist traps.'],
-    sub: 'The 25 spots I send to friends before they visit, with exactly where to go and what to order.',
+    headline: 'My Paris Guides',
+    sub: 'My food map has the 25 spots I send friends before they visit, with exactly where to go and what to order.',
     image: '/videos/phone1.jpg',
     imageAlt: 'The 25 Best Bites in Paris guide open on a phone',
     price: '$8.99',
@@ -74,13 +74,10 @@ function Guide({ g }) {
         <div className="gd-hero-inner">
           <div className="gd-hero-copy">
             <p className="gd-eyebrow">{g.eyebrow}</p>
-            <h1 className="gd-title">
-              {g.headline[0]}
-              <em>{g.headline[1]}</em>
-            </h1>
+            <h1 className="gd-title">{g.headline}</h1>
             <p className="gd-sub">{g.sub}</p>
             <BuyBox g={g} />
-            <p className="gd-note">Instant download · {g.title}</p>
+            <p className="gd-note">Instant download · Opens on your phone</p>
           </div>
           <div className="gd-hero-phone">
             <div className="es-phone">
@@ -112,10 +109,7 @@ function Guide({ g }) {
       </section>
 
       <section className="gd-close">
-        <h2 className="gd-h2">
-          25 bites.
-          <em>One delicious trip.</em>
-        </h2>
+        <h2 className="gd-h2">Hungry yet?</h2>
         <BuyBox g={g} />
         <p className="gd-note">More guides coming soon.</p>
       </section>
