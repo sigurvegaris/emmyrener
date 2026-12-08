@@ -1,12 +1,12 @@
-/* Collabs: Emmy's own copy in a framed card on the site's Paris toile */
-.cb { display: flex; align-items: center; justify-content: center; min-height: 72vh; padding: 4.5rem 1.5rem; background-color: var(--es-cream); background-size: auto, 560px auto; background-repeat: no-repeat, repeat; }
-.cb-card { position: relative; max-width: 720px; padding: 3rem 3rem 2.6rem; background: #fff; border: 1px solid var(--es-line); text-align: center; box-shadow: 0 24px 60px -36px rgba(60, 40, 30, 0.35); }
+/* Collabs: Emmy's own copy in a framed card on a soft rosé band (the toile stays in the footer) */
+.cb { display: flex; align-items: center; justify-content: center; min-height: 72vh; padding: 4.5rem 1.5rem; background: linear-gradient(180deg, #f6ebe6 0%, #efdcd4 100%); border-bottom: 1px solid #e6cfc5; }
+.cb-card { position: relative; max-width: 720px; padding: 3rem 3rem 2.6rem; background: #fff; border: 1px solid var(--es-line); text-align: center; box-shadow: 0 30px 70px -40px rgba(120, 70, 55, 0.45); }
 .cb-card::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(194, 168, 120, 0.45); pointer-events: none; }
 .es p.cb-eyebrow { margin: 0 0 0.6rem; font-size: var(--t-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
 .cb-card .es-h1 { margin-bottom: 1rem; }
 .cb-card .es-lede { margin: 0 auto; }
 .es ul.cb-work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-.es .cb-work li { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1.2rem 0.6rem 1.1rem; background: var(--es-cream); font-size: var(--t-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--es-ink); line-height: 1.35; }
+.es .cb-work li { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1.2rem 0.6rem 1.1rem; background: #faf4f1; font-size: var(--t-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--es-ink); line-height: 1.35; }
 .cb-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1px solid var(--es-line); }
 .cb-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--es-rose); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .cb-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
@@ -15,7 +15,7 @@
 .es a.cb-btn.cb-btn-line { background: transparent; color: var(--es-rose); }
 .es a.cb-btn.cb-btn-line:hover { background: var(--es-rose); color: #fff; }
 @media (max-width: 600px) {
-  .cb { min-height: 0; padding: 2.5rem 1rem; background-size: auto, 380px auto; }
+  .cb { min-height: 0; padding: 2.5rem 1rem; }
   .cb-card { padding: 2.2rem 1.3rem 2rem; }
   .es ul.cb-work { grid-template-columns: 1fr; gap: 0.5rem; }
   .es .cb-work li { flex-direction: row; justify-content: flex-start; padding: 0.7rem 1rem; text-align: left; }

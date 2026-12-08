@@ -27,10 +27,7 @@ function CollabsPage() {
   return (
     <PageTransition>
       <div className="es es-page-top">
-        <section
-          className="cb"
-          style={{ backgroundImage: 'linear-gradient(rgba(242, 236, 226, 0.6), rgba(242, 236, 226, 0.6)), url(/videos/footer-toile.webp)' }}
-        >
+        <section className="cb">
           <div className="cb-card">
             <p className="cb-eyebrow">Work with me</p>
             <h1 className="es-h1">Collabs</h1>
