@@ -104,9 +104,9 @@ function Pick({ item }) {
     <article className={`cx-card${item.fave ? ' is-fave' : ''}`}>
       <div className="cx-card-img">
         {item.image && imgOk ? <img src={item.image} alt={item.imageAlt || ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setImgOk(false)} /> : <span aria-hidden="true">{item.name.charAt(0)}</span>}
-        {item.fave && <span className="cx-seal">One of my favorites</span>}
       </div>
       <div className="cx-card-body">
+        {item.fave && <p className="cx-eyebrow cx-fave-tag">♥ One of my favorites</p>}
         <h4>{item.name}</h4>
         <p className="cx-text">{item.text}</p>
         {item.code ? <Coupon offer={item.offer} code={item.code} /> : item.offer && <p className="cx-perk">{item.offer}</p>}

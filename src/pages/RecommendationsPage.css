@@ -300,3 +300,4 @@
   .cx .cx-contents { flex-wrap: wrap; justify-content: center; overflow: visible; }
   .es .cx-contents a { padding: 0.45rem 0.85rem; }
 }
+.es p.cx-fave-tag { margin: 0 0 0.5rem; color: var(--es-rose); }
