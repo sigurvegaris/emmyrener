@@ -120,6 +120,8 @@ export const SECTIONS = [
           },
           {
             name: '2CV Tours',
+            image: '/videos/rec-2cv.webp',
+            imageAlt: 'A classic Citroën 2CV under the Eiffel Tower',
             text: 'A fun way to discover Paris in a classic French car.',
             href: 'https://affiliate.klook.com/redirect?aid=136490&aff_adid=1607436&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F15067-two-hour-citroen-2cv-tours-paris%2F',
             button: 'Book a 2CV tour',
