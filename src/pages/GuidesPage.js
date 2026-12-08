@@ -20,8 +20,8 @@ const GUIDES = [
     // same spots as pins in Google Maps and Apple Maps (names hidden).
     screens: [
       { label: 'The guide', src: '/videos/phone1.jpg', alt: 'The 25 Best Bites in Paris guide open on a phone' },
-      { label: 'Google Maps', src: '/videos/guide-map-google.webp', alt: 'The guide’s spots pinned on Google Maps, color coded for breakfast, lunch, dinner and dessert', map: true },
-      { label: 'Apple Maps', src: '/videos/guide-map-apple.webp', alt: 'The guide’s spots pinned on Apple Maps across Paris', map: true },
+      { label: 'Google Maps', src: '/videos/guide-map-google-blur.webp', alt: 'The guide’s spots pinned on Google Maps, color coded for breakfast, lunch, dinner and dessert', map: true },
+      { label: 'Apple Maps', src: '/videos/guide-map-apple-blur.webp', alt: 'The guide’s spots pinned on Apple Maps across Paris', map: true },
     ],
     price: '$8.99',
     priceNote: 'One time',
@@ -121,6 +121,10 @@ function Guide({ g }) {
                     aria-hidden={n === shot ? undefined : 'true'}
                   />
                 ))}
+                <span className={`gd-lock${screens[shot] && screens[shot].map ? ' on' : ''}`} aria-hidden="true">
+                  <svg viewBox="0 0 12 14" width="11" height="13"><path d="M3 6V4a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 11 7.5v5A1.5 1.5 0 0 1 9.5 14h-7A1.5 1.5 0 0 1 1 12.5v-5A1.5 1.5 0 0 1 2.5 6H3Zm1.5 0h3V4a1.5 1.5 0 0 0-3 0v2Z" /></svg>
+                  Full map unlocks with the guide
+                </span>
                 <span className="gd-home" aria-hidden="true" />
               </div>
             </div>

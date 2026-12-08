@@ -76,6 +76,9 @@
 .es .gd-screen img.gd-shot:hover { transform: translateY(-50%); }
 .es .gd-screen img.gd-shot-map { top: 0; height: 100%; object-fit: cover; transform: none; }
 .es .gd-screen img.gd-shot-map:hover { transform: none; }
+.gd-lock { position: absolute; left: 50%; bottom: 34px; z-index: 2; transform: translate(-50%, 6px); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; padding: 0.45rem 0.85rem; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 14px rgba(31, 42, 68, 0.14); color: var(--es-navy, #1f2a44); font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.02em; opacity: 0; transition: opacity 0.5s ease, transform 0.5s ease; pointer-events: none; }
+.gd-lock svg { fill: currentColor; flex: none; }
+.gd-lock.on { opacity: 1; transform: translate(-50%, 0); }
 .gd-shot-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
 .es .gd-shot-tabs button { min-height: 40px; padding: 0.5rem 1.05rem; border: 1px solid var(--es-rose); border-radius: 999px; background: transparent; color: var(--es-rose-dark); font-family: 'Jost', sans-serif !important; font-size: var(--t-small); letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
 .es .gd-shot-tabs button.on { background: var(--es-rose); color: #fff; }
