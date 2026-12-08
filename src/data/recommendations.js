@@ -103,6 +103,8 @@ export const SECTIONS = [
         items: [
           {
             name: 'Private tours with Sophie',
+            image: '/videos/rec-sophie.webp',
+            imageAlt: 'Sophie guiding guests at a Paris market',
             fave: true,
             text: 'My recommendation for a more personalized, private tour experience. She offers museum tours and neighborhood tours, but I especially love her Marché d’Aligre tour in the 12th arrondissement. It’s perfect for someone who’s already visited Paris several times and wants to discover something different.',
             href: 'https://www.leparisdesophie.com/',
