@@ -136,7 +136,7 @@
   background: rgba(247, 242, 234, 0.95); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
 }
 .es-hero-card .es-script { margin: 0; font-size: 1.6rem; }
-.es-hero-card h1 { margin: 0.2rem 0 0.9rem; font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
+.es-hero-card h1 { margin: 0.2rem 0 1.4rem; font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
 .es .es-hero-card p.es-hero-lede { margin: 0 auto 1.5rem; max-width: 360px; font-weight: 300; font-size: 1rem; line-height: 1.75; color: var(--es-body); }
 @media (max-width: 899.98px) {
   .es-hero { padding-top: 86px; }
@@ -208,3 +208,10 @@ a.es-card:hover { border-color: var(--es-rose); }
   .es-banner-copy { position: relative; inset: auto; padding: 0 1.2rem; margin-top: -3.5rem; }
   .es-banner-card { padding: 2rem 1.4rem; }
 }
+
+/* Home intro (Emmy's "Hi, I'm Emmy!") and button pairs */
+.es .es-intro-hi { margin: 0 0 0.6rem; font-size: 2.1rem; }
+.es-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 1.6rem; }
+.es .es-btn.light { background: #fff; color: var(--es-ink); border-color: var(--es-ink); }
+.es .es-btn.light:hover { background: var(--es-cream); color: var(--es-ink); border-color: var(--es-ink); }
+@media (max-width: 760px) { .es-btn-row .es-btn { width: 100%; text-align: center; } }

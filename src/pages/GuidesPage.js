@@ -32,10 +32,9 @@ function GuidesPage() {
       <div className="es es-page-top">
         <section className="es-section">
           <div className="es-narrow">
-            <p className="es-eyebrow">Guides</p>
-            <h1 className="es-h1">My Paris guides</h1>
+                        <h1 className="es-h1">My Guides</h1>
             <p className="es-lede">
-              After living in Paris and trying hundreds of places, I’ve pulled together my true favorites. A lot of them you’ll never see me post about, because I genuinely don’t want them to reach the masses (some of the best restaurants in Paris only have 16 seats!). So go spoil yourself rotten and order dessert at breakfast, lunch and dinner. Bon appétit!
+              After living in Paris and trying hundreds of places, I have pulled together a list of my favorite spots in Paris. It is easy to be swept up in the spots you see on Instagram, or hear about on TikTok, but I pride myself in curating a true list of spots from a local who understands the Paris food scene and wants to bring you the best of the best. A lot of places on this guide you will have never seen me post about on my social media - because I genuinely don't want these places to reach the masses. Some of the best restaurants in Paris only have 16 seats! I hope you enjoy and I am entrusting you with this list of my favorites - so go spoil yourself rotten and order the dessert at breakfast, lunch, and dinner! Bon appetit!
             </p>
           </div>
         </section>

@@ -12,37 +12,6 @@ const PARIS_PHOTOS = [
   { src: '/videos/site-croissants.webp', caption: 'Something sweet', alt: 'Croissants and pastries on a plate' },
 ];
 
-// The three ways into the site
-const PATHS = [
-  {
-    to: '/guides',
-    src: '/videos/site-picnic.webp',
-    alt: 'Emmy picnicking on the grass in front of the Eiffel Tower',
-    eyebrow: 'Guides',
-    title: 'Eat like a local',
-    text: 'My 25 best bites in Paris, as a food map you open on your phone.',
-    more: 'See the guide',
-  },
-  {
-    to: '/retreats',
-    src: '/videos/retreat-hosts.webp',
-    alt: 'Emmy and her sister Hannah',
-    eyebrow: 'Retreats',
-    title: 'Bon Vivant Summer',
-    text: 'A food-filled week in Provence with a small group of women, summer 2027.',
-    more: 'Join the interest list',
-  },
-  {
-    to: '/recommendations',
-    src: '/videos/site-greendoor.webp',
-    alt: 'Emmy in front of a green Paris door',
-    eyebrow: 'Recommendations',
-    title: 'Things to do',
-    text: 'Classes, tastings, walks and shops I send my friends to, with my codes.',
-    more: 'Browse my picks',
-  },
-];
-
 function HomePage() {
   return (
     <PageTransition>
@@ -64,20 +33,23 @@ function HomePage() {
           <div className="es-hero-card">
             <p className="es-script">Bonjour from</p>
             <h1>Emmy in Paris</h1>
-            <p className="es-hero-lede">The cafés, tables and little corners of Paris I send my friends to.</p>
-            <Link to="/guides" className="es-btn">View my guides</Link>
+            <Link to="/guides" className="es-btn light">View my guides</Link>
           </div>
         </header>
 
         {/* Emmy's promise */}
         <section className="es-section">
           <div className="es-wrap">
-            <figure className="es-quote es-narrow">
-              <blockquote>
-                <p>“If a friend asked me where to go in Paris, this is exactly what I’d send them.”</p>
-              </blockquote>
-              <figcaption>Emmy</figcaption>
-            </figure>
+            <div className="es-narrow es-intro">
+              <p className="es-script es-intro-hi">Hi, I’m Emmy!</p>
+              <p className="es-lede">
+                I’m an American living in Paris, and I’ve spent the past few years curating a collection of my favorite places, experiences, and things to do in the city. Whether it’s your first visit or your tenth, I’m here to help you discover a side of Paris you’ll fall in love with.
+              </p>
+              <div className="es-btn-row">
+                <Link to="/guides" className="es-btn">My Paris Guides</Link>
+                <Link to="/recommendations" className="es-btn">My Paris Recommendations</Link>
+              </div>
+            </div>
             <div className="es-photos">
               {PARIS_PHOTOS.map((p) => (
                 <Link to="/guides" key={p.src}>
@@ -85,25 +57,6 @@ function HomePage() {
                     <img src={p.src} alt={p.alt} loading="lazy" decoding="async" width="900" height="1200" />
                     <figcaption>{p.caption}</figcaption>
                   </figure>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Where to start */}
-        <section className="es-section soft">
-          <div className="es-wrap">
-            <p className="es-eyebrow es-center">Where to begin</p>
-            <h2 className="es-h2">Paris, my way</h2>
-            <div className="es-paths">
-              {PATHS.map((p) => (
-                <Link to={p.to} className="es-path" key={p.to}>
-                  <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
-                  <p className="es-eyebrow">{p.eyebrow}</p>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                  <span className="es-more">{p.more}</span>
                 </Link>
               ))}
             </div>
@@ -126,34 +79,8 @@ function HomePage() {
           </div>
         </section>
 
-        <ReviewList tone="" />
+        <ReviewList tone="cream" />
 
-        {/* ShopMy collection */}
-        <section className="es-section cream">
-          <div className="es-wrap es-split">
-            <div className="es-split-pic">
-              <img src="/videos/site-orangerie.webp" alt="Emmy viewing Monet's Water Lilies at the Musée de l'Orangerie" loading="lazy" decoding="async" />
-            </div>
-            <div className="es-split-copy">
-              <p className="es-eyebrow">Emmy’s collection</p>
-              <h2 className="es-h2">Thoughtfully chosen</h2>
-              <p className="es-text">
-                Beyond my Paris guides, I’ve gathered the pieces and finds that have earned a permanent place in my life, whether found in a Parisian boutique or a trusted source back home.
-              </p>
-              <p className="es-text">
-                No algorithm here, only things that bring me joy and have passed the test of time. Use code <strong>EMMY15</strong> for a discount on your first order.
-              </p>
-              <a
-                className="es-btn es-mt"
-                href="https://shopmy.us/shop/emmyrener?Section_id=2787730&tab=collections"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Shop the collection
-              </a>
-            </div>
-          </div>
-        </section>
         <Footer />
       </div>
     </PageTransition>

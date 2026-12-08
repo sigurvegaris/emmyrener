@@ -1,0 +1,69 @@
+/* Paris resource directory (/recommendations). Shares the colors and type from styles/site.css. */
+.dir-head { padding-bottom: 2.2rem; }
+.dir-nav {
+  position: sticky; top: 72px; z-index: 5;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.8rem;
+  margin: 0; padding: 1rem 1rem; background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid var(--es-line); border-bottom: 1px solid var(--es-line);
+}
+.es .dir-nav a { font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--es-ink); text-decoration: none; white-space: nowrap; }
+.es .dir-nav a:hover { color: var(--es-rose); }
+
+.dir { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+.dir-section { padding: 4.5rem 0 1rem; scroll-margin-top: 80px; }
+.dir-section:last-child, .dir-last { border-bottom: 0; padding-bottom: 5rem; }
+.dir-group { margin-top: 2.4rem; }
+.es h3.dir-group-title { margin: 0 0 1rem; font-size: 1.55rem; font-weight: 400; font-style: italic; color: var(--es-rose); text-align: center; }
+.es p.dir-intro { max-width: 640px; margin: 0 auto 0.9rem; text-align: center; font-weight: 300; font-size: 1rem; line-height: 1.8; color: var(--es-body); }
+.dir-hoods { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0.4rem auto 1.2rem; padding: 0; }
+.es .dir-hoods li { padding: 0.45rem 1rem; border: 1px solid var(--es-line); background: var(--es-cream-soft); font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 1.15rem; color: var(--es-ink); }
+.dir-feature { text-align: center; }
+.es .dir-feature p { margin: 0 auto 1.2rem; font-weight: 300; color: var(--es-body); }
+
+.dir-items { display: flex; flex-direction: column; }
+.dir-item { display: grid; grid-template-columns: 96px 1fr; gap: 1.4rem; padding: 1.5rem 0; border-top: 1px solid var(--es-line); }
+.dir-item:last-child { border-bottom: 1px solid var(--es-line); }
+.dir-thumb { width: 96px; height: 96px; background: var(--es-cream); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.dir-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.es .dir-thumb span { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 2.6rem; color: var(--es-rose); }
+.es .dir-body h4 { margin: 0 0 0.35rem; font-size: 1.45rem; font-weight: 500; line-height: 1.2; color: var(--es-ink); }
+.es .dir-body p { margin: 0 0 0.7rem; font-weight: 300; font-size: 0.97rem; line-height: 1.7; color: var(--es-body); }
+.es .dir-body p.dir-code { display: inline-block; padding: 0.35rem 0.75rem; background: var(--es-cream-soft); border-left: 2px solid var(--es-rose); font-size: 0.86rem; font-weight: 400; color: var(--es-ink); }
+.dir-code strong { letter-spacing: 0.08em; color: var(--es-rose-dark); }
+.dir-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.es .dir-btn {
+  display: inline-block; padding: 0.6rem 1.2rem; background: var(--es-rose); color: #fff; border: 1px solid var(--es-rose);
+  font-family: 'Jost', sans-serif !important; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+}
+.es .dir-btn:hover { background: var(--es-rose-dark); border-color: var(--es-rose-dark); }
+.es .dir-btn.ghost { background: transparent; color: var(--es-rose); }
+.es .dir-btn.ghost:hover { background: var(--es-rose); color: #fff; }
+.dir-qr { width: 160px; margin-top: 0.9rem; }
+
+/* Discount codes table */
+.dir-codes { margin-top: 1.8rem; border-top: 1px solid var(--es-ink); }
+.dir-codes-row { display: grid; grid-template-columns: 1.6fr 1.3fr 1fr; gap: 1rem; align-items: center; padding: 0.95rem 0.4rem; border-bottom: 1px solid var(--es-line); text-decoration: none; color: var(--es-ink); }
+a.dir-codes-row:hover { background: var(--es-cream-soft); }
+.es .dir-codes-row span { font-size: 0.95rem; font-weight: 300; }
+.es .dir-codes-row.head span { font-size: 0.7rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--es-muted); }
+.es .dir-codes-row .dir-brand { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 1.25rem; font-weight: 500; }
+.es .dir-brand small { display: block; font-family: 'Jost', sans-serif !important; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--es-muted); }
+.dir-codes-row strong { font-weight: 500; letter-spacing: 0.08em; color: var(--es-rose-dark); word-break: break-all; }
+
+@media (max-width: 899.98px) { .dir-nav { top: 86px; } .dir-section { scroll-margin-top: 150px; } }
+@media (max-width: 760px) {
+  /* one swipeable line of section links on phones */
+  .dir-nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 1.4rem; padding: 0.9rem 1.25rem; scrollbar-width: none; }
+  .dir-nav::-webkit-scrollbar { display: none; }
+  .dir { padding: 0 1.25rem; }
+  .dir-section { padding-top: 3.2rem; scroll-margin-top: 140px; }
+  .dir-item { grid-template-columns: 64px 1fr; gap: 1rem; }
+  .dir-thumb { width: 64px; height: 64px; }
+  .es .dir-thumb span { font-size: 2rem; }
+  .es .dir-body h4 { font-size: 1.3rem; }
+  .dir-codes-row { grid-template-columns: 1fr auto; grid-template-areas: 'brand code' 'offer code'; gap: 0.2rem 1rem; }
+  .dir-codes-row span:nth-child(1) { grid-area: brand; }
+  .dir-codes-row span:nth-child(2) { grid-area: offer; font-size: 0.88rem !important; color: var(--es-body); }
+  .dir-codes-row span:nth-child(3) { grid-area: code; text-align: right; }
+  .dir-codes-row.head { display: none; }
+}
