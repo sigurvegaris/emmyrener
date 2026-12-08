@@ -27,9 +27,11 @@ function fastScrollTo(top, ms) {
 }
 
 function useGuidedScroll(targetRef) {
+  // first landing in this tab: show Emmy's text thread instead of the title card
+  const [first] = useState(() => !sessionStorage.getItem('emmy-guided'));
   const [note, setNote] = useState(false); // false | 'typing' | 'sent'
   useEffect(() => {
-    if (sessionStorage.getItem('emmy-guided') || window.scrollY > 40) return undefined;
+    if (!first) return undefined;
     sessionStorage.setItem('emmy-guided', '1');
     const timers = [];
     let glided = false;
@@ -39,7 +41,6 @@ function useGuidedScroll(targetRef) {
       remove();
       const top = targetRef.current.getBoundingClientRect().top + window.scrollY - 200;
       fastScrollTo(top, 450);
-      timers.push(setTimeout(() => setNote(false), 700));
     };
     // if they start scrolling on their own, go straight there
     const onWheel = (e) => { if (e.deltaY > 0) glide(); };
@@ -52,7 +53,7 @@ function useGuidedScroll(targetRef) {
     timers.push(setTimeout(() => {
       const card = document.querySelector('.es-hero-card');
       if (!card) return;
-      const overflow = card.getBoundingClientRect().bottom + 110 - window.innerHeight;
+      const overflow = card.getBoundingClientRect().bottom + 24 - window.innerHeight;
       if (overflow > 0) fastScrollTo(window.scrollY + overflow, 350);
     }, 100));
     timers.push(setTimeout(() => setNote('typing'), 400));
@@ -66,13 +67,13 @@ function useGuidedScroll(targetRef) {
       remove();
       timers.forEach(clearTimeout);
     };
-  }, [targetRef]);
-  return note;
+  }, [targetRef, first]);
+  return { first, note };
 }
 
 function HomePage() {
   const navRef = useRef(null);
-  const showNote = useGuidedScroll(navRef);
+  const { first, note } = useGuidedScroll(navRef);
   return (
     <PageTransition>
       <div className="es">
@@ -90,22 +91,28 @@ function HomePage() {
               />
             </picture>
           </div>
-          <div className="es-hero-card">
-            <p className="es-script">Bonjour from</p>
-            <h1>Emmy in Paris</h1>
-            <Link to="/guides" className="es-btn light">View my guides</Link>
-            <div className={`es-text-note${showNote ? ' on' : ''}`} role="status" aria-live="polite">
-              {showNote === 'typing' && (
-                <span className="es-text-bubble es-typing" aria-hidden="true"><i /><i /><i /></span>
-              )}
-              {showNote === 'sent' && (
-                <>
+          {first ? (
+            <div className="es-hero-card es-chat">
+              <div className="es-chat-head">
+                <img className="es-chat-avatar" src="/videos/emmy-avatar.webp" width="160" height="160" alt="Emmy" />
+                <h1 className="es-chat-name">Bonjour from Emmy <span aria-hidden="true">›</span></h1>
+              </div>
+              <p className="es-chat-time">Today</p>
+              <div className="es-chat-thread" role="status" aria-live="polite">
+                {note === 'typing' && (
+                  <span className="es-text-bubble es-typing" aria-hidden="true"><i /><i /><i /></span>
+                )}
+                {note === 'sent' && (
                   <span className="es-text-bubble">Hi! Let me help you find your way around.</span>
-                  <span className="es-text-meta">Delivered</span>
-                </>
-              )}
+                )}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="es-hero-card">
+              <p className="es-script">Bonjour from</p>
+              <h1>Emmy in Paris</h1>
+            </div>
+          )}
         </header>
 
         {/* Emmy's promise */}
