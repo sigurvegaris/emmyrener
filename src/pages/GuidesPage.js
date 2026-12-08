@@ -20,8 +20,8 @@ const GUIDES = [
     // same spots as pins in Google Maps and Apple Maps (names hidden).
     screens: [
       { label: 'The guide', src: '/videos/phone1.jpg', alt: 'The 25 Best Bites in Paris guide open on a phone' },
-      { label: 'Google Maps', src: '/videos/guide-map-google-blur.webp', alt: 'The guide’s spots pinned on Google Maps, color coded for breakfast, lunch, dinner and dessert', map: true },
-      { label: 'Apple Maps', src: '/videos/guide-map-apple-blur.webp', alt: 'The guide’s spots pinned on Apple Maps across Paris', map: true },
+      { label: 'Google Maps', src: '/videos/guide-map-google-pins.webp', alt: 'The guide’s spots pinned on Google Maps, color coded for breakfast, lunch, dinner and dessert', map: true },
+      { label: 'Apple Maps', src: '/videos/guide-map-apple-pins.webp', alt: 'The guide’s spots pinned on Apple Maps across Paris', map: true },
     ],
     price: '$8.99',
     priceNote: 'One time',
