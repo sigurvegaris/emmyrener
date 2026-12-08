@@ -232,6 +232,8 @@ export const SECTIONS = [
           },
           {
             name: 'Dani Garka',
+            image: '/videos/rec-dani.webp',
+            imageAlt: 'Hair and makeup by Dani Garka by the Seine',
             text: 'My go-to for professional hair and makeup in Paris. Tell her I sent you!',
             // TODO(Emmy): booking or Instagram link
           },
