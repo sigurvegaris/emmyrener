@@ -184,6 +184,8 @@ export const SECTIONS = [
         items: [
           {
             name: 'Le Butter Shop',
+            image: '/videos/rec-butter.webp',
+            imageAlt: 'French butter spread on fresh bread',
             fave: true,
             text: 'A must for French butter lovers. Have your butter vacuum-sealed to take home, or pick up one of their ready-to-picnic kits (my favorite in summer).',
             href: 'https://www.instagram.com/lebuttershopparis/',
