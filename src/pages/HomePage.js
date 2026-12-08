@@ -14,6 +14,18 @@ const PARIS_PHOTOS = [
 
 // The first time someone starts scrolling down from the hero, Emmy offers to help
 // and glides them to the two main buttons and the photo row. Once per visit.
+function fastScrollTo(top, ms) {
+  const start = window.scrollY;
+  const dist = top - start;
+  const t0 = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms);
+    window.scrollTo({ top: start + dist * (1 - Math.pow(1 - k, 3)), behavior: 'instant' });
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function useGuidedScroll(targetRef) {
   const [note, setNote] = useState(false); // false | 'typing' | 'sent'
   useEffect(() => {
@@ -32,7 +44,7 @@ function useGuidedScroll(targetRef) {
       timers.push(setTimeout(() => {
         html.style.overflow = '';
         const top = targetRef.current.getBoundingClientRect().top + window.scrollY - 200;
-        window.scrollTo({ top, behavior: 'smooth' });
+        fastScrollTo(top, 450);
       }, 700));
       timers.push(setTimeout(() => setNote(false), 2200));
     };
