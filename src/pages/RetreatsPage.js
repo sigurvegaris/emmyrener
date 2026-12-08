@@ -144,7 +144,7 @@ function RetreatsPage() {
         <section id="who" className="retreat-section rt-who">
           <h2 className="rt-cap">Who it's for</h2>
           <p className="rt-big">
-            An intimate group of 8 to 10 women ready for good food, new friends, and a week that feels like summer
+            An intimate group of 8 to 10 women of all ages, ready for good food, new friends, and a week that feels like summer
             camp for grown-ups. Come with a friend or come solo.
           </p>
           <div className="rt-pair rt-who-pair">
