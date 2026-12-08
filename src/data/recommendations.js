@@ -10,7 +10,7 @@
 //   offer    optional discount line, e.g. "10% off"
 //   code     optional code to show next to the offer
 //   qr       optional QR code image, shown when "Show QR code" is tapped
-//   fave     optional handwritten note shown on the pick, e.g. 'my absolute fave'
+//   fave     true to mark the pick as one of Emmy's favorites
 // Codes listed in DISCOUNT_CODES below appear in the "My Discount Codes" table.
 
 export const SECTIONS = [
@@ -19,7 +19,7 @@ export const SECTIONS = [
     photo: '/videos/site-greendoor.webp',
     photoAlt: 'Emmy in front of a green Paris door',
     short: 'Stay',
-    tagline: 'Where I’d book if I were visiting',
+    tagline: 'Where to rest your head',
     title: 'Where to Stay',
     groups: [
       {
@@ -65,7 +65,7 @@ export const SECTIONS = [
           {
             name: 'Kindred',
             text: 'A home-swapping platform, and a great way to live in a real Parisian apartment at a more affordable price.',
-            href: 'https://livekindred.com/browse/paris',
+            href: 'https://livekindred.com/',
             button: 'Explore Kindred',
             offer: '5 nights of travel',
             code: 'EMM.REN4',
@@ -73,13 +73,14 @@ export const SECTIONS = [
           {
             name: 'Blueground',
             text: 'Furnished apartments for anyone planning a longer stay in Paris.',
-            href: 'https://www.theblueground.com/furnished-apartments-paris-fr',
+            href: 'https://www.theblueground.com/',
             button: 'See apartments',
           },
           {
             name: 'Clinton & Reed',
             text: 'For anyone relocating to Paris or looking for a longer-term apartment. They’re a wonderful team to work with, and you can mention my name when you contact them!',
-            // TODO(Emmy): website link
+            href: 'https://www.clintonreed.com/',
+            button: 'Contact Clinton & Reed',
           },
         ],
       },
@@ -90,7 +91,7 @@ export const SECTIONS = [
     photo: '/videos/site-louvre.webp',
     photoAlt: 'The Louvre at golden hour',
     short: 'Tours',
-    tagline: 'Tours, classes & tastings I love',
+    tagline: 'Tours, classes and tastings',
     title: 'Tours & Experiences',
     groups: [
       {
@@ -98,14 +99,14 @@ export const SECTIONS = [
         items: [
           {
             name: 'Private tours with Sophie',
-            fave: 'the Aligre market tour!',
-            text: 'My pick for a personal, private tour. She does museum and neighborhood tours, but I especially love her Marché d’Aligre tour in the 12th, perfect if you’ve visited Paris a few times and want something different.',
+            fave: true,
+            text: 'My recommendation for a more personalized, private tour experience. She offers museum tours and neighborhood tours, but I especially love her Marché d’Aligre tour in the 12th arrondissement. It’s perfect for someone who’s already visited Paris several times and wants to discover something different.',
             href: 'https://www.leparisdesophie.com/',
             button: 'Book with Sophie',
           },
           {
             name: 'Walking & Talking Tours',
-            text: 'A more affordable guided option, with tours of Le Marais, the Latin Quarter and Montmartre. About €33 per person.',
+            text: 'A more affordable guided tour option, with tours of Le Marais, the Latin Quarter and Montmartre. Tours are approximately €33 per person.',
             href: 'https://walkingandtalkingtours.com/en/homepage/',
             button: 'See tours',
             offer: '€3 off when you use my name at checkout',
@@ -113,7 +114,7 @@ export const SECTIONS = [
           },
           {
             name: '2CV Tours',
-            text: 'A fun way to discover Paris from a classic French Citroën 2CV.',
+            text: 'A fun way to discover Paris in a classic French car.',
             href: 'https://affiliate.klook.com/redirect?aid=136490&aff_adid=1607436&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F15067-two-hour-citroen-2cv-tours-paris%2F',
             button: 'Book a 2CV tour',
           },
@@ -125,27 +126,27 @@ export const SECTIONS = [
           {
             name: 'On Rue Tatin',
             text: 'An authentic French cooking class with cookbook author Susan Herrmann Loomis, in her Parisian home.',
-            href: 'https://onruetatin.com/classes-form/',
+            href: 'https://onruetatin.com/classes/',
             button: 'Explore classes',
             offer: '$50 off a booking',
             code: 'EMMY50',
           },
           {
             name: 'Croissant-making class',
-            text: 'A hands-on French pastry class with a French chef, where you actually learn the technique.',
+            text: 'A hands-on French pastry class in Paris with a French chef.',
             href: 'https://affiliate.klook.com/redirect?aid=136490&aff_adid=1607440&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F177055-french-pastry-baking-class-in-paris-with-french-chef%2F',
             button: 'Book the class',
           },
           {
             name: 'Secret Wine Door',
-            fave: 'my absolute fave',
+            fave: true,
             text: 'A French wine and cheese tasting with my friend Erwan. One of my absolute favorite experiences in Paris.',
             href: 'https://fareharbor.com/embeds/book/secretwinedoor/items/716092/?asn=emmyrener-eur&flow=1597248&full-items=yes',
             button: 'Book a tasting',
           },
           {
             name: 'Perfume experience with Madeline Bobo',
-            text: 'A personalized perfume-shopping experience to discover different fragrances and find your signature scent.',
+            text: 'A personalized perfume-shopping experience where you can discover different fragrances and find your signature scent.',
             href: 'https://www.airbnb.com/experiences/4385902',
             button: 'Book the experience',
           },
@@ -165,7 +166,7 @@ export const SECTIONS = [
         items: [
           {
             name: 'Le Butter Shop',
-            fave: 'get the picnic kit',
+            fave: true,
             text: 'A must for French butter lovers. Have your butter vacuum-sealed to take home, or pick up one of their ready-to-picnic kits (my favorite in summer).',
             href: 'https://www.instagram.com/lebuttershopparis/',
             button: 'Visit Le Butter Shop',
@@ -189,14 +190,14 @@ export const SECTIONS = [
     photo: '/videos/site-tea.webp',
     photoAlt: 'Emmy sipping tea at a Paris salon',
     short: 'Beauty',
-    tagline: 'Treat yourself, you’re in Paris',
+    tagline: 'A little Parisian pampering',
     title: 'Beauty & Wellness',
     groups: [
       {
         items: [
           {
             name: 'Better Than Cream',
-            fave: 'post-flight ritual',
+            fave: true,
             text: 'My favorite place for a HydraFacial after the long flight to Paris.',
             href: 'https://betterthancream.co',
             button: 'Book a facial',
@@ -217,7 +218,7 @@ export const SECTIONS = [
     photo: '/videos/site-redcar.webp',
     photoAlt: 'Emmy beside a red Fiat',
     short: 'Travel',
-    tagline: 'The practical stuff, sorted',
+    tagline: 'The practical things, sorted',
     title: 'Travel Resources',
     groups: [
       {
@@ -248,9 +249,9 @@ export const DISCOUNT_CODES = [
   { brand: 'Bounce', what: 'Luggage storage', offer: '10% off', code: 'EMMY', href: 'https://usebounce.com/city/paris' },
   { brand: 'Better Than Cream', what: 'Facials', offer: '€50 off first appointment', code: 'EMMY', href: 'https://betterthancream.co' },
   { brand: 'Walking & Talking Tours', what: 'Guided tours', offer: '€3 off', code: 'EMMY', href: 'https://walkingandtalkingtours.com/en/homepage/' },
-  { brand: 'On Rue Tatin', what: 'Cooking class', offer: '$50 off', code: 'EMMY50', href: 'https://onruetatin.com/classes-form/' },
+  { brand: 'On Rue Tatin', what: 'Cooking class', offer: '$50 off', code: 'EMMY50', href: 'https://onruetatin.com/classes/' },
   { brand: 'Klook', what: 'Experience booking', offer: '10% off', code: 'SOPHISTICATEDSPREADS', href: 'https://www.klook.com/' },
-  { brand: 'Kindred', what: 'Apartment swapping', offer: '5 nights of travel', code: 'EMM.REN4', href: 'https://livekindred.com/browse/paris' },
+  { brand: 'Kindred', what: 'Apartment swapping', offer: '5 nights of travel', code: 'EMM.REN4', href: 'https://livekindred.com/' },
   { brand: 'Pharmacie Monge', what: 'French pharmacy', offer: 'Discount in store', code: 'QR code', href: '#shopping' },
   // TODO(Emmy): Blueground offer and code
 ];
