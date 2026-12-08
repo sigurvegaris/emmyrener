@@ -88,3 +88,4 @@
 .gd-btn-vol1 { left: -2px; top: 25%; height: 46px; }
 .gd-btn-vol2 { left: -2px; top: 33.5%; height: 46px; }
 .gd-btn-power { right: -2px; top: 27%; height: 70px; }
+.gd-close h2.gd-h2 { max-width: 640px; margin-left: auto !important; margin-right: auto !important; }

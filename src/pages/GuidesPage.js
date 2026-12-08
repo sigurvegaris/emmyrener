@@ -125,7 +125,7 @@ function Guide({ g }) {
       </section>
 
       <section className="gd-close">
-        <h2 className="gd-h2">Hungry yet?</h2>
+        <h2 className="gd-h2">Let’s see if one of these becomes the best thing you’ve ever eaten.</h2>
         <BuyBox g={g} />
         <p className="gd-note">More guides coming soon.</p>
       </section>
