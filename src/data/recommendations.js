@@ -82,8 +82,8 @@ export const SECTIONS = [
           },
           {
             name: 'Clinton & Reed',
-            image: 'https://images.unsplash.com/photo-1510135210935-afc2112c8ecf?auto=format&fit=crop&w=480&q=80',
-            imageAlt: 'Open white shutters on a Paris apartment',
+            image: 'https://images.unsplash.com/photo-1756476871898-b0040294197a?auto=format&fit=crop&w=480&q=80',
+            imageAlt: 'A window looking onto Montmartre buildings',
             text: 'For anyone relocating to Paris or looking for a longer-term apartment. They’re a wonderful team to work with, and you can mention my name when you contact them!',
             href: 'https://www.clintonreed.com/',
             button: 'Contact Clinton & Reed',
