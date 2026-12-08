@@ -22,6 +22,8 @@
 .es .cb-way p { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--es-body); }
 .es .cb-way-link { margin-top: 0.4rem; padding: 0.45rem 1.1rem; border: 1px solid var(--es-rose); border-radius: 999px; font-size: var(--t-small); letter-spacing: 0.04em; color: var(--es-rose); overflow-wrap: anywhere; }
 .es a.cb-way:hover .cb-way-link { background: var(--es-rose); color: #fff; }
+/* free Unsplash photo behind the card; the rosé gradient shows if it can't load */
+.cb.cb-photo { background-color: #efdcd4; background-size: cover; background-position: center; }
 @media (max-width: 600px) {
   .cb-ways { grid-template-columns: 1fr; }
   .cb { min-height: 0; padding: 2.5rem 1rem; }

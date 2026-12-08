@@ -27,7 +27,10 @@ function CollabsPage() {
   return (
     <PageTransition>
       <div className="es es-page-top">
-        <section className="cb">
+        <section
+          className="cb cb-photo"
+          style={{ backgroundImage: 'linear-gradient(rgba(239, 220, 212, 0.35), rgba(239, 220, 212, 0.35)), url(https://images.unsplash.com/photo-1754403389630-92f0cd97cd79?auto=format&fit=crop&w=1920&q=70)' }}
+        >
           <div className="cb-card">
             <p className="cb-eyebrow">Work with me</p>
             <h1 className="es-h1">Collabs</h1>
