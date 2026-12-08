@@ -2,8 +2,7 @@
 .sp { display: grid; grid-template-columns: 1fr 1fr; min-height: 78vh; background: var(--es-cream); border-bottom: 1px solid var(--es-line); }
 .sp-photo { min-height: 100%; background-color: #e9dcd2; background-size: cover; background-position: center; }
 .sp-flip .sp-photo { order: 2; }
-.sp-body { display: flex; flex-direction: column; justify-content: center; max-width: 560px; padding: 4rem 4.5rem; }
-.sp-flip .sp-body { justify-self: end; }
+.sp-body { display: flex; flex-direction: column; justify-content: center; justify-self: center; width: 100%; max-width: 680px; padding: 4rem clamp(2rem, 5vw, 5rem); }
 .es p.sp-eyebrow { margin: 0 0 0.8rem; font-size: var(--t-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
 .es h1.sp-title { margin: 0 0 1.2rem; font-size: var(--t-title); font-weight: 400; line-height: 1.05; letter-spacing: 0.04em; text-transform: uppercase; color: var(--es-ink); }
 .es p.sp-copy { margin: 0; font-size: var(--t-body); line-height: 1.75; color: var(--es-body); }
@@ -21,5 +20,5 @@
 @media (max-width: 899.98px) {
   .sp { grid-template-columns: 1fr; min-height: 0; }
   .sp-photo, .sp-flip .sp-photo { order: 0; min-height: 260px; }
-  .sp-body, .sp-flip .sp-body { justify-self: stretch; max-width: none; padding: 2.2rem 1.3rem 2.6rem; }
+  .sp-body { justify-self: stretch; max-width: none; padding: 2.2rem 1.3rem 2.6rem; }
 }
