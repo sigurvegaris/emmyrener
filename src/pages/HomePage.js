@@ -12,8 +12,8 @@ const PARIS_PHOTOS = [
   { src: '/videos/site-croissants.webp', caption: 'Something sweet', alt: 'Croissants and pastries on a plate' },
 ];
 
-// The first time someone starts scrolling down from the hero, Emmy offers to help
-// and glides them to the two main buttons and the photo row. Once per visit.
+// When someone lands on Home, Emmy "texts" them under the hero title, then glides
+// them down to the two main buttons and the photo row. Once per tab.
 function fastScrollTo(top, ms) {
   const start = window.scrollY;
   const dist = top - start;
@@ -30,39 +30,41 @@ function useGuidedScroll(targetRef) {
   const [note, setNote] = useState(false); // false | 'typing' | 'sent'
   useEffect(() => {
     if (sessionStorage.getItem('emmy-guided') || window.scrollY > 40) return undefined;
-    let fired = false;
+    sessionStorage.setItem('emmy-guided', '1');
     const timers = [];
-    const go = () => {
-      if (fired || !targetRef.current) return;
-      fired = true;
-      sessionStorage.setItem('emmy-guided', '1');
+    let glided = false;
+    const glide = () => {
+      if (glided || !targetRef.current) return;
+      glided = true;
       remove();
-      setNote('typing');
-      const html = document.documentElement;
-      html.style.overflow = 'hidden';
-      timers.push(setTimeout(() => setNote('sent'), 150));
-      timers.push(setTimeout(() => {
-        html.style.overflow = '';
-        const top = targetRef.current.getBoundingClientRect().top + window.scrollY - 200;
-        fastScrollTo(top, 450);
-      }, 700));
-      timers.push(setTimeout(() => setNote(false), 2200));
+      const top = targetRef.current.getBoundingClientRect().top + window.scrollY - 200;
+      fastScrollTo(top, 450);
+      timers.push(setTimeout(() => setNote(false), 700));
     };
-    const onScroll = () => { if (window.scrollY > 4) go(); };
-    const onWheel = (e) => { if (e.deltaY > 0) go(); };
-    const onKey = (e) => { if (['ArrowDown', 'PageDown', ' '].includes(e.key)) go(); };
+    // if they start scrolling on their own, go straight there
+    const onWheel = (e) => { if (e.deltaY > 0) glide(); };
+    const onTouch = () => glide();
     const remove = () => {
-      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('touchmove', onTouch);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('wheel', onWheel, { passive: true });
-    window.addEventListener('keydown', onKey);
+    // phones: the title card sits low, so first bring it and the bubble into view
+    timers.push(setTimeout(() => {
+      const card = document.querySelector('.es-hero-card');
+      if (!card) return;
+      const overflow = card.getBoundingClientRect().bottom + 110 - window.innerHeight;
+      if (overflow > 0) fastScrollTo(window.scrollY + overflow, 350);
+    }, 100));
+    timers.push(setTimeout(() => setNote('typing'), 400));
+    timers.push(setTimeout(() => setNote('sent'), 750));
+    timers.push(setTimeout(() => {
+      window.addEventListener('wheel', onWheel, { passive: true });
+      window.addEventListener('touchmove', onTouch, { passive: true });
+    }, 750));
+    timers.push(setTimeout(glide, 2200));
     return () => {
       remove();
       timers.forEach(clearTimeout);
-      document.documentElement.style.overflow = '';
     };
   }, [targetRef]);
   return note;
@@ -74,17 +76,6 @@ function HomePage() {
   return (
     <PageTransition>
       <div className="es">
-        <div className={`es-text-note${showNote ? ' on' : ''}`} role="status" aria-live="polite">
-          {showNote === 'typing' && (
-            <span className="es-text-bubble es-typing" aria-hidden="true"><i /><i /><i /></span>
-          )}
-          {showNote === 'sent' && (
-            <>
-              <span className="es-text-bubble">Hi! Let me help you find your way around.</span>
-              <span className="es-text-meta">Delivered</span>
-            </>
-          )}
-        </div>
         {/* Opening: Emmy's Paris collage with a cream title card */}
         <header className="es-hero">
           <div className="es-hero-pic">
@@ -103,6 +94,17 @@ function HomePage() {
             <p className="es-script">Bonjour from</p>
             <h1>Emmy in Paris</h1>
             <Link to="/guides" className="es-btn light">View my guides</Link>
+            <div className={`es-text-note${showNote ? ' on' : ''}`} role="status" aria-live="polite">
+              {showNote === 'typing' && (
+                <span className="es-text-bubble es-typing" aria-hidden="true"><i /><i /><i /></span>
+              )}
+              {showNote === 'sent' && (
+                <>
+                  <span className="es-text-bubble">Hi! Let me help you find your way around.</span>
+                  <span className="es-text-meta">Delivered</span>
+                </>
+              )}
+            </div>
           </div>
         </header>
 
