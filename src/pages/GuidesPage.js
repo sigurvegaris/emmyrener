@@ -5,7 +5,7 @@ import ReviewList from '../components/ReviewList';
 import './GuidesPage.css';
 
 // Emmy's guides for sale, laid out like a simple product page
-// (hero with price, quick stats, what's inside, FAQ, closing buy box).
+// (hero with price, what's inside, FAQ, closing buy box).
 // A new guide is one more entry in this list.
 const GUIDES = [
   {
@@ -20,12 +20,6 @@ const GUIDES = [
     priceNote: 'One time',
     buyLabel: 'Get the food map',
     href: 'https://emmyrener.gumroad.com/l/parisbyemmy',
-    stats: [
-      ['25', 'spots I love'],
-      ['4', 'meals a day covered'],
-      ['1', 'interactive map'],
-      ['11', 'pages, made for your phone'],
-    ],
     insideTitle: 'Open it on your phone. Eat well all trip.',
     inside: [
       ['Interactive map', 'All 25 spots pinned, so you can see what’s near you.'],
@@ -94,15 +88,6 @@ function Guide({ g }) {
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="gd-stats" aria-label="What you get">
-        {g.stats.map(([n, label]) => (
-          <div key={label}>
-            <strong>{n}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
       </section>
 
       <section className="gd-section">
