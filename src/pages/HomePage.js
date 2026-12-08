@@ -28,13 +28,13 @@ function useGuidedScroll(targetRef) {
       setNote('typing');
       const html = document.documentElement;
       html.style.overflow = 'hidden';
-      timers.push(setTimeout(() => setNote('sent'), 450));
+      timers.push(setTimeout(() => setNote('sent'), 150));
       timers.push(setTimeout(() => {
         html.style.overflow = '';
         const top = targetRef.current.getBoundingClientRect().top + window.scrollY - 200;
         window.scrollTo({ top, behavior: 'smooth' });
-      }, 1150));
-      timers.push(setTimeout(() => setNote(false), 2700));
+      }, 700));
+      timers.push(setTimeout(() => setNote(false), 2200));
     };
     const onScroll = () => { if (window.scrollY > 4) go(); };
     const onWheel = (e) => { if (e.deltaY > 0) go(); };
