@@ -247,7 +247,7 @@ export const SECTIONS = [
             image: '/videos/rec-dani.webp',
             imageAlt: 'Hair and makeup by Dani Garka by the Seine',
             text: 'My go-to for professional hair and makeup in Paris. Tell her I sent you!',
-            // TODO(Emmy): booking or Instagram link
+            href: 'https://www.fresha.com/p/dani-garka-6128040?share=true&pId=2760275',
           },
         ],
       },
