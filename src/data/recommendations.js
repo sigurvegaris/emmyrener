@@ -10,21 +10,46 @@
 //   offer    optional discount line, e.g. "10% off"
 //   code     optional code to show next to the offer
 //   qr       optional QR code image, shown when "Show QR code" is tapped
-//   extra    optional second link: { label, href }
+//   fave     optional handwritten note shown on the pick, e.g. 'my absolute fave'
 // Codes listed in DISCOUNT_CODES below appear in the "My Discount Codes" table.
 
 export const SECTIONS = [
   {
     id: 'where-to-stay',
+    photo: '/videos/site-greendoor.webp',
+    photoAlt: 'Emmy in front of a green Paris door',
+    short: 'Stay',
+    tagline: 'Where I’d book if I were visiting',
     title: 'Where to Stay',
     groups: [
       {
         title: 'My favorite neighborhoods',
         intro: [
-          'These are the neighborhoods I personally recommend staying in:',
+          'Where you stay shapes your whole trip. These are the neighborhoods I personally recommend, each with its own personality:',
         ],
-        outro: 'Personally, I wouldn’t prioritize the 8th or 16th arrondissements if you’re looking for a neighborhood feel and a more authentic Parisian experience.',
-        neighborhoods: ['Pigalle / South Pigalle', 'Le Marais', 'Lower Montmartre', 'Saint-Germain-des-Prés'],
+        outro: 'Personally, I wouldn’t prioritize the 8th or 16th arrondissements if you’re looking for a neighborhood feel and a more authentic Parisian experience. They’re grand and beautiful, but mostly offices, luxury shops and quiet residential streets that can feel empty in the evening.',
+        neighborhoods: [
+          {
+            name: 'Pigalle / South Pigalle',
+            area: '9th',
+            text: 'Once the cabaret district, now one of the liveliest corners of Paris. Rue des Martyrs is lined with bakeries, cheese shops and cafés, and the side streets are full of cocktail bars and boutique hotels. Stay south of the boulevard for the buzz without the grit.',
+          },
+          {
+            name: 'Le Marais',
+            area: '3rd & 4th',
+            text: 'Medieval lanes, hidden courtyards and Place des Vosges, plus some of the best boutique shopping and falafel in the city. Central and very walkable, with lots open on Sundays. Expect crowds on weekends.',
+          },
+          {
+            name: 'Lower Montmartre',
+            area: '18th',
+            text: 'The village side of Paris: the Abbesses square, little cafés and wine bars, and the walk up to Sacré-Cœur. The lower slopes give you the charm without the tourist crush at the top (bring comfy shoes for the hills!).',
+          },
+          {
+            name: 'Saint-Germain-des-Prés',
+            area: '6th',
+            text: 'Classic Left Bank Paris: Café de Flore, bookshops, galleries and the Luxembourg Gardens, with the Seine and the Musée d’Orsay a short walk away. Elegant and a little quieter at night, and on the pricier side.',
+          },
+        ],
       },
       {
         title: 'My favorite hotels',
@@ -62,6 +87,10 @@ export const SECTIONS = [
   },
   {
     id: 'tours-experiences',
+    photo: '/videos/site-louvre.webp',
+    photoAlt: 'The Louvre at golden hour',
+    short: 'Tours',
+    tagline: 'Tours, classes & tastings I love',
     title: 'Tours & Experiences',
     groups: [
       {
@@ -69,6 +98,7 @@ export const SECTIONS = [
         items: [
           {
             name: 'Private tours with Sophie',
+            fave: 'the Aligre market tour!',
             text: 'My pick for a personal, private tour. She does museum and neighborhood tours, but I especially love her Marché d’Aligre tour in the 12th, perfect if you’ve visited Paris a few times and want something different.',
             href: 'https://www.leparisdesophie.com/',
             button: 'Book with Sophie',
@@ -108,6 +138,7 @@ export const SECTIONS = [
           },
           {
             name: 'Secret Wine Door',
+            fave: 'my absolute fave',
             text: 'A French wine and cheese tasting with my friend Erwan. One of my absolute favorite experiences in Paris.',
             href: 'https://fareharbor.com/embeds/book/secretwinedoor/items/716092/?asn=emmyrener-eur&flow=1597248&full-items=yes',
             button: 'Book a tasting',
@@ -124,12 +155,17 @@ export const SECTIONS = [
   },
   {
     id: 'shopping',
+    photo: '/videos/site-croissants.webp',
+    photoAlt: 'Croissants on a plate',
+    short: 'Shop',
+    tagline: 'Little shops worth the detour',
     title: 'Shopping',
     groups: [
       {
         items: [
           {
             name: 'Le Butter Shop',
+            fave: 'get the picnic kit',
             text: 'A must for French butter lovers. Have your butter vacuum-sealed to take home, or pick up one of their ready-to-picnic kits (my favorite in summer).',
             href: 'https://www.instagram.com/lebuttershopparis/',
             button: 'Visit Le Butter Shop',
@@ -150,12 +186,17 @@ export const SECTIONS = [
   },
   {
     id: 'beauty-wellness',
+    photo: '/videos/site-tea.webp',
+    photoAlt: 'Emmy sipping tea at a Paris salon',
+    short: 'Beauty',
+    tagline: 'Treat yourself, you’re in Paris',
     title: 'Beauty & Wellness',
     groups: [
       {
         items: [
           {
             name: 'Better Than Cream',
+            fave: 'post-flight ritual',
             text: 'My favorite place for a HydraFacial after the long flight to Paris.',
             href: 'https://betterthancream.co',
             button: 'Book a facial',
@@ -173,6 +214,10 @@ export const SECTIONS = [
   },
   {
     id: 'travel-resources',
+    photo: '/videos/site-redcar.webp',
+    photoAlt: 'Emmy beside a red Fiat',
+    short: 'Travel',
+    tagline: 'The practical stuff, sorted',
     title: 'Travel Resources',
     groups: [
       {
