@@ -4,15 +4,15 @@ import PageTransition from '../components/PageTransition';
 import { EMAIL, INSTAGRAM, InstagramIcon, MailIcon } from '../components/ContactCards';
 import './CollabsPage.css';
 
-// Same split layout as Collabs. Photo: free Unsplash (coffee and croissant, Mathias Reding).
-const PHOTO = 'https://images.unsplash.com/photo-1736173985657-a08ba56d5a28?auto=format&fit=crop&w=1400&q=70';
+// Same split layout as Collabs, photo on the right.
+const PHOTO = '/videos/contact-emmy.webp';
 
 function ContactPage() {
   return (
     <PageTransition>
       <div className="es es-page-top">
         <section className="sp sp-flip">
-          <div className="sp-photo" style={{ backgroundImage: `url(${PHOTO})` }} role="img" aria-label="A coffee and a croissant on a café table" />
+          <div className="sp-photo" style={{ backgroundImage: `url(${PHOTO})` }} role="img" aria-label="Me at afternoon tea in Paris" />
           <div className="sp-body">
             <p className="sp-eyebrow">Get in touch</p>
             <h1 className="sp-title">Let’s connect</h1>

@@ -5,15 +5,14 @@ import { EMAIL, INSTAGRAM, InstagramIcon, MailIcon } from '../components/Contact
 import './CollabsPage.css';
 
 // Split page: a Paris photo on one side, Emmy's own words and big tappable rows on the other.
-// Photo: free Unsplash (Parisian rooftops, Jimmy Hu). The cream panel shows if it can't load.
-const PHOTO = 'https://images.unsplash.com/photo-1754403389630-92f0cd97cd79?auto=format&fit=crop&w=1400&q=70';
+const PHOTO = '/videos/collabs-emmy.webp';
 
 function CollabsPage() {
   return (
     <PageTransition>
       <div className="es es-page-top">
         <section className="sp">
-          <div className="sp-photo" style={{ backgroundImage: `url(${PHOTO})` }} role="img" aria-label="Paris rooftops in the morning light" />
+          <div className="sp-photo" style={{ backgroundImage: `url(${PHOTO})` }} role="img" aria-label="Me with a little red Fiat in Paris" />
           <div className="sp-body">
             <p className="sp-eyebrow">Work with me</p>
             <h1 className="sp-title">Collabs</h1>
