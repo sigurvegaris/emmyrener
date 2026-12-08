@@ -143,6 +143,8 @@ export const SECTIONS = [
           },
           {
             name: 'Croissant-making class',
+            image: '/videos/rec-croissant.webp',
+            imageAlt: 'Rolling croissant dough at a pastry class',
             text: 'A hands-on French pastry class in Paris with a French chef.',
             href: 'https://affiliate.klook.com/redirect?aid=136490&aff_adid=1607440&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F177055-french-pastry-baking-class-in-paris-with-french-chef%2F',
             button: 'Book the class',
