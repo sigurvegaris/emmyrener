@@ -32,25 +32,44 @@ function external(href) {
   return href && href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 }
 
+function Coupon({ offer, code }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch (e) {
+      /* clipboard blocked: the code stays readable on the ticket */
+    }
+  };
+  return (
+    <button type="button" className="cx-coupon" onClick={copy} aria-label={`Copy code ${code}`}>
+      <span className="cx-coupon-offer">{offer || 'My discount'}</span>
+      <span className="cx-coupon-code">
+        <small>Code</small>
+        <strong>{code}</strong>
+      </span>
+      <span className="cx-coupon-copy">{copied ? 'Copied' : 'Copy'}</span>
+    </button>
+  );
+}
+
 function Pick({ item }) {
   const [showQr, setShowQr] = useState(false);
   const [imgOk, setImgOk] = useState(true);
   return (
-    <article className="cx-pick">
-      <div className="cx-arch-sm">
+    <article className={`cx-card${item.fave ? ' is-fave' : ''}`}>
+      <div className="cx-card-img">
         {item.image && imgOk ? <img src={item.image} alt={item.imageAlt || ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setImgOk(false)} /> : <span aria-hidden="true">{item.name.charAt(0)}</span>}
+        {item.fave && <span className="cx-seal">One of my favorites</span>}
       </div>
-      <div className="cx-pick-body">
-        <div className="cx-line">
-          <h4>{item.name}</h4>
-          <span className="cx-dots" aria-hidden="true" />
-          {item.code ? <span className="cx-line-code">{item.code}</span> : item.fave ? <span className="cx-line-fave">One of my favorites</span> : null}
-        </div>
-        {item.code && item.fave && <p className="cx-fave">One of my favorites</p>}
+      <div className="cx-card-body">
+        <h4>{item.name}</h4>
         <p className="cx-text">{item.text}</p>
-        {item.offer && <p className="cx-offer">{item.offer}{item.code ? ` · code ${item.code}` : ''}</p>}
+        {item.code ? <Coupon offer={item.offer} code={item.code} /> : item.offer && <p className="cx-perk">{item.offer}</p>}
         <div className="cx-actions">
-          {item.href && <a className="cx-link" href={item.href} {...external(item.href)}>{item.button || 'Visit'}</a>}
+          {item.href && <a className="cx-btn cx-btn-sm" href={item.href} {...external(item.href)}>{item.button || 'Visit'}</a>}
           {item.qr && (
             <button type="button" className="cx-link" onClick={() => setShowQr(!showQr)} aria-expanded={showQr}>
               {showQr ? 'Hide QR code' : 'Show QR code'}
@@ -100,31 +119,12 @@ function Group({ group }) {
 }
 
 function CodeRow({ c }) {
-  const [copied, setCopied] = useState(false);
   const copyable = c.code && c.code !== 'QR code';
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(c.code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch (e) {
-      /* clipboard blocked: the code stays on screen to copy by hand */
-    }
-  };
   return (
-    <li className="cx-code">
-      <div className="cx-line">
-        <a className="cx-code-brand" href={c.href} {...external(c.href)}>{c.brand}</a>
-        <span className="cx-dots" aria-hidden="true" />
-        {copyable ? (
-          <button type="button" className="cx-line-code cx-copy" onClick={copy} title="Copy code">
-            {copied ? 'Copied' : c.code}
-          </button>
-        ) : (
-          <span className="cx-line-code">{c.code}</span>
-        )}
-      </div>
-      <p className="cx-code-meta">{c.what} · {c.offer}</p>
+    <li className="cx-code-card">
+      <a className="cx-code-brand" href={c.href} {...external(c.href)}>{c.brand}</a>
+      <p className="cx-code-meta">{c.what}</p>
+      {copyable ? <Coupon offer={c.offer} code={c.code} /> : <p className="cx-perk">{c.offer} with my QR code</p>}
     </li>
   );
 }

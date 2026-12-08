@@ -159,3 +159,57 @@
   .cx-code .cx-dots { display: none; }
   .es .cx-code .cx-line-code { flex-basis: 100%; font-size: 0.78rem; letter-spacing: 0.08em; overflow-wrap: anywhere; margin-top: 0.15rem; text-align: left !important; justify-content: flex-start !important; padding: 0 !important; width: auto !important; }
 }
+
+/* ---- Pick cards (photo-led) with coupon tickets ---- */
+.cx-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; width: min(940px, calc(100vw - 3rem)); position: relative; left: 50%; transform: translateX(-50%); }
+.cx-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--es-line); }
+.cx-card-img { position: relative; margin: 14px 14px 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 50% 50% 0 0 / 28% 28% 0 0; background: var(--es-cream); display: flex; align-items: center; justify-content: center; }
+.es .cx-card-img img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: center 30%; transition: transform 0.6s ease; animation: none; }
+.es .cx-card:hover .cx-card-img img { transform: scale(1.04); }
+.es .cx-card-img > span[aria-hidden] { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 3.4rem; color: var(--es-rose); }
+.es .cx-seal { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 0.45rem 1.1rem; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--cx-gold); font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 1rem; color: var(--es-rose-dark); white-space: nowrap; }
+.cx-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.6rem 1.7rem; }
+.es .cx-card-body h4 { margin: 0 0 0.5rem; font-size: 1.65rem; font-weight: 400; line-height: 1.2; color: var(--es-ink); }
+.es .cx-card-body .cx-text { margin: 0 0 1.2rem; flex: 1; }
+.es p.cx-perk { margin: 0 0 1.2rem; padding: 0.75rem 1rem; background: #f6ebe6; font-size: 0.82rem; letter-spacing: 0.06em; color: var(--es-rose-dark); }
+.cx-card .cx-actions { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.es .cx-btn.cx-btn-sm { padding: 0.7rem 1.4rem !important; font-size: 0.85rem !important; width: auto !important; min-height: 0 !important; }
+
+/* favorites take the full row with the photo beside the text */
+.cx-card.is-fave { grid-column: 1 / -1; flex-direction: row; }
+.cx-card.is-fave .cx-card-img { flex: 0 0 44%; aspect-ratio: auto; min-height: 340px; margin: 14px 0 14px 14px; border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
+.cx-card.is-fave .cx-card-body { padding: 2.2rem 2.4rem; justify-content: center; }
+.es .cx-card.is-fave .cx-card-body h4 { font-size: 2rem; }
+
+/* coupon ticket: perforated edge, notches, code set large */
+.es .cx-coupon { position: relative; display: grid !important; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; width: 100% !important; min-height: 0 !important; margin: 0 0 1.3rem; padding: 0.85rem 1.1rem 0.85rem 1.2rem !important; background: #f6ebe6 !important; border: 1px dashed var(--es-rose) !important; border-radius: 0 !important; color: var(--es-ink) !important; text-align: left; cursor: pointer; font: inherit; line-height: 1.3 !important; transition: background 0.2s ease; }
+.es .cx-coupon:hover { background: #f1e0d9 !important; }
+.cx-coupon::before, .cx-coupon::after { content: ''; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; border: 1px dashed var(--es-rose); }
+.cx-coupon::before { left: -8px; clip-path: inset(0 0 0 50%); }
+.cx-coupon::after { right: -8px; clip-path: inset(0 50% 0 0); }
+.es .cx-coupon-offer { font-size: 0.86rem; letter-spacing: 0.03em; color: var(--es-ink); }
+.cx-coupon-code { display: flex; flex-direction: column; align-items: flex-end; padding-left: 1rem; border-left: 1px dashed rgba(167, 116, 103, 0.5); }
+.es .cx-coupon-code small { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.es .cx-coupon-code strong { font-family: 'Jost', sans-serif !important; font-size: 1.15rem; font-weight: 500; letter-spacing: 0.12em; color: var(--es-rose-dark); word-break: break-all; }
+.es .cx-coupon-copy { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; background: var(--es-rose); padding: 0.4rem 0.6rem; }
+
+@media (max-width: 760px) {
+  .cx-picks { grid-template-columns: 1fr; gap: 1.4rem; width: 100%; left: 0; transform: none; }
+  .cx-card.is-fave { flex-direction: column; }
+  .cx-card.is-fave .cx-card-img { flex: none; aspect-ratio: 5 / 4; min-height: 0; margin: 12px 12px 0; border-radius: 50% 50% 0 0 / 28% 28% 0 0; }
+  .cx-card.is-fave .cx-card-body, .cx-card-body { padding: 1.3rem 1.3rem 1.5rem; }
+  .es .cx-card-body h4, .es .cx-card.is-fave .cx-card-body h4 { font-size: 1.5rem; }
+  .es .cx-coupon { grid-template-columns: 1fr auto; }
+  .es .cx-coupon-copy { grid-column: 1 / -1; justify-self: start; }
+  .es .cx-coupon-code strong { font-size: 1rem; }
+}
+
+/* discount codes tab: a wallet of coupon tickets */
+.es ul.cx-codes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; padding: 2rem; }
+.cx-code-card { list-style: none; position: relative; z-index: 1; }
+.es .cx-code-card .cx-code-brand { font-size: 1.4rem; white-space: normal; }
+.es .cx-code-card p.cx-code-meta { margin: 0.1rem 0 0.7rem; }
+.es .cx-code-card .cx-coupon { margin: 0; background: #fff !important; }
+.es .cx-code-card .cx-coupon::before, .es .cx-code-card .cx-coupon::after { background: var(--es-cream-soft); }
+.es .cx-code-card p.cx-perk { margin: 0; background: #fff; border: 1px dashed var(--es-rose); }
+@media (max-width: 760px) { .es ul.cx-codes { grid-template-columns: 1fr; padding: 1.2rem; } }
