@@ -26,10 +26,8 @@ function fastScrollTo(top, ms) {
   requestAnimationFrame(step);
 }
 
-// steps: 0 nothing, 1 "Bonjour!", 2 typing, 3 help offer, 4 "Y", 5 "Ye", 6 "Yes" in the text box
-// ready to send, 7 "Yes" sent
 // Remembered in memory for in-site navigation and in sessionStorage for reloads,
-// so the chat plays once per visit even where a phone browser blocks storage.
+// so the welcome plays once per visit even where a phone browser blocks storage.
 let chatShown = false;
 function chatSeen() {
   if (chatShown) return true;
@@ -40,36 +38,92 @@ function markChatSeen() {
   try { window.sessionStorage.setItem('emmy-guided', '1'); } catch (e) { /* storage blocked */ }
 }
 
-function useEmmyChat() {
+// What Emmy offers after "Yes, I found it" and after "No"
+const YES_LINKS = [
+  { to: '/guides', label: 'Eat your way through Paris with my food map' },
+  { to: '/retreats', label: 'Come to Provence with me' },
+  { to: '/recommendations#discount-codes', label: 'Grab my discount codes' },
+];
+const NO_LINKS = [
+  { to: '/guides', label: 'Where to eat' },
+  { to: '/recommendations', label: 'Where to stay and what to do' },
+  { to: '/recommendations#discount-codes', label: 'My discount codes' },
+  { to: '/retreats', label: 'My Provence retreat' },
+  { to: '/collabs', label: 'Working with me' },
+  { to: '/contact', label: 'Something else? Message me' },
+];
+const WELCOME = ['Bonjour!', 'Do you want me to help you find your way around?'];
+
+// A tiny iMessage thread with Emmy. First landing: she offers help and "Yes" types itself.
+// Coming back to Home: the thread is still there and she checks in with Yes / No replies.
+function useEmmyChat(navRef) {
   const [first] = useState(() => !chatSeen());
-  const [step, setStep] = useState(0);
+  const [msgs, setMsgs] = useState(() => (first ? [] : [...WELCOME.map((t) => ({ from: 'emmy', t })), { from: 'me', t: 'Yes' }]));
+  const [typing, setTyping] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [choices, setChoices] = useState(null); // ['Yes', 'No'] while waiting on a reply
+  const [links, setLinks] = useState(null);
+  const timers = useRef([]);
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+  const emmySays = (t, delay, typeFor = 650) => {
+    later(() => setTyping(true), delay);
+    later(() => { setTyping(false); setMsgs((m) => [...m, { from: 'emmy', t }]); }, delay + typeFor);
+  };
+  const typeDraft = (word, start) => {
+    for (let i = 1; i <= word.length; i += 1) later(() => setDraft(word.slice(0, i)), start + i * 90);
+  };
+
   useEffect(() => {
-    if (!first) return undefined;
-    markChatSeen();
-    const timers = [];
-    // phones: the card sits low, so bring the whole thread into view first
-    timers.push(setTimeout(() => {
-      const card = document.querySelector('.es-hero-card');
+    const list = timers.current;
+    // phones: the card sits low, so bring the thread into view
+    later(() => {
+      const card = document.querySelector('.es-chat');
       if (!card) return;
       const overflow = card.getBoundingClientRect().bottom + 90 - window.innerHeight;
       if (overflow > 0) fastScrollTo(window.scrollY + overflow, 350);
-    }, 80));
-    [[1, 250], [2, 750], [3, 1600], [4, 2050], [5, 2150], [6, 2250]].forEach(([n, ms]) => timers.push(setTimeout(() => setStep(n), ms)));
-    return () => timers.forEach(clearTimeout);
-  }, [first]);
-  return { first, step, setStep };
+    }, 80);
+    if (first) {
+      markChatSeen();
+      later(() => setMsgs([{ from: 'emmy', t: WELCOME[0] }]), 250);
+      emmySays(WELCOME[1], 750, 850);
+      typeDraft('Yes', 1950);
+    } else {
+      emmySays('Did you find what you needed?', 350, 800);
+      later(() => setChoices(['Yes', 'No']), 1250);
+    }
+    return () => list.forEach(clearTimeout);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const pick = (word) => {
+    setChoices(null);
+    setDraft('');
+    typeDraft(word, 0);
+  };
+  const send = () => {
+    const word = draft;
+    if (!word) return;
+    setDraft('');
+    setMsgs((m) => [...m, { from: 'me', t: word }]);
+    if (first) {
+      later(() => {
+        if (navRef.current) fastScrollTo(navRef.current.getBoundingClientRect().top + window.scrollY - 200, 450);
+      }, 250);
+    } else if (word === 'Yes') {
+      emmySays('Yay, that makes me so happy! 🥐', 300, 700);
+      emmySays('Before you go, here are a few of my favorite things:', 1200, 700);
+      later(() => setLinks(YES_LINKS), 2000);
+    } else {
+      emmySays('No worries, I’ve got you!', 300, 600);
+      emmySays('What are you looking for?', 1100, 600);
+      later(() => setLinks(NO_LINKS), 1800);
+    }
+  };
+  return { msgs, typing, draft, choices, links, pick, send };
 }
 
 function HomePage() {
   const navRef = useRef(null);
-  const { first, step, setStep } = useEmmyChat();
-  const sayYes = () => {
-    setStep(7);
-    setTimeout(() => {
-      if (!navRef.current) return;
-      fastScrollTo(navRef.current.getBoundingClientRect().top + window.scrollY - 200, 450);
-    }, 250);
-  };
+  const chat = useEmmyChat(navRef);
   return (
     <PageTransition>
       <div className="es">
@@ -87,42 +141,47 @@ function HomePage() {
               />
             </picture>
           </div>
-          {first ? (
-            <div className="es-hero-card es-chat">
-              <div className="es-chat-head">
-                <img className="es-chat-avatar" src="/videos/emmy-avatar.webp" width="160" height="160" alt="Emmy" />
-                <h1 className="es-chat-name">Emmy in Paris <span aria-hidden="true">›</span></h1>
-              </div>
-              <p className="es-chat-time">Today</p>
-              <div className="es-chat-thread" role="log" aria-live="polite">
-                {step >= 1 && <span className="es-text-bubble">Bonjour!</span>}
-                {step === 2 && (
-                  <span className="es-text-bubble es-typing" aria-label="Emmy is typing"><i /><i /><i /></span>
-                )}
-                {step >= 3 && <span className="es-text-bubble">Do you want me to help you find your way around?</span>}
-                {step === 7 && <span className="es-text-bubble es-me">Yes</span>}
-              </div>
-              <div className="es-chat-input">
-                <span className={`es-chat-field${step >= 4 && step < 7 ? ' has-text' : ''}`}>
-                  {step >= 4 && step < 7 ? 'Yes'.slice(0, step - 3) : 'iMessage'}
-                </span>
-                <button
-                  type="button"
-                  className={`es-chat-send${step === 6 ? ' is-ready' : ''}`}
-                  onClick={sayYes}
-                  disabled={step !== 6}
-                  aria-label="Send Yes"
-                >
-                  <svg viewBox="0 0 24 24" width="19" height="19" style={{ display: 'block' }} aria-hidden="true"><path d="M12 20V4.5M5 11.5 12 4.5l7 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
-              </div>
+          <div className="es-hero-card es-chat">
+            <div className="es-chat-head">
+              <img className="es-chat-avatar" src="/videos/emmy-avatar.webp" width="160" height="160" alt="Emmy" />
+              <h1 className="es-chat-name">Emmy in Paris <span aria-hidden="true">›</span></h1>
             </div>
-          ) : (
-            <div className="es-hero-card">
-              <p className="es-script">Bonjour from</p>
-              <h1>Emmy in Paris</h1>
+            <p className="es-chat-time">Today</p>
+            <div className="es-chat-thread" role="log" aria-live="polite">
+              {chat.msgs.map((m, i) => (
+                <span key={i} className={`es-text-bubble${m.from === 'me' ? ' es-me' : ''}`}>{m.t}</span>
+              ))}
+              {chat.typing && (
+                <span className="es-text-bubble es-typing" aria-label="Emmy is typing"><i /><i /><i /></span>
+              )}
+              {chat.links && (
+                <div className="es-chat-links">
+                  {chat.links.map((l) => (
+                    <Link key={l.label} to={l.to} className="es-chat-link">{l.label} <span aria-hidden="true">→</span></Link>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
+            {chat.choices && (
+              <div className="es-chat-choices">
+                {chat.choices.map((c) => (
+                  <button type="button" key={c} className="es-chat-choice" onClick={() => chat.pick(c)}>{c}</button>
+                ))}
+              </div>
+            )}
+            <div className="es-chat-input">
+              <span className={`es-chat-field${chat.draft ? ' has-text' : ''}`}>{chat.draft || 'iMessage'}</span>
+              <button
+                type="button"
+                className={`es-chat-send${chat.draft ? ' is-ready' : ''}`}
+                onClick={chat.send}
+                disabled={!chat.draft}
+                aria-label={chat.draft ? `Send ${chat.draft}` : 'Send'}
+              >
+                <svg viewBox="0 0 24 24" width="19" height="19" style={{ display: 'block' }} aria-hidden="true"><path d="M12 20V4.5M5 11.5 12 4.5l7 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+            </div>
+          </div>
         </header>
 
         {/* Emmy's promise */}
