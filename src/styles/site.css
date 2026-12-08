@@ -129,7 +129,8 @@
 
 /* ---------- Home opening ---------- */
 .es-hero { position: relative; background: var(--es-cream); }
-.es-hero-pic img { width: 100%; height: calc(100vh - 72px); min-height: 520px; max-height: 860px; object-fit: cover; }
+/* show the whole collage (no cropping) so nobody in it loses their head */
+.es .es-hero-pic img { width: 100%; height: auto; }
 .es-hero-card {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: min(520px, 86%); padding: 2.6rem 2.2rem 2.4rem; text-align: center;
@@ -140,7 +141,6 @@
 .es .es-hero-card p.es-hero-lede { margin: 0 auto 1.5rem; max-width: 360px; font-weight: 300; font-size: 1rem; line-height: 1.75; color: var(--es-body); }
 @media (max-width: 899.98px) {
   .es-hero { padding-top: 86px; }
-  .es-hero-pic img { height: auto; min-height: 0; max-height: none; aspect-ratio: 3 / 4; }
   .es-hero-card { position: relative; left: auto; top: auto; transform: none; width: auto; margin: -3.2rem 1.2rem 0; padding: 2rem 1.4rem 2.1rem; }
 }
 @media (min-width: 900px) { .es-hero { padding-top: 72px; } }
