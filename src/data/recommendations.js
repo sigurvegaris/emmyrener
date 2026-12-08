@@ -296,7 +296,8 @@ export const DISCOUNT_CODES = [
   { brand: 'Better Than Cream', what: 'Facials', offer: '€50 off first appointment', code: 'EMMY', href: 'https://betterthancream.co' },
   { brand: 'Walking & Talking Tours', what: 'Guided tours', offer: '€3 off', code: 'EMMY', href: 'https://walkingandtalkingtours.com/en/homepage/' },
   { brand: 'On Rue Tatin', what: 'Cooking class', offer: '$50 off', code: 'EMMY50', href: 'https://onruetatin.com/classes/' },
-  { brand: 'Klook', what: 'Experience booking', offer: '10% off', code: 'SOPHISTICATEDSPREADS', href: 'https://www.klook.com/' },
+  { brand: 'Klook', what: 'Experience booking', offer: '10% off', code: 'SOPHISTICATEDSPREADS', href: 'https://www.klook.com/',
+    image: 'https://images.unsplash.com/photo-1783281069416-324a79d74ed7?auto=format&fit=crop&w=480&q=70', imageAlt: 'A tour boat on the Seine below the Eiffel Tower' },
   { brand: 'Kindred', what: 'Apartment swapping', offer: '5 nights of travel', code: 'EMM.REN4', href: 'https://livekindred.com/' },
   { brand: 'Pharmacie Monge', what: 'French pharmacy', offer: 'Discount in store', code: 'QR code', href: '#shopping' },
   // TODO(Emmy): Blueground offer and code

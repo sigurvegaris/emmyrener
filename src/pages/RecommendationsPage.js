@@ -10,7 +10,8 @@ const CODES_TAB = {
   id: 'discount-codes',
   title: 'My Discount Codes',
   short: 'Discount Codes',
-  // no photo: the codes chapter gets a gold monogram arch instead
+  photo: '/videos/rec-codes-emmy.webp',
+  photoAlt: 'Me on the spiral staircase at La Galerie Dior',
   tagline: 'Every code, in one place',
 };
 const TABS = [...SECTIONS, CODES_TAB];
@@ -164,8 +165,8 @@ function codeItem(c) {
   const qr = c.code === 'QR code';
   return {
     name: c.brand,
-    image: match.image,
-    imageAlt: match.imageAlt,
+    image: c.image || match.image,
+    imageAlt: c.imageAlt || match.imageAlt,
     short: match.short || c.what,
     href: c.href,
     code: qr ? undefined : c.code,
