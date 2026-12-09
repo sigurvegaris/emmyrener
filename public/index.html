@@ -37,7 +37,8 @@
     <style>
       /* Loading screen (sketches from the footer toile): only appears if the site takes more than ~0.4s to load */
       #emmy-loader { position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #F7F4EF; opacity: 0; animation: el-in 0.35s ease 0.4s forwards; transition: opacity 0.45s ease, visibility 0.45s; }
-      #emmy-loader.el-done { opacity: 0 !important; visibility: hidden; animation: none; }
+      #emmy-loader.el-done { opacity: 0; visibility: hidden; animation: none; }
+      #emmy-loader.el-done.el-again { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
       .el-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; letter-spacing: 0.32em; text-indent: 0.32em; color: #1f2a44; }
       .el-stage { position: relative; width: 150px; height: 150px; }
       .el-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; animation: el-show 6s infinite; }
@@ -70,7 +71,7 @@
           if (!window.__emmyLoading) return;
           window.__emmyLoading = false;
           var el = document.getElementById('emmy-loader');
-          if (el) { el.className = 'el-done'; setTimeout(function () { el.remove(); }, 600); }
+          if (el) el.className = 'el-done'; // kept: page switches can bring it back (see RouteLoader in App.js)
           window.dispatchEvent(new Event('emmy-ready'));
         };
         if (document.readyState === 'complete') done();
