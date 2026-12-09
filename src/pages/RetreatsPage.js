@@ -144,12 +144,14 @@ function RetreatsPage() {
         <section id="who" className="retreat-section rt-who">
           <h2 className="rt-cap">Who it's for</h2>
           <p className="rt-big">
-            An intimate group of 8 to 10 women ready for good food, new friends, and a week that feels like summer
+            An intimate group of 8 to 10 women of all ages, ready for good food, new friends, and a week that feels like summer
             camp for grown-ups. Come with a friend or come solo.
           </p>
-          <div className="rt-pair rt-who-pair">
-            <img src="/videos/retreat-who-friends.webp" width="780" height="1040" loading="lazy" alt="Three friends hugging above a turquoise cove" />
-            <img src="/videos/retreat-who-toast.webp" width="780" height="1040" loading="lazy" alt="The shadows of two women raising their glasses on a sunlit stone wall" />
+          <div className="rt-who-collage">
+            <img className="rt-wc-a" src="/videos/retreat-who-women.webp" width="900" height="1300" loading="lazy" alt="Three women with silver hair toasting with spritzes on the rocks by the sea" />
+            <img className="rt-wc-b" src="/videos/retreat-who-hats.webp" width="1200" height="1014" loading="lazy" alt="Friends in sheer summer dresses and giant straw hats dancing on a sunny terrace" />
+            <img className="rt-wc-c" src="/videos/retreat-who-toast.webp" width="780" height="1040" loading="lazy" alt="The shadows of two women raising their glasses on a sunlit stone wall" />
+            <img className="rt-wc-d" src="/videos/retreat-wk-cards.webp" width="780" height="1040" loading="lazy" alt="Playing cards and a glass of white wine on a sunlit table" />
           </div>
         </section>
 
@@ -176,7 +178,6 @@ function RetreatsPage() {
             <div className="rt-hosts-text">
               <p className="rt-kicker">Your hosts</p>
               <h2 className="rt-hosts-name">Emmy <span>&amp;</span> Hannah</h2>
-              <p className="rt-hosts-last">Rener</p>
               <p className="rt-hosts-lead">California girls at heart, with a soft spot for the South of France.</p>
               <p>
                 Emmy brings her love of French food, culture, and the <em>joie de vivre</em> she's embraced since moving

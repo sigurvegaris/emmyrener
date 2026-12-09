@@ -1,28 +1,40 @@
 import React from 'react';
-import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import PageTransition from '../components/PageTransition';
+import { EMAIL, INSTAGRAM, InstagramIcon, MailIcon } from '../components/ContactCards';
+import './CollabsPage.css';
+
+// Same split layout as Collabs, photo on the right.
+const PHOTO = '/videos/contact-emmy.webp';
 
 function ContactPage() {
   return (
     <PageTransition>
-      <div style={styles.page}>
-        <div style={styles.spacer} />
-        <Contact />
+      <div className="es es-page-top">
+        <section className="sp sp-flip">
+          <div className="sp-photo" style={{ backgroundImage: `url(${PHOTO})` }} role="img" aria-label="Me at afternoon tea in Paris" />
+          <div className="sp-body">
+            <p className="sp-eyebrow">Get in touch</p>
+            <h1 className="sp-title">Let’s connect</h1>
+            <p className="sp-copy">Questions about the guides or the retreat? Want to share your Paris trip? I’d love to hear from you.</p>
+            <div className="sp-rows">
+              <a className="sp-row" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+                <span className="sp-row-icon"><InstagramIcon /></span>
+                <span className="sp-row-text"><strong>Instagram</strong><small>Daily Paris tips and the prettiest moments. DMs open.</small></span>
+                <span className="sp-row-arrow" aria-hidden="true">→</span>
+              </a>
+              <a className="sp-row" href={`mailto:${EMAIL}`}>
+                <span className="sp-row-icon"><MailIcon /></span>
+                <span className="sp-row-text"><strong>Email</strong><small>For collaborations or questions about the guides.</small></span>
+                <span className="sp-row-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
         <Footer />
       </div>
     </PageTransition>
   );
 }
-
-const styles = {
-  page: {
-    minHeight: '100vh',
-    backgroundColor: '#FAF7F2',
-  },
-  spacer: {
-    height: '80px',
-  },
-};
 
 export default ContactPage;

@@ -1,0 +1,24 @@
+/* Collabs + Contact: split page, a Paris photo beside Emmy's words and big tappable rows */
+.sp { display: grid; grid-template-columns: 1fr 1fr; min-height: 78vh; background: var(--es-cream); border-bottom: 1px solid var(--es-line); }
+.sp-photo { min-height: 100%; background-color: #e9dcd2; background-size: cover; background-position: center; }
+.sp-flip .sp-photo { order: 2; }
+.sp-body { display: flex; flex-direction: column; justify-content: center; justify-self: center; width: 100%; max-width: 680px; padding: 4rem clamp(2rem, 5vw, 5rem); }
+.es p.sp-eyebrow { margin: 0 0 0.8rem; font-size: var(--t-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.es h1.sp-title { margin: 0 0 1.2rem; font-size: var(--t-title); font-weight: 400; line-height: 1.05; letter-spacing: 0.04em; text-transform: uppercase; color: var(--es-ink); }
+.es p.sp-copy { margin: 0; font-size: var(--t-body); line-height: 1.75; color: var(--es-body); }
+.es ol.sp-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.es .sp-list li { padding: 0.4rem 0.9rem; border-radius: 999px; background: #f3e4de; font-size: var(--t-small); letter-spacing: 0.06em; color: var(--es-rose-dark, #8f5f53); }
+.sp-rows { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 2rem; }
+.es a.sp-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 0.95rem 1.2rem 0.95rem 0.95rem; background: #fff; border: 1px solid var(--es-line); border-radius: 14px; color: inherit; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.es a.sp-row:hover { transform: translateY(-2px); border-color: var(--es-rose); box-shadow: 0 14px 30px -22px rgba(120, 70, 55, 0.55); }
+.sp-row-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f3e4de; }
+.sp-row-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--es-rose-dark, #8f5f53); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sp-row-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.es .sp-row-text strong { font-weight: 500; font-size: var(--t-body); letter-spacing: 0.02em; color: var(--es-ink); }
+.es .sp-row-text small { font-size: var(--t-small); color: var(--es-body); overflow-wrap: anywhere; }
+.sp-row-arrow { font-size: 1.2rem; color: var(--es-rose); }
+@media (max-width: 899.98px) {
+  .sp { grid-template-columns: 1fr; min-height: 0; }
+  .sp-photo, .sp-flip .sp-photo { order: 0; min-height: 260px; }
+  .sp-body { justify-self: stretch; max-width: none; padding: 2.2rem 1.3rem 2.6rem; }
+}
