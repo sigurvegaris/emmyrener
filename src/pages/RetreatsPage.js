@@ -178,7 +178,6 @@ function RetreatsPage() {
             <div className="rt-hosts-text">
               <p className="rt-kicker">Your hosts</p>
               <h2 className="rt-hosts-name">Emmy <span>&amp;</span> Hannah</h2>
-              <p className="rt-hosts-last">Rener</p>
               <p className="rt-hosts-lead">California girls at heart, with a soft spot for the South of France.</p>
               <p>
                 Emmy brings her love of French food, culture, and the <em>joie de vivre</em> she's embraced since moving
