@@ -136,9 +136,9 @@ function HomePage() {
         <header className="es-hero">
           <div className="es-hero-pic">
             <picture>
-              <source media="(max-width: 899.98px)" srcSet="/videos/scrapbookhero-mobile1.jpg" />
+              <source media="(max-width: 899.98px)" srcSet="/videos/hero-mobile.webp" />
               <img
-                src="/videos/hero-desktop.jpg"
+                src="/videos/hero-desktop.webp"
                 width="2400"
                 height="1350"
                 fetchPriority="high"
