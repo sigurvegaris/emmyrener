@@ -75,6 +75,8 @@ function useEmmyChat(navRef) {
 
   useEffect(() => {
     const list = timers.current;
+    // wait for the loading screen (public/index.html) to lift so the chat isn't played behind it
+    const run = () => {
     // phones: the card sits low, so bring the thread into view
     later(() => {
       const card = document.querySelector('.es-chat');
@@ -91,7 +93,10 @@ function useEmmyChat(navRef) {
       emmySays('Did you find what you needed?', 350, 800);
       later(() => setChoices(['Yes', 'No']), 1250);
     }
-    return () => list.forEach(clearTimeout);
+    };
+    if (window.__emmyLoading) window.addEventListener('emmy-ready', run, { once: true });
+    else run();
+    return () => { window.removeEventListener('emmy-ready', run); list.forEach(clearTimeout); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pick = (word) => {
