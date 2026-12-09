@@ -16,10 +16,9 @@ const GUIDES = [
     sub: 'My food map has the 25 spots I send friends before they visit, with exactly where to go and what to order.',
     image: '/videos/phone1.jpg',
     imageAlt: 'The 25 Best Bites in Paris guide open on a phone',
-    // The phone in the hero flips through these: the guide, then the
-    // same spots as pins in Google Maps and Apple Maps (names hidden).
+    // The phone in the hero flips between the guide's spots as pins in
+    // Google Maps and Apple Maps (names hidden).
     screens: [
-      { label: 'The guide', src: '/videos/phone1.jpg', alt: 'The 25 Best Bites in Paris guide open on a phone' },
       { label: 'Google Maps', src: '/videos/guide-map-google-pins.webp', alt: 'The guide’s spots pinned on Google Maps, color coded for breakfast, lunch, dinner and dessert', map: true },
       { label: 'Apple Maps', src: '/videos/guide-map-apple-pins.webp', alt: 'The guide’s spots pinned on Apple Maps across Paris', map: true },
     ],
