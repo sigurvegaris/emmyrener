@@ -1,0 +1,316 @@
+/* My Paris Recommendations: an editorial "carnet d'adresses".
+   Same palette, fonts and square buttons as the Retreats page (cream #f2ece2, rose #a77467,
+   Cormorant Garamond + Jost). Motif: arched Haussmann windows. */
+.cx { --cx-gold: #c2a878; background: #fff; }
+.cx img { display: block; animation: none; }
+.es .cx img:hover { transform: none; }
+.es .cx-eyebrow { margin: 0 0 0.7rem; font-size: var(--t-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.cx-mt { margin-top: 2.4rem !important; }
+
+/* arch frames */
+.cx-arch { overflow: hidden; border-radius: 999px 999px 0 0; background: var(--es-cream); }
+.cx-arch img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Opening ---------- */
+.cx-open { background: var(--es-cream); padding: 3.5rem 1.5rem 0; }
+.cx-arches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; max-width: 900px; margin: 0 auto; align-items: end; }
+.cx-arches .cx-arch { aspect-ratio: 3 / 4.4; }
+.cx-arches .a1 { aspect-ratio: 3 / 4.9; }
+.cx-title { position: relative; max-width: 760px; margin: -4.5rem auto 0; padding: 2.8rem 2.5rem 2.6rem; background: #fff; text-align: center; border: 1px solid var(--es-line); }
+.cx-title::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(194, 168, 120, 0.45); pointer-events: none; }
+.es .cx-title h1 { margin: 0 0 1rem; font-size: var(--t-title); font-weight: 400; line-height: 1.08; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
+.es .cx-lede { max-width: 470px; margin: 0 auto; font-weight: 300; font-size: var(--t-body); line-height: 1.8; color: var(--es-body); }
+
+/* ---------- Contents (tabs) ---------- */
+.cx-contents { position: sticky; top: 72px; z-index: 6; display: flex; justify-content: center; margin-top: 3rem; background: rgba(255, 255, 255, 0.97); border-top: 1px solid var(--es-line); border-bottom: 1px solid var(--es-line); scroll-margin-top: 72px; }
+.es .cx-contents a { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.95rem 1.4rem 0.85rem; color: var(--es-ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.2s ease, border-color 0.2s ease; }
+.es .cx-contents .n { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-body); color: var(--cx-gold); }
+.es .cx-contents .t { font-size: var(--t-label); letter-spacing: 0.2em; text-transform: uppercase; }
+.es .cx-contents a:hover, .es .cx-contents a.on { color: var(--es-rose); }
+.es .cx-contents a.on { border-bottom-color: var(--es-rose); }
+
+/* ---------- Chapter ---------- */
+.cx-chapter { max-width: 980px; margin: 0 auto; padding: 4rem 1.5rem 3rem; animation: cxIn 0.4s ease-out; }
+@keyframes cxIn { from { opacity: 0; } to { opacity: 1; } }
+.cx-chapter-head { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: end; padding-bottom: 2.4rem; border-bottom: 1px solid var(--es-line); }
+.cx-arch-lg { aspect-ratio: 3 / 4; }
+.cx-monogram { display: flex; align-items: center; justify-content: center; background: var(--es-cream); box-shadow: inset 0 0 0 1px var(--cx-gold), inset 0 0 0 8px var(--es-cream), inset 0 0 0 9px rgba(194, 168, 120, 0.5); }
+.es .cx-monogram span { margin-top: 1.5rem; font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 3.6rem; letter-spacing: 0.04em; color: var(--es-rose); }
+.es .cx-chapter-head h2 { margin: 0 0 0.6rem; font-size: var(--t-h2); font-weight: 400; line-height: 1.05; letter-spacing: 0.05em; text-transform: uppercase; color: var(--es-ink); }
+.es .cx-tagline { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-sub); color: var(--es-rose); }
+.cx-chapter-body { max-width: 760px; margin: 0 auto; }
+
+.cx-group { margin-top: 3rem; }
+.es h3.cx-group-title { display: flex; align-items: center; gap: 1.2rem; margin: 0 0 1.4rem; font-size: var(--t-label); font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.es h3.cx-group-title::before, .es h3.cx-group-title::after { content: ''; flex: 1; height: 1px; background: var(--es-line); }
+.es h3.cx-group-title span { font-family: 'Jost', sans-serif !important; }
+.es p.cx-intro { margin: 0 0 1rem; font-weight: 300; font-size: var(--t-body); line-height: 1.85; color: var(--es-body); }
+.cx-center { text-align: center; }
+.es p.cx-aside { margin: 1.6rem 0 0; padding: 1.4rem 1.6rem; background: var(--es-cream-soft); font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-lead); line-height: 1.6; color: var(--es-ink); text-align: center; }
+
+/* neighborhoods: a numbered two-by-two spread */
+.cx-hoods { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 3rem; margin: 2rem 0 0; padding: 0; }
+.cx-hoods li { position: relative; padding-top: 1.1rem; border-top: 1px solid var(--es-ink); }
+.es .cx-hood-num { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-lead); color: var(--cx-gold); }
+.es .cx-hoods h4 { margin: 0.2rem 0 0.1rem; font-size: var(--t-sub); font-weight: 400; line-height: 1.15; color: var(--es-ink); }
+.es .cx-hood-area { display: block; margin-bottom: 0.7rem; font-size: var(--t-label); letter-spacing: 0.24em; text-transform: uppercase; color: var(--es-muted); }
+.es .cx-hoods p { margin: 0; font-weight: 300; font-size: var(--t-body); line-height: 1.75; color: var(--es-body); }
+
+/* hotel collection */
+.cx-feature { background: var(--es-cream); text-align: center; position: relative; }
+.cx-feature::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(194, 168, 120, 0.45); pointer-events: none; }
+.cx-feature-copy { display: flex; flex-direction: column; align-items: center; padding: 2.8rem 2rem; }
+.es .cx-feature-text { margin: 0 0 1.5rem; font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: var(--t-sub); line-height: 1.35; color: var(--es-ink); }
+
+/* buttons: the square rose buttons from the Retreats page */
+.es .cx-btn { display: inline-block; padding: 0.95rem 2rem; background: var(--es-rose); color: #fff; border: 1px solid var(--es-rose); font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: var(--t-body); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background 0.25s ease; }
+.es .cx-btn:hover { background: var(--es-rose-dark); border-color: var(--es-rose-dark); }
+.es .cx-btn.ghost { background: transparent; color: var(--es-rose); }
+.es .cx-btn.ghost:hover { background: var(--es-rose); color: #fff; }
+
+/* ---------- Picks: a menu card ---------- */
+.cx-picks { display: flex; flex-direction: column; }
+.cx-pick { display: grid; grid-template-columns: 120px 1fr; gap: 1.6rem; padding: 1.6rem 0; border-bottom: 1px solid var(--es-line); }
+.cx-pick:first-child { padding-top: 0.4rem; }
+.cx-arch-sm { width: 120px; height: 156px; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--es-cream); display: flex; align-items: center; justify-content: center; }
+.es .cx-arch-sm img { width: 100%; height: 100% !important; object-fit: cover; }
+.es .cx-arch-sm img:hover { transform: none; }
+.es .cx-arch-sm span { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-h3); color: var(--es-rose); margin-top: 0.6rem; }
+.cx-line { display: flex; align-items: baseline; gap: 0.7rem; }
+.es .cx-line h4 { margin: 0; font-size: var(--t-sub); font-weight: 400; line-height: 1.2; color: var(--es-ink); }
+.cx-dots { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted var(--cx-gold); transform: translateY(-0.3rem); }
+.es .cx-line-code { font-size: var(--t-small); font-weight: 500; letter-spacing: 0.16em; color: var(--es-rose-dark); white-space: nowrap; }
+.es .cx-line-fave, .es p.cx-fave { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-body); color: var(--es-rose); white-space: nowrap; }
+.es p.cx-fave { margin: 0.2rem 0 0; }
+.es p.cx-text { margin: 0.5rem 0 0.6rem; font-weight: 300; font-size: var(--t-body); line-height: 1.75; color: var(--es-body); }
+.es p.cx-offer { margin: 0 0 0.7rem; font-size: var(--t-small); letter-spacing: 0.04em; color: var(--es-ink); }
+.es p.cx-offer::before { content: '— '; color: var(--cx-gold); }
+.cx-actions { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+.es .cx-link { padding: 0 0 2px !important; background: none !important; border: 0 !important; border-bottom: 1px solid currentColor !important; font-size: var(--t-label) !important; letter-spacing: 0.22em; text-transform: uppercase; color: var(--es-rose) !important; text-decoration: none; cursor: pointer; width: auto !important; min-height: 0 !important; line-height: 1.4 !important; }
+.es .cx-link:hover { color: var(--es-rose-dark) !important; }
+.cx-qr { width: 160px; margin-top: 1rem; }
+
+/* ---------- Discount codes ---------- */
+.cx-codes { list-style: none; margin: 1.4rem 0 0; padding: 2.2rem 2.4rem; background: var(--es-cream-soft); border: 1px solid var(--es-line); position: relative; }
+.cx-codes::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(194, 168, 120, 0.4); pointer-events: none; }
+.cx-code { padding: 0.9rem 0; border-bottom: 1px solid rgba(230, 217, 198, 0.8); }
+.cx-code:last-child { border-bottom: 0; }
+.es .cx-code-brand { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: var(--t-sub); color: var(--es-ink); text-decoration: none; white-space: nowrap; }
+.es .cx-code-brand:hover { color: var(--es-rose); }
+.es .cx-copy { position: relative; z-index: 1; padding: 0 !important; background: none !important; border: 0 !important; cursor: pointer; font-size: var(--t-small) !important; width: auto !important; min-height: 0 !important; line-height: 1.4 !important; }
+.es .cx-copy:hover { color: var(--es-rose) !important; text-decoration: underline; }
+.es p.cx-code-meta { margin: 0.2rem 0 0; font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--es-muted); }
+
+.es p.cx-next { margin: 3rem 0 0; text-align: right; }
+.es .cx-next a { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-lead); color: var(--es-rose); text-decoration: none; border-bottom: 1px solid var(--es-line); }
+.es .cx-next a::after { content: ' →'; font-style: normal; }
+
+/* ---------- Retreats (split, like "The stay" on the Retreats page) ---------- */
+.cx-retreat { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; max-width: 1100px; margin: 2rem auto 0; background: var(--es-cream); }
+.cx-retreat img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
+.cx-retreat-card { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 3rem 2.6rem; text-align: center; }
+.es .cx-retreat-card h2 { margin: 0 0 0.8rem; font-size: var(--t-h2); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--es-ink); }
+.es .cx-retreat-card p:not(.cx-eyebrow) { margin: 0 auto 1.6rem; max-width: 380px; font-weight: 300; line-height: 1.8; color: var(--es-body); }
+
+.cx-dm { padding: 4.5rem 1.5rem 5rem; text-align: center; }
+.es .cx-dm h2 { margin: 0 0 0.8rem; font-size: var(--t-h2); font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; }
+.es .cx-dm p:not(.cx-eyebrow) { max-width: 440px; margin: 0 auto 1.6rem; font-weight: 300; line-height: 1.75; color: var(--es-body); }
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 899.98px) { .cx-contents { top: 86px; scroll-margin-top: 86px; } }
+@media (max-width: 860px) {
+  .cx-arches { grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+  .cx-title { margin: -2.5rem 0.4rem 0; padding: 2rem 1.3rem; }
+  .cx-chapter-head { grid-template-columns: 130px 1fr; gap: 1.4rem; align-items: end; }
+  .cx-hoods { grid-template-columns: 1fr; gap: 1.8rem; }
+  .cx-feature-copy { padding: 1.6rem 1.4rem 1.8rem; }
+}
+@media (max-width: 760px) {
+  .cx { overflow-x: clip; }
+  .cx-open { padding: 2rem 1rem 0; }
+  .es .cx-title h1 { letter-spacing: 0.04em; }
+  .cx-contents { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-top: 2rem; }
+  .cx-contents::-webkit-scrollbar { display: none; }
+  .es .cx-contents a { padding: 0.8rem 1rem 0.7rem; }
+  .cx-chapter { padding: 2.6rem 1.25rem 2.5rem; }
+  .es .cx-chapter-head h2 { }
+  .es .cx-tagline { }
+  .cx-group { margin-top: 2.2rem; }
+  .cx-pick { grid-template-columns: 84px 1fr; gap: 1rem; padding: 1.3rem 0; }
+  .cx-arch-sm { width: 84px; height: 110px; }
+  .es .cx-arch-sm span { }
+  .es .cx-line h4 { }
+  .cx-line { flex-wrap: wrap; row-gap: 0.2rem; }
+  .cx-dots { display: none; }
+  .es .cx-line-code, .es .cx-line-fave { flex-basis: 100%; }
+  .cx-codes { padding: 1.2rem 1.2rem; }
+  .cx-code .cx-line { flex-wrap: nowrap; }
+  .cx-code .cx-dots { display: block; min-width: 0.6rem; }
+  .cx-code .cx-line-code { flex-basis: auto; }
+  .es .cx-code-brand { white-space: normal; }
+  .cx-retreat { grid-template-columns: 1fr; margin-top: 1rem; }
+  .cx-retreat img { min-height: 0; height: 320px; }
+  .cx-retreat-card { padding: 2.2rem 1.4rem 2.6rem; }
+}
+
+/* long codes (e.g. SOPHISTICATEDSPREADS) stay inside the card on phones */
+@media (max-width: 600px) {
+  .cx-code .cx-line { flex-wrap: wrap; }
+  .cx-code .cx-dots { display: none; }
+  .es .cx-code .cx-line-code { flex-basis: 100%; letter-spacing: 0.08em; overflow-wrap: anywhere; margin-top: 0.15rem; text-align: left !important; justify-content: flex-start !important; padding: 0 !important; width: auto !important; }
+}
+
+/* ---- Pick cards (photo-led) with coupon tickets ---- */
+.cx-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; width: min(940px, calc(100vw - 3rem)); position: relative; left: 50%; transform: translateX(-50%); }
+.cx-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--es-line); }
+.cx-card-img { position: relative; margin: 14px 14px 0; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 50% 50% 0 0 / 28% 28% 0 0; background: var(--es-cream); display: flex; align-items: center; justify-content: center; }
+.es .cx-card-img img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: center 30%; transition: transform 0.6s ease; animation: none; }
+.es .cx-card:hover .cx-card-img img { transform: scale(1.04); }
+.es .cx-card-img > span[aria-hidden] { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: 3.4rem; color: var(--es-rose); }
+.es .cx-seal { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 0.45rem 1.1rem; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--cx-gold); font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-body); color: var(--es-rose-dark); white-space: nowrap; }
+.cx-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.6rem 1.7rem; }
+.es .cx-card-body h4 { margin: 0 0 0.5rem; font-size: var(--t-sub); font-weight: 400; line-height: 1.2; color: var(--es-ink); }
+.es .cx-card-body .cx-text { margin: 0 0 1.2rem; flex: 1; }
+.es p.cx-perk { margin: 0 0 1.2rem; padding: 0.75rem 1rem; background: #f6ebe6; font-size: var(--t-small); letter-spacing: 0.06em; color: var(--es-rose-dark); }
+.cx-card .cx-actions { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.es .cx-chapter .cx-btn.cx-btn-sm { padding: 0.7rem 1.4rem !important; font-size: var(--t-small) !important; width: auto !important; min-height: 0 !important; }
+
+/* favorites take the full row with the photo beside the text */
+.cx-card.is-fave { grid-column: 1 / -1; flex-direction: row; }
+.cx-card.is-fave .cx-card-img { flex: 0 0 44%; aspect-ratio: auto; min-height: 340px; margin: 14px 0 14px 14px; border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
+.cx-card.is-fave .cx-card-body { padding: 2.2rem 2.4rem; justify-content: center; }
+.es .cx-card.is-fave .cx-card-body h4 { font-size: var(--t-h3); }
+
+/* coupon ticket: perforated edge, notches, code set large */
+.es .cx-chapter .cx-coupon { position: relative; display: grid !important; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; width: 100% !important; min-height: 0 !important; margin: 0 0 1.3rem; padding: 0.85rem 1.1rem 0.85rem 1.2rem !important; background: #f6ebe6 !important; border: 1px dashed var(--es-rose) !important; border-radius: 0 !important; color: var(--es-ink) !important; text-align: left; cursor: pointer; font: inherit; line-height: 1.3 !important; transition: background 0.2s ease; }
+.es .cx-coupon:hover { background: #f1e0d9 !important; }
+.cx-coupon::before, .cx-coupon::after { content: ''; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; border: 1px dashed var(--es-rose); }
+.cx-coupon::before { left: -8px; clip-path: inset(0 0 0 50%); }
+.cx-coupon::after { right: -8px; clip-path: inset(0 50% 0 0); }
+.es .cx-coupon-offer { font-size: var(--t-small); letter-spacing: 0.03em; color: var(--es-ink); }
+.cx-coupon-code { display: flex; flex-direction: column; align-items: flex-end; padding-left: 1rem; border-left: 1px dashed rgba(167, 116, 103, 0.5); }
+.es .cx-coupon-code small { font-size: var(--t-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.es .cx-coupon-code strong { font-family: 'Jost', sans-serif !important; font-size: var(--t-lead); font-weight: 500; letter-spacing: 0.12em; color: var(--es-rose-dark); word-break: break-all; }
+.es .cx-coupon-copy { font-size: var(--t-label); letter-spacing: 0.22em; text-transform: uppercase; color: #fff; background: var(--es-rose); padding: 0.4rem 0.6rem; }
+
+@media (max-width: 760px) {
+  .cx-picks { grid-template-columns: 1fr; gap: 1.4rem; width: 100%; left: 0; transform: none; }
+  .cx-card.is-fave { flex-direction: column; }
+  .cx-card.is-fave .cx-card-img { flex: none; aspect-ratio: 5 / 4; min-height: 0; margin: 12px 12px 0; border-radius: 50% 50% 0 0 / 28% 28% 0 0; }
+  .cx-card.is-fave .cx-card-body, .cx-card-body { padding: 1.3rem 1.3rem 1.5rem; }
+  .es .cx-card-body h4, .es .cx-card.is-fave .cx-card-body h4 { }
+  .es .cx-coupon { grid-template-columns: 1fr auto; }
+  .es .cx-coupon-copy { grid-column: 1 / -1; justify-self: start; }
+  .es .cx-coupon-code strong { }
+}
+
+/* discount codes tab: a wallet of coupon tickets */
+.es ul.cx-codes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; padding: 2rem; }
+.cx-code-card { list-style: none; position: relative; z-index: 1; }
+.es .cx-code-card .cx-code-brand { font-size: var(--t-sub); white-space: normal; }
+.es .cx-code-card p.cx-code-meta { margin: 0.1rem 0 0.7rem; }
+.es .cx-code-card .cx-coupon { margin: 0; background: #fff !important; }
+.es .cx-code-card .cx-coupon::before, .es .cx-code-card .cx-coupon::after { background: var(--es-cream-soft); }
+.es .cx-code-card p.cx-perk { margin: 0; background: #fff; border: 1px dashed var(--es-rose); }
+@media (max-width: 760px) { .es ul.cx-codes { grid-template-columns: 1fr; padding: 1.2rem; } }
+
+/* ---- link-list rows: thumb, name, one line, code pill, arrow ---- */
+.cx-row-wrap { min-width: 0; }
+.cx-row { position: relative; display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 1.3rem; padding: 1rem 1.4rem 1rem 1rem; background: #fff; border: 1px solid var(--es-line); transition: box-shadow 0.25s ease, transform 0.25s ease; }
+.cx-row:hover { box-shadow: 0 10px 28px rgba(140, 92, 80, 0.12); transform: translateY(-2px); }
+.cx-row-img { width: 118px; height: 146px; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--es-cream); display: flex; align-items: center; justify-content: center; position: relative; }
+.es .cx-row-img img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: center 30%; animation: none; }
+.es .cx-row-img img:hover { transform: none; }
+.es .cx-row-img > span { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-sub); color: var(--es-rose); margin-top: 0.4rem; }
+.cx-row-body { min-width: 0; }
+.es .cx-row-body h4 { margin: 0 0 0.15rem; font-size: var(--t-sub); font-weight: 400; line-height: 1.15; color: var(--es-ink); }
+.es a.cx-row-link { color: inherit; text-decoration: none; }
+.es a.cx-row-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.es p.cx-row-short { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic; font-size: var(--t-lead); line-height: 1.3; color: var(--es-body); }
+.es .cx-row .cx-pill { position: relative; z-index: 2; display: inline-block !important; width: auto !important; min-height: 0 !important; margin-top: 0.55rem; padding: 0.32rem 0.75rem !important; background: #f3e4de !important; border: 0 !important; border-radius: 3px !important; font-family: 'Jost', sans-serif !important; font-size: var(--t-small) !important; font-weight: 600; letter-spacing: 0.06em; line-height: 1.3 !important; color: var(--es-rose-dark) !important; cursor: pointer; text-align: left; }
+.es .cx-pill:hover { background: #ecd6ce !important; }
+.cx-row-arrow { font-size: 1.3rem; color: #8a8a8a; transition: transform 0.25s ease, color 0.25s ease; }
+.cx-row:hover .cx-row-arrow { transform: translateX(4px); color: var(--es-rose); }
+.cx-row-wrap .cx-qr { display: block; margin: 0.8rem auto 0; }
+.cx-picks:has(.cx-row-wrap) { gap: 1rem 1.2rem; }
+@media (max-width: 760px) {
+  .cx-row { grid-template-columns: 92px 1fr auto; gap: 1rem; padding: 0.85rem 1rem 0.85rem 0.85rem; }
+  .cx-row-img { width: 92px; height: 114px; }
+}
+.es .cx-row a.cx-row-link { font-family: 'Cormorant Garamond', Georgia, serif !important; }
+
+/* ---------- Compact pass: less scroll ---------- */
+.cx-open { padding: 2rem 1.5rem 0; }
+.cx-arches { max-width: 620px; gap: 1.1rem; }
+.cx-arches .cx-arch { aspect-ratio: 3 / 3.4; }
+.cx-arches .a1 { aspect-ratio: 3 / 3.8; }
+.cx-title { max-width: 640px; margin-top: -0.8rem; padding: 1.7rem 2rem 1.6rem; }
+.es .cx-title h1 { margin-bottom: 0.6rem; }
+.cx-contents { margin-top: 1.8rem; }
+.cx-chapter { padding: 2.4rem 1.5rem 2rem; }
+.cx-chapter-head { grid-template-columns: 96px 1fr; gap: 1.6rem; align-items: center; padding-bottom: 1.4rem; }
+.cx-arch-lg { aspect-ratio: 3 / 3.9; }
+.es .cx-monogram span { margin-top: 0.5rem; font-size: 2.2rem; }
+.es .cx-chapter-head .cx-eyebrow { margin-bottom: 0.3rem; }
+.es .cx-chapter-head h2 { margin-bottom: 0.2rem; }
+.cx-group { margin-top: 2rem; }
+.es h3.cx-group-title { margin-bottom: 1rem; }
+.cx-hoods { grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 1rem; }
+.cx-hoods li { padding-top: 0.7rem; }
+.es .cx-hood-area { margin-bottom: 0.35rem; }
+.es .cx-hoods p { line-height: 1.55; }
+.es p.cx-aside { margin-top: 1.2rem; padding: 0.8rem 1.2rem; }
+.cx-card.is-fave .cx-card-img { min-height: 250px; }
+.cx-card.is-fave .cx-card-body { padding: 1.5rem 1.8rem; }
+.es p.cx-next { margin-top: 1.8rem; }
+.cx-retreat img { min-height: 300px; max-height: 380px; }
+.cx-retreat-card { padding: 2rem 2.2rem; }
+.cx-dm { padding: 2.4rem 1.5rem 2.8rem; }
+.es .cx-dm p:not(.cx-eyebrow) { margin-bottom: 1.1rem; }
+@media (max-width: 860px) {
+  .cx-hoods { grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; }
+  .cx-chapter-head { grid-template-columns: 76px 1fr; gap: 1.1rem; }
+}
+@media (max-width: 760px) {
+  .cx-open { padding: 1.4rem 1rem 0; }
+  .cx-title { margin-top: -0.6rem; padding: 1.3rem 1rem 1.2rem; }
+  .cx-contents { margin-top: 1.2rem; }
+  .cx-chapter { padding: 1.8rem 1.1rem 1.6rem; }
+  .cx-retreat img { height: 220px; min-height: 0; }
+  .cx-retreat-card { padding: 1.6rem 1.2rem 1.9rem; }
+  .cx-card.is-fave .cx-card-img { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .es .cx-title h1 { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
+  .cx .cx-retreat img { height: 220px !important; min-height: 0 !important; max-height: 220px; }
+}
+
+/* ---------- Section menu: pill buttons ---------- */
+.cx-contents { gap: 0.6rem; flex-wrap: wrap; padding: 0.9rem 1rem; }
+.es .cx-contents a { flex-direction: row; padding: 0.6rem 1.2rem; border: 1px solid var(--es-rose); border-radius: 999px; background: #fff; color: var(--es-rose-dark); font-size: var(--t-small); letter-spacing: 0.08em; text-transform: none; box-shadow: 0 2px 8px rgba(140, 92, 80, 0.08); transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+.es .cx-contents a:hover { background: #f6ebe6; color: var(--es-rose-dark); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(140, 92, 80, 0.14); }
+.es .cx-contents a.on, .es .cx-contents a.on:hover { background: var(--es-rose); border-color: var(--es-rose); color: #fff; }
+.cx-hoods li { padding-top: 0.8rem; }
+@media (max-width: 760px) {
+  .cx-contents { flex-wrap: nowrap; padding: 0.7rem 1rem; gap: 0.5rem; }
+  .es .cx-contents a { padding: 0.5rem 1rem; flex: none; }
+}
+.cx .cx-contents { position: static; border-top: 0; }
+@media (max-width: 760px) {
+  .cx .cx-contents { flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .es .cx-contents a { padding: 0.45rem 0.85rem; }
+}
+.es p.cx-fave-tag { margin: 0 0 0.5rem; color: var(--es-rose); }
+
+/* faves use the same code pill as the rows (Victor 2026-12-08: no dashed cut-out ticket) */
+.es .cx-card .cx-pill { display: inline-block !important; width: auto !important; min-height: 0 !important; margin: 0 0 1.2rem; padding: 0.4rem 0.85rem !important; background: #f3e4de !important; border: 0 !important; border-radius: 3px !important; font-family: 'Jost', sans-serif !important; font-size: var(--t-small) !important; font-weight: 600; letter-spacing: 0.06em; line-height: 1.3 !important; color: var(--es-rose-dark) !important; cursor: pointer; text-align: left; }
+.cx-code-rows { margin-top: 0.4rem; }
+.es .cx-chapter .cx-card .cx-pill { align-self: flex-start; width: auto !important; max-width: 100%; }
+
+/* header backdrop (Victor 2026-12-08: sides felt empty): the site's Paris toile, softened */
+.cx-open { background-color: var(--es-cream); background-position: center top, center top; background-size: auto, 560px auto; background-repeat: no-repeat, repeat; }
+.cx-arches .a0 img { object-position: 50% 100%; }
+.cx-arches .a1 img, .cx-arches .a2 img { object-position: 50% 100%; }
+@media (max-width: 600px) { .cx-open { background-size: auto, 380px auto; } }
+
+.es .cx-row a.cx-row-ig { position: relative; z-index: 2; display: inline-block; margin-top: 0.3rem; font-size: var(--t-small); letter-spacing: 0.03em; color: var(--es-rose-dark); text-decoration: underline; text-underline-offset: 3px; }

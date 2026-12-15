@@ -20,25 +20,25 @@ function Navigation() {
   const MobileMenu = () => (
     <div style={styles.mobileMenuOverlay} onClick={() => setMobileMenuOpen(false)}>
       <div style={styles.mobileMenuContent} onClick={(e) => e.stopPropagation()}>
-        <Link to="/" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+        <Link to="/" className="nav-mobile-link" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
           Home
         </Link>
-        <Link to="/about" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+        <Link to="/about" className="nav-mobile-link" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
           About Me
         </Link>
-        <Link to="/guides" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+        <Link to="/guides" className="nav-mobile-link" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
           Guides
         </Link>
-        <Link to="/retreats" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+        <Link to="/retreats" className="nav-mobile-link" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
           Retreats
         </Link>
-        <Link to="/recommendations" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+        <Link to="/recommendations" className="nav-mobile-link" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
           Recommendations
         </Link>
-        <Link to="/collabs" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+        <Link to="/collabs" className="nav-mobile-link" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
           Collabs
         </Link>
-        <Link to="/contact" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+        <Link to="/contact" className="nav-mobile-link" style={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
           Contact
         </Link>
       </div>
@@ -53,7 +53,7 @@ function Navigation() {
       }}>
         <div style={styles.container}>
           {/* Logo */}
-          <Link to="/" style={styles.logo}>
+          <Link to="/" className="nav-logo" style={styles.logo}>
             EMMY RENER
           </Link>
 
@@ -61,56 +61,56 @@ function Navigation() {
 <div style={styles.desktopNav}>
             <Link 
               to="/" 
-              style={styles.navLink}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#8B7355'}
+              className="nav-link" style={styles.navLink}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#a77467'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#111111'}
             >
               Home
             </Link>
             <Link 
               to="/about" 
-              style={styles.navLink}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#8B7355'}
+              className="nav-link" style={styles.navLink}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#a77467'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#111111'}
             >
               About Me
             </Link>
             <Link 
               to="/guides" 
-              style={styles.navLink}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#8B7355'}
+              className="nav-link" style={styles.navLink}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#a77467'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#111111'}
             >
               Guides
             </Link>
             <Link 
               to="/retreats" 
-              style={styles.navLink}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#8B7355'}
+              className="nav-link" style={styles.navLink}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#a77467'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#111111'}
             >
               Retreats
             </Link>
             <Link 
               to="/recommendations" 
-              style={styles.navLink}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#8B7355'}
+              className="nav-link" style={styles.navLink}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#a77467'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#111111'}
             >
               Recommendations
             </Link>
             <Link 
               to="/collabs" 
-              style={styles.navLink}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#8B7355'}
+              className="nav-link" style={styles.navLink}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#a77467'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#111111'}
             >
               Collabs
             </Link>
             <Link 
               to="/contact" 
-              style={styles.navLink}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#8B7355'}
+              className="nav-link" style={styles.navLink}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#a77467'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#111111'}
             >
               Contact
@@ -280,7 +280,7 @@ styleSheet.textContent = `
   }
 
   a[style*="mobileNavLink"]:hover {
-    color: #8B7355 !important;
+    color: #a77467 !important;
   }
 `;
 if (!document.querySelector('[data-nav-animations]')) {

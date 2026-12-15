@@ -18,10 +18,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&family=Montserrat:wght@300;400&display=swap"
     />
-    <link rel="preload" as="image" href="%PUBLIC_URL%/videos/hero-desktop.jpg" media="(min-width: 900px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="%PUBLIC_URL%/videos/scrapbookhero-mobile1.jpg" media="(max-width: 899.98px)" fetchpriority="high" />
+    <!-- Home only: start downloading the hero collage right away -->
+    <script>
+      if (location.pathname === '/') {
+        [['/videos/hero-desktop.webp', '(min-width: 900px)'], ['/videos/hero-mobile.webp', '(max-width: 899.98px)']].forEach(function (h) {
+          var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = h[0]; l.media = h[1]; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
+        });
+      }
+    </script>
     <title>Emmy Rener - Paris Travel Guides</title>
     <!-- Link previews (iMessage, Instagram, Facebook). scripts/retreat-head.js swaps these for /retreats. -->
     <meta property="og:type" content="website" />
@@ -29,14 +35,56 @@
     <meta property="og:title" content="Emmy Rener - Paris Travel Guides" />
     <meta property="og:description" content="Emmy Rener's curated Paris guides - insider recommendations from a local who lives there" />
     <meta property="og:url" content="https://emmyrener.com/" />
-    <meta property="og:image" content="https://emmyrener.com/videos/hero-desktop.jpg" />
+    <meta property="og:image" content="https://emmyrener.com/videos/og-home.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Vercel Web Analytics (enable under the project's Analytics tab) -->
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
+    <style>
+      /* Loading screen (sketches from the footer toile): only appears if the site takes more than ~0.4s to load */
+      #emmy-loader { position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #F7F4EF; opacity: 0; animation: el-in 0.35s ease 0.4s forwards; transition: opacity 0.45s ease, visibility 0.45s; }
+      #emmy-loader.el-done { opacity: 0; visibility: hidden; animation: none; }
+      #emmy-loader.el-done.el-again { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
+      .el-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; letter-spacing: 0.32em; text-indent: 0.32em; color: #1f2a44; }
+      .el-stage { position: relative; width: 150px; height: 150px; }
+      .el-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; animation: el-show 6s infinite; }
+      .el-stage img:nth-child(2) { animation-delay: 1s; } .el-stage img:nth-child(3) { animation-delay: 2s; }
+      .el-stage img:nth-child(4) { animation-delay: 3s; } .el-stage img:nth-child(5) { animation-delay: 4s; } .el-stage img:nth-child(6) { animation-delay: 5s; }
+      .el-sub { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 17px; color: #a77467; }
+      @keyframes el-in { to { opacity: 1; } }
+      @keyframes el-show { 0% { opacity: 0; transform: scale(0.96); } 5%, 15% { opacity: 1; transform: none; } 20%, 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .el-stage img { animation: none; } .el-stage img:first-child { opacity: 1; } }
+    </style>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="emmy-loader" role="status" aria-label="Loading">
+      <div class="el-name">EMMY RENER</div>
+      <div class="el-stage" aria-hidden="true">
+        <img src="/videos/loader-eiffel.webp" alt="" />
+        <img src="/videos/loader-bike.webp" alt="" />
+        <img src="/videos/loader-fromagerie.webp" alt="" />
+        <img src="/videos/loader-champagne.webp" alt="" />
+        <img src="/videos/loader-cheese.webp" alt="" />
+        <img src="/videos/loader-lavender.webp" alt="" />
+      </div>
+      <div class="el-sub">Un instant&hellip;</div>
+    </div>
+    <script>
+      (function () {
+        window.__emmyLoading = true;
+        var done = function () {
+          if (!window.__emmyLoading) return;
+          window.__emmyLoading = false;
+          var el = document.getElementById('emmy-loader');
+          if (el) el.className = 'el-done'; // kept: page switches can bring it back (see RouteLoader in App.js)
+          window.dispatchEvent(new Event('emmy-ready'));
+        };
+        if (document.readyState === 'complete') done();
+        else window.addEventListener('load', done);
+        setTimeout(done, 8000); // never keep anyone waiting forever
+      })();
+    </script>
     <div id="root"></div>
   </body>
 </html>

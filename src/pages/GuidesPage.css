@@ -1,0 +1,110 @@
+/* Guides: a simple product page (Victor 2026-12-08, inspired by a clean template sales page).
+   Emmy's palette and fonts: cream, rose, Cormorant Garamond + Jost. */
+.gd { background: #fff; }
+.es .gd-eyebrow { margin: 0 0 0.8rem; font-size: var(--t-label); letter-spacing: 0.3em; text-transform: uppercase; color: var(--es-rose); }
+.gd-center { text-align: center; }
+
+/* hero */
+.gd-hero { background: var(--es-cream); padding: 4rem 1.5rem 3.5rem; }
+.gd-hero-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; max-width: 1020px; margin: 0 auto; }
+.es h1.gd-title { margin: 0 0 1.2rem; font-size: clamp(2.2rem, 4.2vw, 3.3rem); font-weight: 400; line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--es-ink); }
+.gd-title em, .gd-close em { display: block; font-style: italic; color: var(--es-rose); }
+.es p.gd-sub { margin: 0 0 1.8rem; max-width: 30rem; font-size: var(--t-lead); font-weight: 300; line-height: 1.5; color: var(--es-body); }
+.es p.gd-note { margin: 0.9rem 0 0; font-size: var(--t-small); color: var(--es-muted); }
+
+/* price + button */
+.gd-buy { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.es p.gd-price { display: flex; flex-direction: column; margin: 0; font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 2.6rem; line-height: 1; color: var(--es-ink); }
+.es .gd-price small { margin-top: 0.3rem; font-family: 'Jost', sans-serif; font-size: var(--t-label); letter-spacing: 0.25em; text-transform: uppercase; color: var(--es-muted); }
+.es a.gd-btn { display: inline-block; padding: 1rem 1.8rem; background: var(--es-rose); color: #fff; border-radius: 999px; font-size: var(--t-small); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; box-shadow: 0 10px 24px -12px rgba(140, 92, 80, 0.8); transition: background 0.2s ease, transform 0.2s ease; }
+.es a.gd-btn:hover { background: var(--es-rose-dark); transform: translateY(-1px); }
+
+/* stats row */
+.gd-stats { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1020px; margin: 0 auto; padding: 2.2rem 1.5rem; border-bottom: 1px solid var(--es-line); text-align: center; }
+.gd-stats div { padding: 0 1rem; border-left: 1px solid var(--es-line); }
+.gd-stats div:first-child { border-left: 0; }
+.es .gd-stats strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 2.6rem; font-weight: 400; line-height: 1; color: var(--es-rose); }
+.es .gd-stats span { display: block; margin-top: 0.4rem; font-size: var(--t-small); color: var(--es-body); }
+
+/* sections */
+.gd-section { max-width: 1020px; margin: 0 auto; padding: 3.6rem 1.5rem; }
+.es h2.gd-h2 { margin: 0 0 2rem; text-align: center; font-size: var(--t-h2); font-weight: 400; line-height: 1.15; letter-spacing: 0; text-transform: none; color: var(--es-ink); }
+
+/* what's inside cards */
+.gd-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.gd-card { padding: 1.5rem 1.4rem; background: var(--es-cream-soft); border-radius: 14px; }
+.es .gd-card h3 { margin: 0 0 0.4rem; font-size: var(--t-sub); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--es-ink); }
+.es .gd-card p { margin: 0; font-size: var(--t-small); line-height: 1.55; color: var(--es-body); }
+
+/* faq */
+.gd-faq { max-width: 720px; margin: 0 auto; border-top: 1px solid var(--es-line); }
+.gd-faq-item { border-bottom: 1px solid var(--es-line); }
+.es .gd-faq-item button { display: flex !important; justify-content: space-between; align-items: center; width: 100% !important; padding: 1.1rem 0.2rem !important; min-height: 0 !important; background: none !important; border: 0 !important; color: var(--es-ink) !important; font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: var(--t-sub) !important; text-align: left; cursor: pointer; }
+.gd-faq-sign { color: var(--es-rose); font-size: 1.4rem; }
+.es .gd-faq-item p { margin: -0.3rem 0 1.1rem; padding: 0 0.2rem; font-size: var(--t-body); line-height: 1.6; color: var(--es-body); }
+
+/* closing buy box */
+.gd-close { max-width: 1020px; margin: 0 auto 3.6rem; padding: 3.2rem 1.5rem; background: var(--es-cream); border-radius: 18px; text-align: center; }
+.gd-close .gd-buy { justify-content: center; }
+.es .gd-close h2.gd-h2 { margin-bottom: 1.6rem; }
+
+@media (max-width: 760px) {
+  .gd-hero { padding: 2.6rem 1.25rem 2.4rem; }
+  .gd-hero-inner { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+  .es p.gd-sub { margin-left: auto; margin-right: auto; }
+  .gd-buy { justify-content: center; }
+  .gd-iphone { width: 230px; border-radius: 40px; }
+  .gd-screen { border-radius: 32px; }
+  .gd-stats { grid-template-columns: repeat(2, 1fr); row-gap: 1.4rem; padding: 1.6rem 1rem; }
+  .gd-stats div:nth-child(3) { border-left: 0; }
+  .gd-section { padding: 2.6rem 1.25rem; }
+  .gd-cards { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .gd-card { padding: 1.1rem 1rem; }
+  .gd-close { margin: 0 1.25rem 2.6rem; padding: 2.4rem 1.25rem; }
+  .es a.gd-btn { padding: 0.9rem 1.4rem !important; font-size: var(--t-small) !important; }
+}
+.es .gd-title em, .es .gd-close em { font-family: 'Cormorant Garamond', Georgia, serif !important; font-weight: 400; }
+.es .gd-stats strong, .es p.gd-price { font-family: 'Jost', sans-serif !important; font-weight: 300; font-variant-numeric: lining-nums; }
+.es .gd-stats strong { font-size: 2.3rem; }
+.es p.gd-price { font-size: 2.2rem; }
+
+/* iPhone frame: titanium edge, Dynamic Island, status bar, side buttons, home indicator */
+.gd-hero-phone { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+/* phone screens: the guide, then the spots on Google Maps and Apple Maps */
+.es .gd-screen img.gd-shot { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity 0.6s ease; }
+.es .gd-screen img.gd-shot.on { opacity: 1; }
+.es .gd-screen img.gd-shot:hover { transform: translateY(-50%); }
+.es .gd-screen img.gd-shot-map { top: 0; height: 100%; object-fit: cover; transform: none; }
+.es .gd-screen img.gd-shot-map:hover { transform: none; }
+.gd-lock { position: absolute; left: 50%; bottom: 34px; z-index: 2; transform: translate(-50%, 6px); display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; padding: 0.45rem 0.85rem; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 14px rgba(31, 42, 68, 0.14); color: var(--es-navy, #1f2a44); font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.02em; opacity: 0; transition: opacity 0.5s ease, transform 0.5s ease; pointer-events: none; }
+.gd-lock svg { fill: currentColor; flex: none; }
+.gd-lock.on { opacity: 1; transform: translate(-50%, 0); }
+.gd-shot-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.es .gd-shot-tabs button { min-height: 40px; padding: 0.5rem 1.05rem; border: 1px solid var(--es-rose); border-radius: 999px; background: transparent; color: var(--es-rose-dark); font-family: 'Jost', sans-serif !important; font-size: var(--t-small); letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+.es .gd-shot-tabs button.on { background: var(--es-rose); color: #fff; }
+.es .gd-shot-tabs button:focus-visible { outline: 2px solid var(--es-rose-dark); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .es .gd-screen img.gd-shot { transition: none; } }
+.gd-iphone { position: relative; width: 280px; aspect-ratio: 9 / 19.5; padding: 9px; border-radius: 50px; background: linear-gradient(145deg, #e9e4dd, #b9b2a9 40%, #d8d2ca 60%, #9f988f); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.6), 0 30px 60px -20px rgba(60, 40, 30, 0.45), 0 10px 20px -10px rgba(60, 40, 30, 0.3); transform: rotate(3deg); }
+.gd-iphone::before { content: ''; position: absolute; inset: 4px; border-radius: 46px; background: #111; }
+.gd-screen { position: relative; z-index: 1; height: 100%; overflow: hidden; border-radius: 41px; background: #fff7f0; display: flex; flex-direction: column; justify-content: center; }
+.es .gd-screen img { display: block; width: 100%; height: auto; animation: none; }
+.es .gd-screen img:hover { transform: none; }
+.gd-status { position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 30px; }
+.es .gd-time { font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif !important; font-size: 14px; font-weight: 600; letter-spacing: 0; color: #111; }
+.gd-island { position: absolute; top: 10px; left: 50%; width: 86px; height: 25px; margin-left: -43px; border-radius: 20px; background: #000; }
+.gd-icons { display: flex; align-items: center; gap: 5px; fill: #111; }
+.gd-battery { position: relative; display: inline-block; width: 22px; height: 11px; border: 1px solid rgba(17,17,17,0.45); border-radius: 3.5px; padding: 1px; }
+.gd-battery::after { content: ''; position: absolute; right: -3px; top: 3px; width: 1.5px; height: 4px; border-radius: 0 1px 1px 0; background: rgba(17,17,17,0.45); }
+.gd-battery span { display: block; width: 80%; height: 100%; border-radius: 2px; background: #111; }
+.gd-home { position: absolute; bottom: 8px; left: 50%; width: 100px; height: 4px; margin-left: -50px; border-radius: 3px; background: #111; }
+.gd-iphone > span { position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #8f887f, #cfc8bf); }
+.gd-btn-action { left: -2px; top: 17%; height: 26px; }
+.gd-btn-vol1 { left: -2px; top: 25%; height: 46px; }
+.gd-btn-vol2 { left: -2px; top: 33.5%; height: 46px; }
+.gd-btn-power { right: -2px; top: 27%; height: 70px; }
+.gd-close h2.gd-h2 { max-width: 640px; margin-left: auto !important; margin-right: auto !important; }
+.gd-status, .gd-home { z-index: 2; }
+@media (max-width: 600px) {
+  .gd-shot-tabs { flex-wrap: nowrap; gap: 0.4rem; }
+  .es .gd-shot-tabs button { min-height: 38px !important; padding: 0.4rem 0.85rem !important; font-size: 13px !important; white-space: nowrap; }
+}

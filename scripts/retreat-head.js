@@ -33,3 +33,14 @@ html = html.replace(
 
 fs.writeFileSync(path.join(build, 'retreats.html'), html);
 console.log('retreat-head: wrote build/retreats.html');
+
+// Vercel preview builds: point share images at this deployment, since emmyrener.com
+// only has them after launch. Production keeps the emmyrener.com URLs.
+const host = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production' && (process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL);
+if (host) {
+  for (const f of ['index.html', 'retreats.html']) {
+    const p = path.join(build, f);
+    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/(property="og:image" content=")https:\/\/emmyrener\.com/g, `$1https://${host}`));
+  }
+  console.log(`retreat-head: preview share images now use https://${host}`);
+}
